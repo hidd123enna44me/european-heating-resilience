@@ -48,6 +48,26 @@ FONTS = [
         "DM Sans Bold (TrueType)",
         "https://fonts.gstatic.com/s/dmsans/v17/rP2tp2ywxg089UriI5-g4vlH9VoD8CmcqZG40F9JadbnoEwARZthTg.ttf",
     ),
+    (
+        "NotoSans-Regular.ttf",
+        "Noto Sans (TrueType)",
+        "https://fonts.gstatic.com/s/notosans/v42/o-0mIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyD9A99d.ttf",
+    ),
+    (
+        "NotoSans-Italic.ttf",
+        "Noto Sans Italic (TrueType)",
+        "https://fonts.gstatic.com/s/notosans/v42/o-0kIpQlx3QUlC5A4PNr4C5OaxRsfNNlKbCePevHtVtX57DGjDU1QDce6Vc.ttf",
+    ),
+    (
+        "NotoSans-Medium.ttf",
+        "Noto Sans Medium (TrueType)",
+        "https://fonts.gstatic.com/s/notosans/v42/o-0mIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyDPA99d.ttf",
+    ),
+    (
+        "NotoSans-Bold.ttf",
+        "Noto Sans Bold (TrueType)",
+        "https://fonts.gstatic.com/s/notosans/v42/o-0mIpQlx3QUlC5A4PNB6Ryti20_6n1iPHjcz6L1SoM-jCpoiyAaBN9d.ttf",
+    ),
 ]
 
 REG_PATH = r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts"
@@ -60,9 +80,10 @@ def install_all():
     with winreg.OpenKey(winreg.HKEY_CURRENT_USER, REG_PATH, 0, winreg.KEY_SET_VALUE) as key:
         for fname, reg_name, url in FONTS:
             dest = USER_FONTS_DIR / fname
-            resp = requests.get(url, timeout=20)
-            resp.raise_for_status()
-            dest.write_bytes(resp.content)
+            if not dest.exists():
+                resp = requests.get(url, timeout=20)
+                resp.raise_for_status()
+                dest.write_bytes(resp.content)
 
             tt = TTFont(str(dest))
             n1 = tt["name"].getDebugName(1)

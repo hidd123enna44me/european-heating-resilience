@@ -35,8 +35,8 @@ HAIRLINE = RGBColor(0xE2, 0xE0, 0xDA)
 VERMILION = RGBColor(0xD9, 0x38, 0x1E)
 
 FONT_SERIF = "Newsreader 36pt"
-FONT_SANS = "DM Sans"
-FONT_SANS_MED = "DM Sans Medium"
+FONT_SANS = "Noto Sans"
+FONT_SANS_MED = "Noto Sans Medium"
 
 
 def set_bg(slide, color):

@@ -33,17 +33,17 @@ USER_FONTS_DIR = Path(os.environ["LOCALAPPDATA"]) / "Microsoft" / "Windows" / "F
 for ttf_name in [
     "Newsreader36pt-Regular.ttf",
     "Newsreader36pt-Italic.ttf",
-    "DMSans-Regular.ttf",
-    "DMSans-Italic.ttf",
-    "DMSans-Medium.ttf",
-    "DMSans-Bold.ttf",
+    "NotoSans-Regular.ttf",
+    "NotoSans-Italic.ttf",
+    "NotoSans-Medium.ttf",
+    "NotoSans-Bold.ttf",
 ]:
     ttf_path = USER_FONTS_DIR / ttf_name
     if ttf_path.exists():
         fm.fontManager.addfont(str(ttf_path))
 
-FONT_SANS = "DM Sans"
-FONT_SANS_MED = "DM Sans Medium"
+FONT_SANS = "Noto Sans"
+FONT_SANS_MED = "Noto Sans Medium"
 FONT_SERIF = "Newsreader 36pt"
 
 # ---------------------------------------------------------------------------
