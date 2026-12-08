@@ -1,10 +1,10 @@
 # Status Report: Ecological Economics – Course 2 (Ökonomie des Klimaschutzes)
 
-Last Updated: 2026-12-08 17:18
+Last Updated: 2026-12-08 17:52
 
 ## Current Status
 
-- **Phase:** German web app rebuilt with full deep-dive econometrics (`Evidenz & Kanäle` + Bevölkerungs-WLS), ultra-minimalist German PowerPoint + Reveal.js presentation created (with scannable QR code on Slide 11), and synced to GitHub & GitHub Pages.
+- **Phase:** Complete ground-up Harald Dunnink / Momkai-inspired editorial redesign of BOTH the 12-slide PowerPoint deck (`presentation/Praesentation_Waermeresilienz.pptx`) and the interactive Reveal.js deck (`app/slides/index.html`), plus bespoke editorial Matplotlib charts (`scripts/05_generate_editorial_charts.py`) and monochrome QR codes — all visually verified slide-by-slide and ready to push to GitHub & GitHub Pages.
 - **Leading Project Direction:** Measuring EU-27 exposure to global fossil-fuel shocks, cross-fuel contagion (gas, pellets, electricity, district heating), and regressive thermal deprivation vs. utility arrears—grounded in Hickel (*Less is More*), ECB fossilflation, IMF pass-through, and Bruegel fiscal-shield literature (Group size: 6 students = 12-page essay target).
 - **Live Deployments:**
   - **GitHub Repository:** `https://github.com/hidd123enna44me/european-heating-resilience`
@@ -16,8 +16,8 @@ Last Updated: 2026-12-08 17:18
   - Raw & derived data (`data/`, `app/data.js`) remains under **CC BY 4.0** (11 Eurostat datasets + World Bank Pink Sheet).
   - Copyrighted course/book PDFs (`*.pdf`) excluded via `.gitignore`.
 - **Active Reminders & Next Steps:**
-  - Fill in the 6 group member names on Slide 1 of the PowerPoint/Reveal.js deck before next week's presentation.
-  - **Presentation Reminder (Completed):** QR code linking to `https://hidd123enna44me.github.io/european-heating-resilience/` is embedded on Slide 11.
+  - Optionally add the 6 group member names to Slide 1 of the PowerPoint/Reveal.js deck before next week's presentation (`17. Dezember 2026`).
+  - **Presentation Reminder (Completed):** Scannable monochrome QR code linking to `https://hidd123enna44me.github.io/european-heating-resilience/` is embedded cleanly on Slide 12.
   - **End-of-Project Reminder:** Include the **Contribution Statement** of all 6 group members, per-person **Documentation of AI use**, and the **R-Script** in the Appendix of the 12-page essay.
 
 ## Project Baseline (Initial State)
@@ -30,6 +30,11 @@ When this project workspace was first opened (`2026-11-26`), the directory conta
 No code, R scripts, or project markdown files existed yet at baseline.
 
 ## Activity Log
+
+### 2026-12-08 17:52
+- **Summary:** Performed a complete ground-up editorial redesign of the German presentation following user feedback and Harald Dunnink / Momkai (*Cultivating Calm* / *De Correspondent*) design principles. Eliminated all rounded cards, colored top strips, eyebrow kickers, bullet points, full sentences, trailing periods, speaker notes, and default `ggplot2` visuals. Built a cohesive high-contrast print & thermal restraint palette (`#FFFFFF`, `#141413`, `#F5F4F0`, `#6E6D69`, `#E2E0DA`, and single vermilion accent `#D9381E`) paired with `Georgia` (display/serif) and `Franklin Gothic Book`/`Medium` (sans) in PowerPoint, and `Newsreader` + `Libre Franklin` in Reveal.js. Replaced `scripts/05_generate_slide_charts.R` with bespoke 300 DPI Matplotlib charts (`scripts/05_generate_editorial_charts.py`, using `cov_type="HC3", use_t=True` and `table1_cross_section_robustness.csv` for exact R parity `p = 0,048` on Slide 06, clean non-overlapping right-margin direct labels, hairline zero-axes, zero legends) and monochrome `#141413`-on-`#FFFFFF` QR codes. Rebuilt `presentation/Praesentation_Waermeresilienz.pptx` (`scripts/06_build_presentation.py`, shadow-free vector hairlines, strict Booktabs regression table on Slide 08, 3–4 short fragments max on text slides, dark `#141413` statement breathers on Slides 01/03/12), visually verified all 12 exported PNGs via PowerPoint COM automation, and rebuilt `app/slides/index.html` to match 1:1 with interactive Plotly charts (syntax checked via `node --check`).
+- **Files modified:** `scripts/05_generate_editorial_charts.py` (created), `scripts/05_generate_slide_charts.R` (removed), `scripts/06_build_presentation.py` (rebuilt), `presentation/Praesentation_Waermeresilienz.pptx` & `presentation/assets/*` (rebuilt), `app/slides/index.html` & `app/slides/qr_webapp.png` (rebuilt), [STATUS_REPORT.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/STATUS_REPORT.md) (updated).
+- **Outcome / Next steps:** Deployed redesigned presentation to GitHub & GitHub Pages; ready for next week's progress presentation (`17.12.2026`).
 
 ### 2026-12-08 17:18
 - **Summary:** Completely rebuilt the web application in German (`app/index.html`, `app/styles.css`, `app/stats.js`, `app/app.js`, `scripts/03_prepare_webapp_data.R` -> `app/data.js`) with a cohesive warm-editorial design, integrating all 12 Eurostat/World Bank datasets, a dedicated `Evidenz & Kanäle` research tab (pass-through elasticities, TWFE/placebo/merit-order table, OLS vs. Pop-WLS bubble plot, estimator robustness & leave-one-out jackknife, distributional energy poverty trajectory, and hidden rationing FD coefficients), and Population-Weighted WLS in the Regression Lab. Generated scannable QR codes (`qr_webapp.png`), 5 custom German presentation charts (`scripts/05_generate_slide_charts.R`), a 12-slide ultra-minimalist PowerPoint (`presentation/Praesentation_Waermeresilienz.pptx` via `scripts/06_build_presentation.py`, visually QA'd slide-by-slide via PowerPoint PNG export), and an interactive German Reveal.js deck (`app/slides/index.html`). Updated `LICENSE` and `README.md` and deployed everything to GitHub & GitHub Pages.

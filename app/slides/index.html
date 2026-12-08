@@ -4,422 +4,692 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Europäische Wärmeresilienz — Präsentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
     :root {
-      --bg: #FAF8F5;
-      --ink: #1C252C;
-      --muted: #5F6B73;
-      --ember: #C84B31;
-      --teal: #2A6F68;
-      --ochre: #D48C28;
-      --line: #E2DBD0;
-      --card: #FFFFFF;
+      --bg: #FFFFFF;
+      --dark: #141413;
+      --dark-ink: #F5F4F0;
+      --ink: #141413;
+      --muted: #6E6D69;
+      --muted-dark: #9C9A94;
+      --subtle-dark: #B8B5AE;
+      --hairline: #E2E0DA;
+      --hairline-dark: #2D2D2A;
+      --vermilion: #D9381E;
+      --serif: "Newsreader", "Georgia", serif;
+      --sans: "Libre Franklin", "Franklin Gothic Book", "Arial", sans-serif;
     }
+
     html, body {
+      margin: 0;
+      padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+      font-family: var(--sans);
+      transition: background-color 0.25s ease;
     }
+
     .reveal {
+      font-family: var(--sans);
       color: var(--ink);
-      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
-      font-size: 26px;
     }
+
     .reveal .slides {
       text-align: left;
     }
+
     .reveal .slides section {
       height: 100%;
-      padding: 28px 46px;
+      width: 100%;
+      padding: 44px 72px 34px 72px;
       box-sizing: border-box;
       display: flex !important;
       flex-direction: column;
       justify-content: flex-start;
     }
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+
+    .reveal .slides section.dark-slide {
+      color: var(--dark-ink);
+    }
+
+    .reveal .progress {
+      color: var(--vermilion);
+      height: 2px;
+    }
+
+    .reveal .controls {
+      color: var(--muted);
+    }
+
+    body.is-dark-slide .reveal .controls {
+      color: var(--muted-dark);
+    }
+
+    .back-link {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      z-index: 40;
+      font-family: var(--sans);
       font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ember);
-      margin-bottom: 6px;
-    }
-    .eyebrow::before {
-      content: "";
-      display: inline-block;
-      width: 34px;
-      height: 4px;
-      background: var(--ember);
-    }
-    .slide-num {
-      margin-left: auto;
+      font-weight: 500;
+      letter-spacing: 0.02em;
       color: var(--muted);
-      font-weight: 700;
+      text-decoration: none;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s, border-color 0.2s;
     }
-    h1.hero {
-      font-size: 62px;
-      font-weight: 800;
+
+    .back-link:hover {
+      color: var(--vermilion);
+      border-bottom-color: var(--vermilion);
+    }
+
+    body.is-dark-slide .back-link {
+      color: var(--muted-dark);
+    }
+
+    body.is-dark-slide .back-link:hover {
+      color: var(--dark-ink);
+      border-bottom-color: var(--vermilion);
+    }
+
+    .vermilion-bar {
+      width: 96px;
+      height: 2px;
+      background: var(--vermilion);
+    }
+
+    h1.cover-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 66px;
       line-height: 1.08;
-      margin: 14px 0 12px 0;
-      letter-spacing: -0.02em;
-      color: var(--ink);
+      letter-spacing: -0.015em;
+      margin: 28px 0 18px 0;
+      color: var(--dark-ink);
     }
-    h2.stitle {
-      font-size: 34px;
-      font-weight: 800;
-      line-height: 1.15;
-      margin: 0 0 18px 0;
-      color: var(--ink);
-    }
-    .subtitle {
-      font-size: 26px;
+
+    .cover-sub {
+      font-family: var(--sans);
       font-weight: 300;
-      color: var(--muted);
+      font-size: 27px;
+      line-height: 1.35;
+      color: var(--muted-dark);
       margin: 0;
     }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+
+    h2.slide-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 40px;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      margin: 0 0 14px 0;
+    }
+
+    .chart-wrap {
       flex: 1;
-      align-items: stretch;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 24px 26px;
-      border-top: 5px solid var(--teal);
-      box-shadow: 0 2px 10px rgba(28, 37, 44, 0.04);
-    }
-    .card.ember { border-top-color: var(--ember); }
-    .card.ochre { border-top-color: var(--ochre); }
-    .card.muted { border-top-color: var(--muted); }
-    .card h3 {
-      margin: 0 0 16px 0;
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--teal);
-    }
-    .card.ember h3 { color: var(--ember); }
-    .card.ochre h3 { color: #A26710; }
-    .card.muted h3 { color: var(--muted); }
-    ul.clean {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    ul.clean li {
-      position: relative;
-      padding-left: 26px;
-      margin-bottom: 14px;
-      font-size: 21px;
-      line-height: 1.3;
-    }
-    ul.clean li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
-      color: var(--ember);
-      font-weight: 700;
-    }
-    .plot-box {
       width: 100%;
-      height: 445px;
+      min-height: 465px;
+      height: 470px;
     }
+
     .takeaway {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      line-height: 1.25;
+      color: #454440;
+      margin: 10px 0 12px 0;
+    }
+
+    .footer {
       margin-top: auto;
       padding-top: 10px;
-      font-size: 16px;
-      font-weight: 700;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--sans);
+      font-size: 13.5px;
       color: var(--muted);
     }
-    table.min-tbl {
+
+    .dark-slide .footer {
+      border-top-color: var(--hairline-dark);
+      color: var(--muted-dark);
+    }
+
+    .footer .slide-num {
+      font-weight: 600;
+    }
+
+    /* Slide 02: Asymmetric Shock Grid */
+    .shock-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .hero-stat {
+      font-family: var(--serif);
+      font-size: 108px;
+      line-height: 1;
+      color: var(--vermilion);
+      letter-spacing: -0.02em;
+      margin: 0 0 22px 0;
+    }
+
+    .hero-label {
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      margin: 0 0 8px 0;
+    }
+
+    .hero-sub {
+      font-size: 19px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .hairline-stack {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .hairline-item {
+      border-bottom: 1px solid var(--hairline);
+      padding: 32px 0;
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    /* Slide 03: Typographic Breather */
+    .statement-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 30px;
+    }
+
+    .statement-line {
+      font-family: var(--serif);
+      font-size: 58px;
+      line-height: 1.24;
+      color: var(--dark-ink);
+      margin: 0;
+    }
+
+    .statement-line.italic-accent {
+      font-style: italic;
+      color: var(--vermilion);
+    }
+
+    /* Slides 04 & 11: Swiss 2-Column Editorial List */
+    .swiss-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.68fr 1.12fr;
+      gap: 58px;
+      align-items: center;
+    }
+
+    .swiss-left h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 46px;
+      line-height: 1.12;
+      color: var(--ink);
+      margin: 0 0 20px 0;
+    }
+
+    .swiss-left .vermilion-bar {
+      width: 78px;
+      margin-bottom: 18px;
+    }
+
+    .swiss-left p {
+      font-size: 20px;
+      line-height: 1.45;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .swiss-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      align-items: baseline;
+      padding: 21px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .swiss-row:first-child {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .swiss-idx {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--vermilion);
+    }
+
+    .swiss-head {
+      font-family: var(--serif);
+      font-size: 26px;
+      line-height: 1.2;
+      color: var(--ink);
+      margin: 0 0 6px 0;
+    }
+
+    .swiss-sub {
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Slide 08: Booktabs Table */
+    table.booktabs {
       width: 100%;
       border-collapse: collapse;
-      font-size: 17px;
-      margin-top: 8px;
-      background: #FFF;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-    }
-    table.min-tbl th {
-      background: var(--ink);
-      color: var(--bg);
-      text-align: left;
-      padding: 13px 16px;
-      font-size: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-    table.min-tbl td {
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--line);
-    }
-    table.min-tbl tr.hl td {
-      background: #FAEBE7;
-    }
-    table.min-tbl .num {
-      text-align: right;
+      margin-top: 16px;
       font-variant-numeric: tabular-nums;
-      font-weight: 700;
     }
-    .sig-p { color: var(--ember); font-weight: 800; }
-    .app-return {
-      position: fixed;
-      top: 14px;
-      right: 18px;
-      z-index: 30;
-      background: var(--ink);
-      color: var(--bg);
+
+    table.booktabs thead th {
+      font-family: var(--sans);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 14px 10px 12px 10px;
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      text-align: left;
+    }
+
+    table.booktabs thead th.num,
+    table.booktabs tbody td.num {
+      text-align: right;
+    }
+
+    table.booktabs tbody td {
+      padding: 20px 10px;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 22px;
+      color: var(--muted);
+    }
+
+    table.booktabs tbody tr:last-child td {
+      border-bottom: 2px solid var(--ink);
+    }
+
+    table.booktabs tbody td.model-col {
+      font-family: var(--serif);
+      color: var(--ink);
+    }
+
+    table.booktabs tbody tr.sig td.est-col,
+    table.booktabs tbody tr.sig td.note-col {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    table.booktabs tbody tr.sig td.p-col {
+      color: var(--vermilion);
+      font-weight: 600;
+    }
+
+    .table-note {
+      font-size: 16px;
+      color: var(--muted);
+      margin: 18px 0 0 0;
+    }
+
+    /* Slide 12: Closing + QR */
+    .closing-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .closing-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 56px;
+      line-height: 1.14;
+      color: var(--dark-ink);
+      margin: 26px 0 30px 0;
+    }
+
+    .closing-items {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 32px 0;
+    }
+
+    .closing-items li {
+      font-size: 25px;
+      line-height: 1.55;
+      color: var(--subtle-dark);
+    }
+
+    .closing-url {
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--vermilion);
       text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      opacity: 0.85;
     }
-    .app-return:hover { opacity: 1; }
+
+    .qr-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-wrap img {
+      width: 300px;
+      height: 300px;
+      display: block;
+    }
+
+    .qr-caption {
+      margin-top: 14px;
+      font-size: 16px;
+      color: var(--muted-dark);
+    }
   </style>
 </head>
-<body>
-  <a class="app-return" href="../index.html">← Zur Web-App</a>
+<body class="is-dark-slide">
+  <a class="back-link" href="../index.html">← Zur Web-App</a>
 
   <div class="reveal">
     <div class="slides">
 
-      <!-- 1. TITEL -->
-      <section style="justify-content: center;">
-        <div style="width:74px;height:6px;background:var(--ember);margin-bottom:20px;"></div>
-        <div style="font-size:14px;font-weight:700;letter-spacing:0.1em;color:var(--ember);text-transform:uppercase;">
-          Ökonomie des Klimaschutzes · Zwischenstand
+      <!-- Slide 01: Dark Cover -->
+      <section class="dark-slide" data-background-color="#141413">
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <div class="vermilion-bar"></div>
+          <h1 class="cover-title">Europäische Wärmeresilienz</h1>
+          <p class="cover-sub">Fossile Preisschocks, erneuerbare Wärme und Energiearmut</p>
         </div>
-        <h1 class="hero">Europäische Wärmeresilienz</h1>
-        <p class="subtitle">Fossile Preisschocks, erneuerbares Heizen &amp; soziale Verwundbarkeit</p>
-        <div style="margin-top:58px;padding-top:18px;border-top:1px solid var(--line);font-size:16px;color:var(--muted);">
-          <strong style="color:var(--ink);">Gruppe [Namen einfügen] · 6 Mitglieder</strong><br/>
-          WU Wien · Institute for Ecological Economics · Dez 2026
-        </div>
-      </section>
-
-      <!-- 2. FORSCHUNGSFRAGE -->
-      <section>
-        <div class="eyebrow">Fokus &amp; Leitfrage <span class="slide-num">02</span></div>
-        <h2 class="stitle">Zentrale Forschungsfrage</h2>
-        <div style="font-size:38px;font-weight:800;line-height:1.25;margin:28px 0 42px 0;">
-          Warum schützte erneuerbares Heizen europäische Haushalte nicht vor dem fossilen Preisschock 2021–2023
-        </div>
-        <div class="grid-3">
-          <div class="card ember"><h3>01 · Pfadabhängigkeit</h3><ul class="clean"><li>Gas-Raumwärme als Schockverstärker</li></ul></div>
-          <div class="card ochre"><h3>02 · Brennstoff-Ansteckung</h3><ul class="clean"><li>Pellets, Strom &amp; Fernwärme gaskoppelt</li></ul></div>
-          <div class="card"><h3>03 · Grundbedürfnis Wärme</h3><ul class="clean"><li>Ungleiche Entbehrung in der EU-27</li></ul></div>
+        <div class="footer">
+          <span>WU Wien  ·  Ökonomie des Klimaschutzes  ·  Projektgruppe  ·  17. Dezember 2026</span>
+          <span class="slide-num">01</span>
         </div>
       </section>
 
-      <!-- 3. THEORIE -->
-      <section>
-        <div class="eyebrow">Theorie <span class="slide-num">03</span></div>
-        <h2 class="stitle">Zwei ökonomische Perspektiven auf Wärme</h2>
-        <div class="grid-2" style="margin-top:14px;">
-          <div class="card muted">
-            <h3>Neoklassik &amp; Mainstream</h3>
-            <ul class="clean">
-              <li>Präferenzen unbegrenzt &amp; gleichwertig</li>
-              <li>Preissignale als optimale Allokation</li>
-              <li>Merit-Order &amp; Weltmarkt-Preisbildung</li>
-              <li>Blind für fossile Macht- &amp; Marktstruktur</li>
-            </ul>
+      <!-- Slide 02: Der Schock von 2022 -->
+      <section data-background-color="#FFFFFF">
+        <h2 class="slide-title">Der Schock von 2022</h2>
+        <div class="shock-grid">
+          <div>
+            <div class="hero-stat">+2.060 %</div>
+            <div class="hero-label">Europäischer Gaspreis (TTF, 2020–2022)</div>
+            <div class="hero-sub">Anstieg von 3,24 auf 70,04 USD je mmbtu</div>
           </div>
-          <div class="card">
-            <h3>Ökologische Ökonomie (Hickel)</h3>
-            <ul class="clean">
-              <li>Warmes Wohnen als Grundbedürfnis</li>
-              <li>Markt erzeugt künstliche Knappheit</li>
-              <li>Technologiewechsel ohne Preisentkopplung fragil</li>
-              <li>Dekommodifizierung statt bloßer Hardware</li>
-            </ul>
+          <div class="hairline-stack">
+            <div class="hairline-item">+184 % Preisanstieg bei Rohöl (Brent)</div>
+            <div class="hairline-item">Heizen als unelastisches Grundbedürfnis</div>
+            <div class="hairline-item">27 EU-Staaten · Zeitraum 2015–2025</div>
           </div>
         </div>
-      </section>
-
-      <!-- 4. DATEN & METHODIK -->
-      <section>
-        <div class="eyebrow">Empirisches Design <span class="slide-num">04</span></div>
-        <h2 class="stitle">Datenbasis &amp; dreistufige Identifikation</h2>
-        <div class="grid-3" style="margin-top:14px;">
-          <div class="card">
-            <h3>Datenbasis (EU-27)</h3>
-            <ul class="clean">
-              <li>12 Eurostat-Datensätze (2015–2025)</li>
-              <li>Weltbank Pink Sheet (TTF &amp; Brent)</li>
-              <li>Raumwärme-Mix, HVPI &amp; EU-SILC</li>
-              <li>Kontrollen: BIP, HDD &amp; Bevölkerung</li>
-            </ul>
-          </div>
-          <div class="card ember">
-            <h3>Ökonometrie</h3>
-            <ul class="clean">
-              <li>Querschnitt: OLS vs. Bev.-WLS</li>
-              <li>Monats-TWFE-Shift-Share (N = 3.240)</li>
-              <li>Pass-Through über 5 Heizträger</li>
-              <li>First-Difference-Panel (2017–2024)</li>
-            </ul>
-          </div>
-          <div class="card ochre">
-            <h3>Robustheit</h3>
-            <ul class="clean">
-              <li>HC3 &amp; ländergeclusterte SE</li>
-              <li>Huber-M &amp; Median-Regression</li>
-              <li>Leave-One-Out-Jackknife (27 Länder)</li>
-              <li>Vorkrisen-Placebo 2016–2019</li>
-            </ul>
-          </div>
+        <div class="footer">
+          <span>Weltbank Pink Sheet (2026)</span>
+          <span class="slide-num">02</span>
         </div>
       </section>
 
-      <!-- 5. ÖSTERREICH IM SCHOCK -->
-      <section>
-        <div class="eyebrow">Befund 1 · Österreich <span class="slide-num">05</span></div>
-        <h2 class="stitle">Auch nicht-fossile Heizkosten verdoppelten sich</h2>
-        <div id="slidePlot1" class="plot-box"></div>
-        <div class="takeaway">Erdgas (+214 %), Pellets (+125 %) &amp; Fernwärme (+109 %) steigen parallel — nur Strom durch Preisbremse gedämpft</div>
+      <!-- Slide 03: Forschungsfrage (Dark Statement) -->
+      <section class="dark-slide" data-background-color="#141413">
+        <div class="statement-wrap">
+          <p class="statement-line">Schützt erneuerbare Wärme</p>
+          <p class="statement-line">Haushalte vor fossilen Preisschocks —</p>
+          <p class="statement-line italic-accent">und wer friert zuletzt?</p>
+        </div>
+        <div class="footer">
+          <span>Zwischenstand  ·  Hickel (2020)  ·  Ökonometrische Empirie EU-27</span>
+          <span class="slide-num">03</span>
+        </div>
       </section>
 
-      <!-- 6. GAS-PFADABHÄNGIGKEIT -->
-      <section>
-        <div class="eyebrow">Befund 2 · Pfadabhängigkeit <span class="slide-num">06</span></div>
-        <h2 class="stitle">Gas-Raumwärme erklärt 41 % der Varianz</h2>
-        <div id="slidePlot2" class="plot-box"></div>
-        <div class="takeaway">Ungewichtet überdecken Kleinstaaten (z. B. Malta) den Effekt — gewichtet &amp; im Monats-Panel hochsignifikant (p = 0,0068)</div>
-      </section>
-
-      <!-- 7. KOMMODIFIZIERUNGS-PARADOXON -->
-      <section>
-        <div class="eyebrow">Befund 3 · Brennstoff-Ansteckung <span class="slide-num">07</span></div>
-        <h2 class="stitle">Alle Heizträger reagieren signifikant auf Großhandelsgas</h2>
-        <div id="slidePlot3" class="plot-box"></div>
-        <div class="takeaway">Pellets (0,116) &amp; Strom (0,116) zeigen identische Gas-Elastizität — Merit-Order &amp; Substitution treiben Preise</div>
-      </section>
-
-      <!-- 8. REGRESSIONSTABELLE -->
-      <section>
-        <div class="eyebrow">Befund 4 · Ökonometrische Kerntabelle <span class="slide-num">08</span></div>
-        <h2 class="stitle">Robuste Schätzer im Überblick</h2>
-        <table class="min-tbl">
-          <thead>
-            <tr>
-              <th>Modell / Kanal</th>
-              <th class="num">Koeffizient</th>
-              <th class="num">p-Wert</th>
-              <th>Einordnung</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="hl">
-              <td>Querschnitt: Gas-Raumwärme → Schock (Bev.-WLS)</td>
-              <td class="num">+2,090</td>
-              <td class="num sig-p">0,0475</td>
-              <td>Signifikant (R² = 0,414)</td>
-            </tr>
-            <tr class="hl">
-              <td>Monats-TWFE: Gasanteil × TTF (N = 3.240)</td>
-              <td class="num">+0,00238</td>
-              <td class="num sig-p">0,0068</td>
-              <td>Stabil mit Erneuerbaren</td>
-            </tr>
-            <tr>
-              <td>Vorkrisen-Placebo 2016–2019 (N = 1.296)</td>
-              <td class="num">+0,00039</td>
-              <td class="num">0,5364</td>
-              <td>Null-Effekt vor Krise</td>
-            </tr>
-            <tr>
-              <td>Merit-Order-Test Strom: Erneuerbare × TTF</td>
-              <td class="num">+0,00047</td>
-              <td class="num">0,6752</td>
-              <td>Kein Schutz unter Merit-Order</td>
-            </tr>
-            <tr class="hl">
-              <td>FD-Panel: Δ Energiepreis → Armut &lt;60 % (t−1)</td>
-              <td class="num">+6,796 pp</td>
-              <td class="num sig-p">0,0008</td>
-              <td>Über doppelt so stark wie &gt;60 %</td>
-            </tr>
-          </tbody>
-        </table>
-        <div class="takeaway">Einschränkung (Jackknife): Hochhebel-Länder (IT, NL bei Gas-WLS; MT+PT bei Wärmepumpen) beeinflussen Einzel-Signifikanzen</div>
-      </section>
-
-      <!-- 9. SOZIALE VERTEILUNG -->
-      <section>
-        <div class="eyebrow">Befund 5 · Grundbedürfnis Wärme <span class="slide-num">09</span></div>
-        <h2 class="stitle">Die Krise traf Einkommensarme mehr als doppelt so hart</h2>
-        <div id="slidePlot4" class="plot-box"></div>
-        <div class="takeaway">2021 → 2023 Anstieg: &lt;60 % Einkommen +3,91 pp vs. &gt;60 % Einkommen +1,78 pp (p = 0,0116) · Hysterese bis 2025</div>
-      </section>
-
-      <!-- 10. VERSTECKTE RATIONIERUNG -->
-      <section>
-        <div class="eyebrow">Befund 6 · Versteckte Rationierung <span class="slide-num">10</span></div>
-        <h2 class="stitle">Schocks führen zu Heizverzicht statt Zahlungsverzug</h2>
-        <div id="slidePlot5" class="plot-box"></div>
-        <div class="takeaway">Kontrolliert für BIP &amp; Heizgradtage: Wärmeentbehrung steigt signifikant (+5,16 / +6,80 pp), Rückstände bleiben null</div>
-      </section>
-
-      <!-- 11. INTERAKTIVE WEB-APP & QR-CODE -->
-      <section>
-        <div class="eyebrow">Offene Plattform <span class="slide-num">11</span></div>
-        <h2 class="stitle">Interaktive Web-App live erkunden</h2>
-        <div class="grid-2" style="align-items:center; margin-top:10px;">
-          <div class="card" style="text-align:center; border-top-color:var(--ember); padding:22px;">
-            <img src="qr_webapp.png" alt="QR-Code zur Web-App" style="width:290px; height:290px; display:block; margin:0 auto 12px auto;" />
-            <div style="font-size:14px; font-weight:700; color:var(--teal); word-break:break-all;">
-              hidd123enna44me.github.io/european-heating-resilience
-            </div>
+      <!-- Slide 04: Datenbasis & Identifikation -->
+      <section data-background-color="#FFFFFF">
+        <div class="swiss-grid">
+          <div class="swiss-left">
+            <h2>Datenbasis &amp;<br />Identifikation</h2>
+            <div class="vermilion-bar"></div>
+            <p>Ökonometrischer Zwischenstand<br />27 EU-Staaten, 2015–2025</p>
           </div>
           <div>
-            <ul class="clean" style="margin-top:8px;">
-              <li>Europakarte mit Zeitregler (2015–2025)</li>
-              <li>Alle Schock- &amp; Verteilungsdaten live filterbar</li>
-              <li>Regressions-Labor (OLS, WLS, FE) + R-Export</li>
-              <li>Code unter CC BY-ND 4.0 · Daten CC BY 4.0</li>
-            </ul>
+            <div class="swiss-row">
+              <div class="swiss-idx">01</div>
+              <div>
+                <div class="swiss-head">12 verknüpfte Datensätze</div>
+                <div class="swiss-sub">Eurostat &amp; Weltbank Pink Sheet, monatlich und jährlich</div>
+              </div>
+            </div>
+            <div class="swiss-row">
+              <div class="swiss-idx">02</div>
+              <div>
+                <div class="swiss-head">Shift-Share-Panel (3.240 Monate)</div>
+                <div class="swiss-sub">Vorkrisen-Heizmix 2020 × europäischer Gaspreis (TTF)</div>
+              </div>
+            </div>
+            <div class="swiss-row">
+              <div class="swiss-idx">03</div>
+              <div>
+                <div class="swiss-head">First-Differences für Energiearmut</div>
+                <div class="swiss-sub">Kontrolle für BIP pro Kopf, Heizgradtage und Länder-FE</div>
+              </div>
+            </div>
+            <div class="swiss-row">
+              <div class="swiss-idx">04</div>
+              <div>
+                <div class="swiss-head">Umfassende Robustheitstests</div>
+                <div class="swiss-sub">Bevölkerungs-WLS, Cluster-SE, Jackknife und Placebo 2016–2019</div>
+              </div>
+            </div>
           </div>
+        </div>
+        <div class="footer">
+          <span>Eurostat · Weltbank (2026)</span>
+          <span class="slide-num">04</span>
         </div>
       </section>
 
-      <!-- 12. ZWISCHENFAZIT & AUSBLICK -->
-      <section>
-        <div class="eyebrow">Ausblick <span class="slide-num">12</span></div>
-        <h2 class="stitle">Zwischenfazit &amp; nächste Schritte bis zur Abgabe</h2>
-        <div class="grid-2" style="margin-top:14px;">
-          <div class="card ember">
-            <h3>Vorläufiges Fazit</h3>
-            <ul class="clean">
-              <li>Gas-Lock-in verstärkt Schocks deutlich</li>
-              <li>Hardware allein schützt nicht vor Ansteckung</li>
-              <li>Ohne Dekommodifizierung droht Heizverzicht</li>
-            </ul>
+      <!-- Slide 05: Chart 1 Austria Heating Fuels -->
+      <section data-background-color="#FFFFFF">
+        <h2 class="slide-title">Österreich: Auch „grüne“ Pellets folgen dem Gas</h2>
+        <div id="chart1" class="chart-wrap"></div>
+        <p class="takeaway">Substitutionsdruck koppelt Biomasse (+125 %) direkt an Erdgas (+214 %)</p>
+        <div class="footer">
+          <span>Eurostat (prc_hicp_midx)</span>
+          <span class="slide-num">05</span>
+        </div>
+      </section>
+
+      <!-- Slide 06: Chart 2 Gas Lock-in WLS -->
+      <section data-background-color="#FFFFFF">
+        <h2 class="slide-title">Gas-Abhängigkeit verstärkt den Preisschock</h2>
+        <div id="chart2" class="chart-wrap"></div>
+        <p class="takeaway">Bevölkerungsgewichtet erklärt der Gasanteil 41 % der Varianz (p = 0,048)</p>
+        <div class="footer">
+          <span>Eurostat (nrg_d_hhq, prc_hicp_midx, demo_pjan)</span>
+          <span class="slide-num">06</span>
+        </div>
+      </section>
+
+      <!-- Slide 07: Chart 3 Cross-Fuel Contagion -->
+      <section data-background-color="#FFFFFF">
+        <h2 class="slide-title">Brennstoff-Ansteckung über alle Wärmeträger</h2>
+        <div id="chart3" class="chart-wrap"></div>
+        <p class="takeaway">Identische Gas-Ansteckung bei Pellets und Strom (Elastizität 0,116)</p>
+        <div class="footer">
+          <span>Panel-FE 2016–2025 · ländergeclusterte Standardfehler</span>
+          <span class="slide-num">07</span>
+        </div>
+      </section>
+
+      <!-- Slide 08: Booktabs Regression Table -->
+      <section data-background-color="#FFFFFF">
+        <h2 class="slide-title">Ökonometrische Kernbefunde</h2>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th style="width:38%;">Modell</th>
+                <th class="num" style="width:16%;">Schätzwert</th>
+                <th class="num" style="width:14%;">p-Wert</th>
+                <th style="width:32%; padding-left:34px;">Einordnung</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="sig">
+                <td class="model-col">Gasanteil × TTF (TWFE, WLS)</td>
+                <td class="num est-col">+0,0024</td>
+                <td class="num p-col">0,007</td>
+                <td class="note-col" style="padding-left:34px;">Robuster Gas-Lock-in</td>
+              </tr>
+              <tr>
+                <td class="model-col">Placebo-Test (2016–2019)</td>
+                <td class="num est-col">+0,0004</td>
+                <td class="num p-col">0,536</td>
+                <td class="note-col" style="padding-left:34px;">Sauberer Nullbefund</td>
+              </tr>
+              <tr>
+                <td class="model-col">Merit-Order Strom (EE × TTF)</td>
+                <td class="num est-col">+0,0005</td>
+                <td class="num p-col">0,675</td>
+                <td class="note-col" style="padding-left:34px;">Gaskraftwerk setzt Preis</td>
+              </tr>
+              <tr class="sig">
+                <td class="model-col">Wärmeentbehrung &lt;60 % (Lag t−1)</td>
+                <td class="num est-col">+6,80 pp</td>
+                <td class="num p-col">&lt;0,001</td>
+                <td class="note-col" style="padding-left:34px;">Starker verzögerter Anstieg</td>
+              </tr>
+              <tr>
+                <td class="model-col">Zahlungsrückstände &lt;60 % (Jahr t)</td>
+                <td class="num est-col">−0,94 pp</td>
+                <td class="num p-col">0,583</td>
+                <td class="note-col" style="padding-left:34px;">Kein Zahlungsausfall</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="table-note">Länder- und Zeit-FE  ·  ländergeclusterte Standardfehler  ·  N = 3.240 Monate  ·  N = 189 Jahre</p>
+        </div>
+        <div class="footer">
+          <span>Eigene Schätzungen · Eurostat &amp; Weltbank</span>
+          <span class="slide-num">08</span>
+        </div>
+      </section>
+
+      <!-- Slide 09: Chart 4 Energy Poverty Gap -->
+      <section data-background-color="#FFFFFF">
+        <h2 class="slide-title">Energiearmut trifft Einkommensarme doppelt so stark</h2>
+        <div id="chart4" class="chart-wrap"></div>
+        <p class="takeaway">Verteilungslücke +2,1 pp (p = 0,012) — 2025 verharrt über Vorkrisenniveau</p>
+        <div class="footer">
+          <span>Eurostat EU-SILC (ilc_mdes01)</span>
+          <span class="slide-num">09</span>
+        </div>
+      </section>
+
+      <!-- Slide 10: Chart 5 Hidden Thermal Rationing -->
+      <section data-background-color="#FFFFFF">
+        <h2 class="slide-title">Versteckte Rationierung statt Zahlungsausfall</h2>
+        <div id="chart5" class="chart-wrap"></div>
+        <p class="takeaway">Heizungsverzicht statt unbezahlter Rechnungen bei ärmeren Haushalten</p>
+        <div class="footer">
+          <span>FD-Panel 2017–2024 · Kontrolle für BIP &amp; Heizgradtage</span>
+          <span class="slide-num">10</span>
+        </div>
+      </section>
+
+      <!-- Slide 11: Implikationen & Nächste Schritte -->
+      <section data-background-color="#FFFFFF">
+        <div class="swiss-grid">
+          <div class="swiss-left">
+            <h2>Implikationen &amp;<br />Nächste Schritte</h2>
+            <div class="vermilion-bar"></div>
+            <p>Ökologische Ökonomie<br />Ausblick bis zur Endabgabe</p>
           </div>
-          <div class="card">
-            <h3>Nächste Arbeitsschritte</h3>
-            <ul class="clean">
-              <li>Einbindung Fiskal-Schutzschirme (Bruegel)</li>
-              <li>Vertiefung Literatur (Hickel, IMF, EZB)</li>
-              <li>Ausarbeitung 12-Seiten-Essay &amp; R-Anhang</li>
-            </ul>
+          <div>
+            <div class="swiss-row">
+              <div class="swiss-idx">01</div>
+              <div>
+                <div class="swiss-head">Marktpreise koppeln grüne Wärme an Gas</div>
+                <div class="swiss-sub">Spotmarktlogik bei Pellets und Strom begrenzt den Schutz</div>
+              </div>
+            </div>
+            <div class="swiss-row">
+              <div class="swiss-idx">02</div>
+              <div>
+                <div class="swiss-head">Dekommodifizierung statt bloßer Subvention</div>
+                <div class="swiss-sub">Hickel (2020): Öffentliche Wärmeinfrastruktur für Grundbedürfnisse</div>
+              </div>
+            </div>
+            <div class="swiss-row">
+              <div class="swiss-idx">03</div>
+              <div>
+                <div class="swiss-head">Offene Limitationen im Blick</div>
+                <div class="swiss-sub">Nationale Preisdeckel (MT, PT) sowie Sensitivität bei IT und NL</div>
+              </div>
+            </div>
+            <div class="swiss-row">
+              <div class="swiss-idx">04</div>
+              <div>
+                <div class="swiss-head">Arbeit bis zur Endabgabe</div>
+                <div class="swiss-sub">Politik-Kontrollen integrieren und Fallstudie Österreich vertiefen</div>
+              </div>
+            </div>
           </div>
+        </div>
+        <div class="footer">
+          <span>Hickel (2020, S. 178, 207–208) · Zwischenstand</span>
+          <span class="slide-num">11</span>
+        </div>
+      </section>
+
+      <!-- Slide 12: Dark Closing + QR -->
+      <section class="dark-slide" data-background-color="#141413">
+        <div class="closing-grid">
+          <div>
+            <div class="vermilion-bar"></div>
+            <h2 class="closing-title">Alle Daten &amp; Modelle<br />live erkunden</h2>
+            <ul class="closing-items">
+              <li>Interaktive Europakarte (2015–2025)</li>
+              <li>Eigenes Regressions-Labor im Browser</li>
+              <li>Vollständige Robustheitstabellen &amp; R-Code</li>
+            </ul>
+            <a class="closing-url" href="../index.html">hidd123enna44me.github.io/european-heating-resilience</a>
+          </div>
+          <div class="qr-wrap">
+            <img src="qr_webapp.png" alt="QR-Code zur interaktiven Web-App" />
+            <div class="qr-caption">QR-Code scannen</div>
+          </div>
+        </div>
+        <div class="footer">
+          <span>Vielen Dank · Fragen &amp; Diskussion</span>
+          <span class="slide-num">12</span>
         </div>
       </section>
 
@@ -429,145 +699,689 @@
   <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
   <script src="../data.js"></script>
   <script>
-    const D = window.EURO_HEAT_DATA;
-    const BG = "rgba(0,0,0,0)";
+    (function () {
+      const D = window.EURO_HEAT_DATA;
+      const BG = "#FFFFFF";
+      const INK = "#141413";
+      const MUTED = "#6E6D69";
+      const STONE = "#8C8A84";
+      const MID_STONE = "#A8A6A0";
+      const LIGHT_STONE = "#C4C2BC";
+      const GRID = "#ECEAE4";
+      const SHOCK_BAND = "#F4F3EF";
+      const VERMILION = "#D9381E";
+      const FONT = "Libre Franklin, Franklin Gothic Book, Arial, sans-serif";
 
-    function drawSlidePlots() {
-      // Plot 1: Österreichische Heizpreise (2019 = 100)
-      const startIdx = D.monthly.dates.findIndex(d => d >= "2019-01");
-      const endIdx   = D.monthly.dates.findIndex(d => d > "2024-12");
-      const dates = D.monthly.dates.slice(startIdx, endIdx > 0 ? endIdx : undefined);
-      const at = D.monthly.hicp.AT;
-      const fuels = [
-        ["CP0452", "Erdgas (+214 %)", "#C84B31"],
-        ["CP0454", "Pellets/Holz (+125 %)", "#D48C28"],
-        ["CP0453", "Heizöl (+112 %)", "#5F6B73"],
-        ["CP0455", "Fernwärme (+109 %)", "#7B5EA7"],
-        ["CP0451", "Strom (+55 %)", "#2A6F68"]
-      ];
-      Plotly.react("slidePlot1", fuels.map(([k, lbl, col]) => ({
-        type: "scatter", mode: "lines", name: lbl, x: dates,
-        y: at[k].slice(startIdx, endIdx > 0 ? endIdx : undefined),
-        line: { color: col, width: 3 }
-      })), {
-        margin: { t: 10, b: 40, l: 60, r: 20 },
-        yaxis: { title: "Preisindex (2019 = 100)" },
-        legend: { orientation: "h", y: -0.18, font: { size: 14 } },
-        paper_bgcolor: BG, plot_bgcolor: BG
-      }, { responsive: true, displaylogo: false });
+      const deNum = (v, d = 1) => Number(v).toFixed(d).replace(".", ",");
 
-      // Plot 2: Gas-Raumwärme vs Preisschock
-      const eu = D.shock.filter(r => r.is_eu27 && Number.isFinite(r.sh_gas_2020) && Number.isFinite(r.cp045_peak_pct));
-      const atRow = eu.find(r => r.geo === "AT");
-      const oth = eu.filter(r => r.geo !== "AT");
-      Plotly.react("slidePlot2", [
-        {
-          type: "scatter", mode: "lines", name: "Bev.-gewichtet WLS (R² = 0,414)",
-          x: [0, 84], y: [24.5, 24.5 + 2.0902 * 84], line: { color: "#2A6F68", width: 3.5 }
-        },
-        {
-          type: "scatter", mode: "lines", name: "Ungewichtet OLS (R² = 0,161)",
-          x: [0, 84], y: [65.6, 65.6 + 1.0747 * 84], line: { color: "#5F6B73", width: 2, dash: "dash" }
-        },
-        {
-          type: "scatter", mode: "markers+text", name: "EU-27",
-          x: oth.map(r => r.sh_gas_2020), y: oth.map(r => r.cp045_peak_pct),
-          text: oth.map(r => r.geo), textposition: "top center", textfont: { size: 11 },
-          marker: { size: oth.map(r => Math.max(8, Math.sqrt(r.pop_m20) * 4.5)), color: "rgba(42,111,104,0.75)" }
-        },
-        {
-          type: "scatter", mode: "markers+text", name: "Österreich (AT)",
-          x: [atRow.sh_gas_2020], y: [atRow.cp045_peak_pct],
-          text: ["AT"], textposition: "top center", textfont: { size: 13, color: "#C84B31" },
-          marker: { size: Math.max(11, Math.sqrt(atRow.pop_m20) * 4.5), color: "#C84B31" }
-        }
-      ], {
-        margin: { t: 10, b: 45, l: 65, r: 20 },
-        xaxis: { title: "2020 Erdgas-Anteil an Raumwärme (%)" },
-        yaxis: { title: "Max. CP045-Schock 2021–23 (%)" },
-        legend: { orientation: "h", y: -0.2, font: { size: 13 } },
-        paper_bgcolor: BG, plot_bgcolor: BG
-      }, { responsive: true, displaylogo: false });
+      const baseLayout = (overrides = {}) => Object.assign({
+        paper_bgcolor: BG,
+        plot_bgcolor: BG,
+        font: { family: FONT, size: 14, color: MUTED },
+        showlegend: false,
+        hovermode: "closest",
+        margin: { l: 72, r: 175, t: 22, b: 56 }
+      }, overrides);
 
-      // Plot 3: Brennstoff-Ansteckung
-      const t2Map = { CP0452: "Erdgas", CP0454: "Pellets/Holz", CP0451: "Strom", CP0453: "Heizöl", CP0455: "Fernwärme" };
-      const t2 = D.research.table2_passthrough.filter(r => t2Map[r.coicop]).sort((a, b) => a.ttf_elast - b.ttf_elast);
-      Plotly.react("slidePlot3", [{
-        type: "scatter", mode: "markers+text",
-        x: t2.map(r => r.ttf_elast), y: t2.map(r => t2Map[r.coicop]),
-        text: t2.map(r => r.ttf_elast.toFixed(3)), textposition: "top center", textfont: { size: 13 },
-        error_x: { type: "data", array: t2.map(r => 1.96 * r.ttf_se_cl), visible: true, color: "#C84B31", thickness: 2.5 },
-        marker: { color: "#C84B31", size: 12 }
-      }], {
-        margin: { t: 10, b: 48, l: 145, r: 25 },
-        xaxis: { title: "Elastizität auf europ. Großhandelsgas (TTF, 6M-Ø)", range: [0, 0.28] },
-        paper_bgcolor: BG, plot_bgcolor: BG
-      }, { responsive: true, displaylogo: false });
+      const plotCfg = { displayModeBar: false, responsive: true };
 
-      // Plot 4: Wärmeentbehrung 2015–2025
-      const ep = D.research.epov_trajectory;
-      Plotly.react("slidePlot4", [
-        { type: "scatter", mode: "lines+markers", name: "Einkommensarm (<60 %)", x: ep.map(r => r.year), y: ep.map(r => r.b60), line: { color: "#C84B31", width: 3.5 } },
-        { type: "scatter", mode: "lines+markers", name: "Gesamtbevölkerung", x: ep.map(r => r.year), y: ep.map(r => r.total), line: { color: "#1C252C", width: 2.8 } },
-        { type: "scatter", mode: "lines+markers", name: "Über 60 % Median", x: ep.map(r => r.year), y: ep.map(r => r.a60), line: { color: "#2A6F68", width: 2.8 } }
-      ], {
-        shapes: [{ type: "rect", x0: 2021, x1: 2023, y0: 0, y1: 1, yref: "paper", fillcolor: "rgba(200,75,49,0.12)", line: { width: 0 } }],
-        margin: { t: 10, b: 40, l: 60, r: 20 },
-        xaxis: { dtick: 1 }, yaxis: { title: "Wohnung nicht warm haltbar (%)" },
-        legend: { orientation: "h", y: -0.18, font: { size: 14 } },
-        paper_bgcolor: BG, plot_bgcolor: BG
-      }, { responsive: true, displaylogo: false });
+      function renderChart1() {
+        const dates = D.monthly.dates;
+        const hicpAt = D.monthly.hicp.AT;
+        const idx19 = [];
+        const idxPlot = [];
+        dates.forEach((ds, i) => {
+          const yr = parseInt(ds.slice(0, 4), 10);
+          if (yr === 2019) idx19.push(i);
+          if (yr >= 2019 && yr <= 2024) idxPlot.push(i);
+        });
+        const plotDates = idxPlot.map(i => dsToIso(dates[i]));
 
-      // Plot 5: Versteckte Rationierung
-      const lbl5 = {
-        d_B60: "Wärmeentbehrung <60 %", d_TOTAL: "Wärmeentbehrung Gesamt",
-        d_A60: "Wärmeentbehrung >60 %", d_arr_B60: "Zahlungsrückstände <60 %", d_arr_TOT: "Zahlungsrückstände Gesamt"
-      };
-      const t4 = D.research.table4_epov_fd.filter(r => r.weighting === "Unweighted" && lbl5[r.outcome]);
-      const now = t4.filter(r => r.term === "d_ln_p");
-      const lag = t4.filter(r => r.term === "d_ln_p1");
-      Plotly.react("slidePlot5", [
-        {
-          type: "scatter", mode: "markers", name: "Gleichzeitig (t)",
-          x: now.map(r => r.est), y: now.map(r => lbl5[r.outcome]),
-          error_x: { type: "data", array: now.map(r => 1.96 * r.se_cl), visible: true, color: "#1C252C", thickness: 2.2 },
-          marker: { color: "#1C252C", size: 11 }
-        },
-        {
-          type: "scatter", mode: "markers", name: "1-Jahres-Lag (t−1)",
-          x: lag.map(r => r.est), y: lag.map(r => lbl5[r.outcome]),
-          error_x: { type: "data", array: lag.map(r => 1.96 * r.se_cl), visible: true, color: "#C84B31", thickness: 2.2 },
-          marker: { color: "#C84B31", size: 11, symbol: "diamond" }
-        }
-      ], {
-        shapes: [{ type: "line", x0: 0, x1: 0, y0: -0.5, y1: 4.5, line: { dash: "dash", color: "#8C8478" } }],
-        margin: { t: 10, b: 45, l: 235, r: 20 },
-        xaxis: { title: "Prozentpunkte je Einheit Δ ln(CP045) (inkl. BIP & HDD)" },
-        yaxis: { categoryorder: "array", categoryarray: Object.values(lbl5).reverse() },
-        legend: { orientation: "h", y: -0.2, font: { size: 14 } },
-        paper_bgcolor: BG, plot_bgcolor: BG
-      }, { responsive: true, displaylogo: false });
-    }
+        function dsToIso(s) { return s + "-01"; }
 
-    Reveal.initialize({
-      hash: true,
-      width: 1280,
-      height: 720,
-      margin: 0.02,
-      transition: "fade",
-      controls: true,
-      progress: true
-    }).then(() => {
-      drawSlidePlots();
-      Reveal.on("slidechanged", () => {
-        setTimeout(() => {
-          ["slidePlot1", "slidePlot2", "slidePlot3", "slidePlot4", "slidePlot5"].forEach(id => {
-            const el = document.getElementById(id);
-            if (el && el.data) Plotly.Plots.resize(el);
+        const seriesMeta = [
+          { code: "CP0452", name: "Erdgas", color: VERMILION, width: 3.0, focal: true },
+          { code: "CP0454", name: "Pellets & Holz", color: INK, width: 2.3, focal: false },
+          { code: "CP0453", name: "Heizöl", color: STONE, width: 1.6, focal: false },
+          { code: "CP0455", name: "Fernwärme", color: MID_STONE, width: 1.6, focal: false },
+          { code: "CP0451", name: "Strom", color: LIGHT_STONE, width: 1.6, focal: false }
+        ];
+
+        const traces = [];
+        const annotations = [
+          {
+            x: "2019-02-01",
+            y: 86,
+            text: "2019 = 100",
+            showarrow: false,
+            xanchor: "left",
+            font: { size: 12, color: MUTED }
+          }
+        ];
+
+        const endItems = [];
+        seriesMeta.forEach(m => {
+          const arr = hicpAt[m.code];
+          const b19 = idx19.reduce((s, i) => s + arr[i], 0) / idx19.length;
+          const y = idxPlot.map(i => 100 * arr[i] / b19);
+          const peakPct = Math.round(Math.max(...y) - 100);
+          const peakIdx = y.indexOf(Math.max(...y));
+
+          traces.push({
+            type: "scatter",
+            mode: "lines",
+            x: plotDates,
+            y: y,
+            name: m.name,
+            line: { color: m.color, width: m.width },
+            hovertemplate: `${m.name}: %{y:.1f}<extra></extra>`
           });
-        }, 60);
+
+          if (m.focal) {
+            traces.push({
+              type: "scatter",
+              mode: "markers",
+              x: [plotDates[peakIdx]],
+              y: [y[peakIdx]],
+              marker: { size: 9, color: VERMILION, line: { color: BG, width: 1.8 } },
+              hoverinfo: "skip"
+            });
+            annotations.push({
+              x: plotDates[peakIdx],
+              y: y[peakIdx],
+              ax: 46,
+              ay: -14,
+              text: `<b>Spitze +${peakPct} %</b>`,
+              showarrow: false,
+              xanchor: "left",
+              font: { size: 13.5, color: VERMILION }
+            });
+          }
+
+          endItems.push({
+            label: `${m.name} (+${peakPct} %)`,
+            yEnd: y[y.length - 1],
+            yPos: y[y.length - 1],
+            color: m.code === "CP0451" ? MUTED : m.color,
+            bold: m.code === "CP0452" || m.code === "CP0454"
+          });
+        });
+
+        endItems.sort((a, b) => a.yEnd - b.yEnd);
+        for (let iter = 0; iter < 40; iter++) {
+          let moved = false;
+          for (let k = 0; k < endItems.length - 1; k++) {
+            const diff = endItems[k + 1].yPos - endItems[k].yPos;
+            if (diff < 20) {
+              const push = 0.5 * (20 - diff);
+              endItems[k].yPos -= push;
+              endItems[k + 1].yPos += push;
+              moved = true;
+            }
+          }
+          if (!moved) break;
+        }
+
+        endItems.forEach(it => {
+          annotations.push({
+            x: "2025-02-05",
+            y: it.yPos,
+            text: it.bold ? `<b>${it.label}</b>` : it.label,
+            showarrow: false,
+            xanchor: "left",
+            font: { size: 13.5, color: it.color }
+          });
+        });
+
+        const layout = baseLayout({
+          margin: { l: 72, r: 195, t: 18, b: 48 },
+          xaxis: {
+            range: ["2019-01-01", "2025-01-15"],
+            showgrid: false,
+            zeroline: false,
+            linecolor: LIGHT_STONE,
+            linewidth: 1,
+            dtick: "M12",
+            tickformat: "%Y",
+            tickfont: { size: 13, color: MUTED }
+          },
+          yaxis: {
+            range: [60, 345],
+            tickvals: [100, 150, 200, 250, 300],
+            gridcolor: GRID,
+            gridwidth: 0.7,
+            zeroline: false,
+            title: { text: "Preisindex (2019 = 100)", font: { size: 14, color: MUTED } },
+            tickfont: { size: 13, color: MUTED }
+          },
+          shapes: [
+            {
+              type: "rect",
+              xref: "x",
+              yref: "paper",
+              x0: "2021-01-01",
+              x1: "2023-12-31",
+              y0: 0,
+              y1: 1,
+              fillcolor: SHOCK_BAND,
+              line: { width: 0 },
+              layer: "below"
+            },
+            {
+              type: "line",
+              xref: "paper",
+              yref: "y",
+              x0: 0,
+              x1: 1,
+              y0: 100,
+              y1: 100,
+              line: { color: MID_STONE, width: 1, dash: "dot" },
+              layer: "below"
+            }
+          ],
+          annotations
+        });
+
+        Plotly.newPlot("chart1", traces, layout, plotCfg);
+      }
+
+      function fitWeightedLine(xs, ys, ws) {
+        const n = xs.length;
+        const wSum = ws.reduce((a, b) => a + b, 0);
+        const mx = xs.reduce((s, x, i) => s + ws[i] * x, 0) / wSum;
+        const my = ys.reduce((s, y, i) => s + ws[i] * y, 0) / wSum;
+        let num = 0, den = 0;
+        for (let i = 0; i < n; i++) {
+          num += ws[i] * (xs[i] - mx) * (ys[i] - my);
+          den += ws[i] * (xs[i] - mx) * (xs[i] - mx);
+        }
+        const b1 = num / den;
+        const b0 = my - b1 * mx;
+        const sse = ys.reduce((s, y, i) => s + ws[i] * (y - (b0 + b1 * xs[i])) ** 2, 0);
+        const sst = ys.reduce((s, y, i) => s + ws[i] * (y - my) ** 2, 0);
+        return { b0, b1, r2: 1 - sse / sst, s2: sse / (n - 2), mx, sxx: den, wSum };
+      }
+
+      function renderChart2() {
+        const rows = D.shock.filter(r => r.is_eu27 && r.sh_gas_2020 != null && r.cp045_peak_pct != null && r.pop20 != null);
+        const xs = rows.map(r => r.sh_gas_2020);
+        const ys = rows.map(r => r.cp045_peak_pct);
+        const ws = rows.map(r => r.pop20);
+        const maxPop = Math.max(...rows.map(r => r.pop_m20));
+
+        const ols = fitWeightedLine(xs, ys, xs.map(() => 1));
+        const wls = fitWeightedLine(xs, ys, ws);
+        const gridX = Array.from({ length: 60 }, (_, i) => i * (88 / 59));
+        const tCrit = 2.0595; // t_{0.975, df=25}
+        const avgW = wls.wSum / rows.length;
+        const ciLo = [];
+        const ciHi = [];
+        const yWls = gridX.map(gx => {
+          const pred = wls.b0 + wls.b1 * gx;
+          const se = Math.sqrt((wls.s2 / avgW) * (1 / rows.length + ((gx - wls.mx) ** 2) / (wls.sxx / avgW)));
+          ciLo.push(pred - tCrit * se);
+          ciHi.push(pred + tCrit * se);
+          return pred;
+        });
+        const yOls = gridX.map(gx => ols.b0 + ols.b1 * gx);
+
+        const nonAt = rows.filter(r => r.geo !== "AT");
+        const at = rows.find(r => r.geo === "AT");
+        const toDiam = p => 9 + 25 * Math.sqrt(p / maxPop);
+
+        const labelCfg = {
+          NL: { dx: -14, dy: -16, col: INK },
+          IT: { dx: 18, dy: -18, col: INK },
+          DE: { dx: 22, dy: 16, col: INK },
+          AT: { dx: -14, dy: 18, col: VERMILION },
+          FR: { dx: -16, dy: 20, col: INK },
+          BE: { dx: -14, dy: -16, col: INK },
+          EE: { dx: 12, dy: -12, col: INK },
+          MT: { dx: 14, dy: -11, col: INK },
+          SE: { dx: 14, dy: -12, col: INK }
+        };
+
+        const annotations = [
+          {
+            xref: "paper", yref: "paper", x: 0.015, y: 0.98,
+            text: "Kreisgröße = Bevölkerung 2020",
+            showarrow: false, xanchor: "left", yanchor: "top",
+            font: { size: 12.5, color: MUTED }
+          },
+          {
+            x: 89.2, y: yWls[yWls.length - 1],
+            text: `<b>Bevölkerungs-WLS<br>R² = ${deNum(wls.r2, 2)} · p = 0,048</b>`,
+            showarrow: false, xanchor: "left",
+            font: { size: 13, color: VERMILION }
+          },
+          {
+            x: 89.2, y: yOls[yOls.length - 1],
+            text: `Ungewichtet OLS<br>R² = ${deNum(ols.r2, 2)} · p = 0,20`,
+            showarrow: false, xanchor: "left",
+            font: { size: 12.5, color: MUTED }
+          }
+        ];
+
+        rows.forEach(r => {
+          if (labelCfg[r.geo]) {
+            const c = labelCfg[r.geo];
+            annotations.push({
+              x: r.sh_gas_2020,
+              y: r.cp045_peak_pct,
+              ax: c.dx,
+              ay: c.dy,
+              text: r.geo === "AT" ? "<b>AT</b>" : r.geo,
+              showarrow: true,
+              arrowwidth: 0.01,
+              arrowcolor: "rgba(0,0,0,0)",
+              font: { size: r.geo === "AT" ? 13.5 : 12.5, color: c.col }
+            });
+          }
+        });
+
+        const traces = [
+          {
+            type: "scatter", mode: "lines", x: gridX, y: ciHi,
+            line: { width: 0 }, hoverinfo: "skip"
+          },
+          {
+            type: "scatter", mode: "lines", x: gridX, y: ciLo,
+            fill: "tonexty", fillcolor: "rgba(217, 56, 30, 0.07)",
+            line: { width: 0 }, hoverinfo: "skip"
+          },
+          {
+            type: "scatter", mode: "lines", x: gridX, y: yOls,
+            line: { color: STONE, width: 1.5, dash: "dash" },
+            hoverinfo: "skip"
+          },
+          {
+            type: "scatter", mode: "lines", x: gridX, y: yWls,
+            line: { color: VERMILION, width: 2.5 },
+            hoverinfo: "skip"
+          },
+          {
+            type: "scatter",
+            mode: "markers",
+            x: nonAt.map(r => r.sh_gas_2020),
+            y: nonAt.map(r => r.cp045_peak_pct),
+            text: nonAt.map(r => `${r.name} (${r.geo})<br>Gasanteil: ${deNum(r.sh_gas_2020, 1)} %<br>Preisschock: +${deNum(r.cp045_peak_pct, 1)} %<br>Bevölkerung: ${deNum(r.pop_m20, 1)} Mio.`),
+            hovertemplate: "%{text}<extra></extra>",
+            marker: {
+              size: nonAt.map(r => toDiam(r.pop_m20)),
+              color: "rgba(228, 226, 220, 0.88)",
+              line: { color: "#575651", width: 1.1 }
+            }
+          },
+          {
+            type: "scatter",
+            mode: "markers",
+            x: [at.sh_gas_2020],
+            y: [at.cp045_peak_pct],
+            text: [`Österreich (AT)<br>Gasanteil: ${deNum(at.sh_gas_2020, 1)} %<br>Preisschock: +${deNum(at.cp045_peak_pct, 1)} %<br>Bevölkerung: ${deNum(at.pop_m20, 1)} Mio.`],
+            hovertemplate: "%{text}<extra></extra>",
+            marker: {
+              size: toDiam(at.pop_m20),
+              color: VERMILION,
+              line: { color: BG, width: 1.6 }
+            }
+          }
+        ];
+
+        const layout = baseLayout({
+          margin: { l: 74, r: 175, t: 16, b: 56 },
+          xaxis: {
+            range: [-4, 90],
+            tickvals: [0, 20, 40, 60, 80],
+            showgrid: false,
+            zeroline: false,
+            linecolor: LIGHT_STONE,
+            linewidth: 1,
+            title: { text: "Erdgasanteil an Raumwärme 2020 (%)", font: { size: 14, color: MUTED } },
+            tickfont: { size: 13, color: MUTED }
+          },
+          yaxis: {
+            range: [-15, 290],
+            tickvals: [0, 50, 100, 150, 200, 250],
+            gridcolor: GRID,
+            gridwidth: 0.7,
+            zeroline: false,
+            title: { text: "Max. Energiepreisschock 2021–23 (%)", font: { size: 14, color: MUTED } },
+            tickfont: { size: 13, color: MUTED }
+          },
+          annotations
+        });
+
+        Plotly.newPlot("chart2", traces, layout, plotCfg);
+      }
+
+      function renderChart3() {
+        const order = ["CP0455", "CP0453", "CP0451", "CP0454", "CP0452"];
+        const labels = {
+          CP0452: "Erdgas",
+          CP0454: "Pellets & Holz",
+          CP0451: "Strom",
+          CP0453: "Heizöl",
+          CP0455: "Fernwärme"
+        };
+        const t2 = D.research.table2_passthrough;
+        const rows = order.map(c => t2.find(r => r.coicop === c));
+
+        const traces = [];
+        const annotations = [
+          {
+            x: 0.206, y: 2.5,
+            text: "<b>Identische Ansteckung<br>wie Strom (0,116)</b>",
+            showarrow: false, xanchor: "left",
+            font: { size: 13.5, color: VERMILION }
+          }
+        ];
+
+        rows.forEach((r, idx) => {
+          const est = r.ttf_elast;
+          const lo = est - 1.96 * r.ttf_se_cl;
+          const hi = est + 1.96 * r.ttf_se_cl;
+          const col = (r.coicop === "CP0454" || r.coicop === "CP0451")
+            ? VERMILION : (r.coicop === "CP0452" ? INK : STONE);
+
+          traces.push({
+            type: "scatter", mode: "lines",
+            x: [lo, hi], y: [idx, idx],
+            line: { color: col, width: 4.5 },
+            hoverinfo: "skip"
+          });
+          traces.push({
+            type: "scatter", mode: "markers",
+            x: [est], y: [idx],
+            marker: { size: 13, color: col },
+            hovertemplate: `${labels[r.coicop]}<br>TTF-Elastizität: ${deNum(est, 3)}<br>95 %-KI: [${deNum(lo, 3)}; ${deNum(hi, 3)}]<extra></extra>`
+          });
+          annotations.push({
+            x: hi + 0.008, y: idx,
+            text: col === STONE ? deNum(est, 3) : `<b>${deNum(est, 3)}</b>`,
+            showarrow: false, xanchor: "left",
+            font: { size: 14, color: col }
+          });
+        });
+
+        const layout = baseLayout({
+          margin: { l: 150, r: 90, t: 18, b: 56 },
+          xaxis: {
+            range: [-0.01, 0.285],
+            tickvals: [0, 0.05, 0.10, 0.15, 0.20, 0.25],
+            ticktext: ["0,00", "0,05", "0,10", "0,15", "0,20", "0,25"],
+            gridcolor: GRID,
+            gridwidth: 0.7,
+            zeroline: true,
+            zerolinecolor: INK,
+            zerolinewidth: 1.2,
+            linecolor: LIGHT_STONE,
+            linewidth: 1,
+            title: { text: "Elastizität auf europ. Großhandelsgas (TTF, 6M-Ø)", font: { size: 14, color: MUTED } },
+            tickfont: { size: 13, color: MUTED }
+          },
+          yaxis: {
+            range: [-0.55, 4.55],
+            tickvals: [0, 1, 2, 3, 4],
+            ticktext: order.map(c => `<b>${labels[c]}</b>`),
+            showgrid: false,
+            zeroline: false,
+            tickfont: { size: 15, color: INK }
+          },
+          shapes: [
+            { type: "line", x0: 0.194, x1: 0.200, y0: 2.0, y1: 2.0, line: { color: VERMILION, width: 1.3 } },
+            { type: "line", x0: 0.200, x1: 0.200, y0: 2.0, y1: 3.0, line: { color: VERMILION, width: 1.3 } },
+            { type: "line", x0: 0.194, x1: 0.200, y0: 3.0, y1: 3.0, line: { color: VERMILION, width: 1.3 } }
+          ],
+          annotations
+        });
+
+        Plotly.newPlot("chart3", traces, layout, plotCfg);
+      }
+
+      function renderChart4() {
+        const ep = D.research.epov_trajectory;
+        const years = ep.map(r => r.year);
+        const b60 = ep.map(r => r.b60);
+        const a60 = ep.map(r => r.a60);
+        const keyYrs = [2021, 2023, 2025];
+
+        const traces = [
+          {
+            type: "scatter", mode: "lines",
+            x: years, y: b60,
+            line: { color: VERMILION, width: 3.5 },
+            hovertemplate: "Einkommensarm (&lt;60 %): %{y:.1f} %<extra></extra>"
+          },
+          {
+            type: "scatter", mode: "lines",
+            x: years, y: a60,
+            line: { color: STONE, width: 2.4 },
+            hovertemplate: "Über 60 % Median: %{y:.1f} %<extra></extra>"
+          },
+          {
+            type: "scatter", mode: "markers",
+            x: keyYrs,
+            y: keyYrs.map(yr => b60[years.indexOf(yr)]),
+            marker: { size: 10, color: VERMILION, line: { color: BG, width: 1.8 } },
+            hoverinfo: "skip"
+          },
+          {
+            type: "scatter", mode: "markers",
+            x: keyYrs,
+            y: keyYrs.map(yr => a60[years.indexOf(yr)]),
+            marker: { size: 9, color: STONE, line: { color: BG, width: 1.8 } },
+            hoverinfo: "skip"
+          }
+        ];
+
+        const annotations = [
+          {
+            x: 2022, y: 24.2,
+            text: "<b>PREISSCHOCK</b>",
+            showarrow: false,
+            font: { size: 11.5, color: MUTED }
+          },
+          {
+            x: 2025.22, y: b60[b60.length - 1],
+            text: "<b>Einkommensarm<br>(&lt;60 % Median)</b>",
+            showarrow: false, xanchor: "left",
+            font: { size: 14, color: VERMILION }
+          },
+          {
+            x: 2025.22, y: a60[a60.length - 1],
+            text: "Über 60 % Median",
+            showarrow: false, xanchor: "left",
+            font: { size: 13.5, color: MUTED }
+          }
+        ];
+
+        keyYrs.forEach(yr => {
+          const i = years.indexOf(yr);
+          annotations.push({
+            x: yr, y: b60[i],
+            ay: yr === 2021 ? 18 : -16,
+            ax: yr === 2025 ? -8 : 0,
+            text: `<b>${deNum(b60[i], 1)} %</b>`,
+            showarrow: true, arrowwidth: 0.01, arrowcolor: "rgba(0,0,0,0)",
+            font: { size: 13, color: VERMILION }
+          });
+          annotations.push({
+            x: yr, y: a60[i],
+            ay: yr === 2023 ? -16 : 18,
+            ax: 0,
+            text: `${deNum(a60[i], 1)} %`,
+            showarrow: true, arrowwidth: 0.01, arrowcolor: "rgba(0,0,0,0)",
+            font: { size: 12.5, color: MUTED }
+          });
+        });
+
+        const layout = baseLayout({
+          margin: { l: 72, r: 175, t: 18, b: 48 },
+          xaxis: {
+            range: [2014.8, 2025.2],
+            tickvals: years,
+            showgrid: false,
+            zeroline: false,
+            linecolor: LIGHT_STONE,
+            linewidth: 1,
+            tickfont: { size: 13, color: MUTED }
+          },
+          yaxis: {
+            range: [2, 25.5],
+            tickvals: [5, 10, 15, 20, 25],
+            gridcolor: GRID,
+            gridwidth: 0.7,
+            zeroline: false,
+            title: { text: "Wohnung nicht warm haltbar (%)", font: { size: 14, color: MUTED } },
+            tickfont: { size: 13, color: MUTED }
+          },
+          shapes: [
+            {
+              type: "rect",
+              xref: "x", yref: "paper",
+              x0: 2021, x1: 2023, y0: 0, y1: 1,
+              fillcolor: SHOCK_BAND,
+              line: { width: 0 },
+              layer: "below"
+            }
+          ],
+          annotations
+        });
+
+        Plotly.newPlot("chart4", traces, layout, plotCfg);
+      }
+
+      function renderChart5() {
+        const t4 = D.research.table4_epov_fd.filter(
+          r => r.weighting === "Unweighted" && (r.term === "d_ln_p" || r.term === "d_ln_p1")
+        );
+        const rowsOrder = [
+          { outcome: "d_arr_TOT", label: "Zahlungsrückstände: Gesamt", isEpov: false },
+          { outcome: "d_arr_B60", label: "Zahlungsrückstände: <60 %", isEpov: false },
+          { outcome: "d_A60", label: "Wärmeentbehrung: >60 %", isEpov: true },
+          { outcome: "d_B60", label: "Wärmeentbehrung: <60 %", isEpov: true }
+        ];
+
+        const traces = [];
+        const annotations = [
+          {
+            xref: "paper", yref: "paper", x: 0.65, y: 1.07,
+            text: `<span style="color:${INK}"><b>● Jahr t (oben)</b></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:${VERMILION}"><b>● Folgejahr t−1 (unten)</b></span>`,
+            showarrow: false, xanchor: "left",
+            font: { size: 13.5 }
+          }
+        ];
+
+        rowsOrder.forEach((ro, idx) => {
+          [
+            { term: "d_ln_p", dy: 0.16, lag: false },
+            { term: "d_ln_p1", dy: -0.16, lag: true }
+          ].forEach(cfg => {
+            const rec = t4.find(r => r.outcome === ro.outcome && r.term === cfg.term);
+            const lo = rec.est - 1.96 * rec.se_cl;
+            const hi = rec.est + 1.96 * rec.se_cl;
+            const y = idx + cfg.dy;
+            const col = cfg.lag ? (ro.isEpov ? VERMILION : MID_STONE) : (ro.isEpov ? INK : STONE);
+
+            traces.push({
+              type: "scatter", mode: "lines",
+              x: [lo, hi], y: [y, y],
+              line: { color: col, width: 3.8 },
+              hoverinfo: "skip"
+            });
+            traces.push({
+              type: "scatter", mode: "markers",
+              x: [rec.est], y: [y],
+              marker: { size: 11, color: col },
+              hovertemplate: `${ro.label} (${cfg.lag ? "t−1" : "t"})<br>Schätzwert: ${deNum(rec.est, 2)} pp<br>p = ${deNum(rec.p_cl, 3)}<extra></extra>`
+            });
+
+            const sig = rec.p_cl < 0.05;
+            const lbl = sig ? `<b>${rec.est > 0 ? "+" : ""}${deNum(rec.est, 1)} pp</b>` : "nicht signifikant";
+            annotations.push({
+              x: hi + 0.25, y: y,
+              text: lbl,
+              showarrow: false, xanchor: "left",
+              font: { size: 12.5, color: sig ? col : MUTED }
+            });
+          });
+        });
+
+        const layout = baseLayout({
+          margin: { l: 235, r: 45, t: 38, b: 56 },
+          xaxis: {
+            range: [-6.2, 12.6],
+            tickvals: [-5.0, -2.5, 0.0, 2.5, 5.0, 7.5, 10.0],
+            ticktext: ["−5,0", "−2,5", "0,0", "2,5", "5,0", "7,5", "10,0"],
+            gridcolor: GRID,
+            gridwidth: 0.7,
+            zeroline: false,
+            linecolor: LIGHT_STONE,
+            linewidth: 1,
+            title: { text: "Prozentpunkte je Einheit Δ ln(CP045) (inkl. BIP & Heizgradtage)", font: { size: 14, color: MUTED } },
+            tickfont: { size: 13, color: MUTED }
+          },
+          yaxis: {
+            range: [-0.55, 3.52],
+            tickvals: [0, 1, 2, 3],
+            ticktext: rowsOrder.map(r => `<b>${r.label}</b>`),
+            showgrid: false,
+            zeroline: false,
+            tickfont: { size: 14.5, color: INK }
+          },
+          shapes: [
+            {
+              type: "line", xref: "x", yref: "paper",
+              x0: 0, x1: 0, y0: 0, y1: 1,
+              line: { color: STONE, width: 1.2, dash: "dot" },
+              layer: "below"
+            },
+            {
+              type: "line", xref: "paper", yref: "y",
+              x0: 0, x1: 1, y0: 1.5, y1: 1.5,
+              line: { color: GRID, width: 1.5 },
+              layer: "below"
+            }
+          ],
+          annotations
+        });
+
+        Plotly.newPlot("chart5", traces, layout, plotCfg);
+      }
+
+      const deck = new Reveal({
+        width: 1280,
+        height: 720,
+        margin: 0,
+        center: false,
+        hash: true,
+        controls: true,
+        progress: true,
+        transition: "fade",
+        transitionSpeed: "fast"
       });
-    });
+
+      function syncBodyClass(slideEl) {
+        if (!slideEl) return;
+        const isDark = slideEl.classList.contains("dark-slide");
+        document.body.classList.toggle("is-dark-slide", isDark);
+        document.body.style.backgroundColor = isDark ? "#141413" : "#FFFFFF";
+        ["chart1", "chart2", "chart3", "chart4", "chart5"].forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.data) Plotly.Plots.resize(el);
+        });
+      }
+
+      deck.initialize().then(() => {
+        renderChart1();
+        renderChart2();
+        renderChart3();
+        renderChart4();
+        renderChart5();
+        syncBodyClass(deck.getCurrentSlide());
+        deck.on("slidechanged", ev => syncBodyClass(ev.currentSlide));
+      });
+    })();
   </script>
 </body>
 </html>
