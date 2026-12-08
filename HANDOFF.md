@@ -142,7 +142,7 @@ If your group pivots away from heating costs, these datasets were already verifi
 - [ ] **Page Count** matches `2 pages × number of students`.
 - [ ] **Consistent Citation Style** (APA / Chicago / etc.) and complete *Quellenverzeichnis*.
 - [ ] **Presentation (12–15 min)** prepared for your assigned date (focus on reflection + current progress or results).
-- [ ] **QR Code for Live Web App** placed on the presentation slides *(explicitly requested reminder!)* so the class/instructor can explore the interactive map & regressions live.
+- [x] **QR Code for Live Web App** placed on the presentation slides *(added on Slide 11 of both `presentation/Praesentation_Waermeresilienz.pptx` and `app/slides/index.html` via `qr_webapp.png`, linking to `https://hidd123enna44me.github.io/european-heating-resilience/`)*!
 
 ---
 
@@ -166,7 +166,9 @@ If your group pivots away from heating costs, these datasets were already verifi
 
 - **GitHub & GitHub Pages (Primary Live Hosting):**
   - **Repository:** `https://github.com/hidd123enna44me/european-heating-resilience`
-  - **Live URL:** `https://hidd123enna44me.github.io/european-heating-resilience/` (auto-deployed from `app/` via `.github/workflows/pages.yml`).
+  - **Live Web App (German):** `https://hidd123enna44me.github.io/european-heating-resilience/`
+  - **Live Interactive Presentation (Reveal.js):** `https://hidd123enna44me.github.io/european-heating-resilience/slides/`
+  - **Editable PowerPoint Deck:** `presentation/Praesentation_Waermeresilienz.pptx` (12 ultra-minimal German slides + QR code on Slide 11).
   - **Licensing:** Code licensed under **CC BY-ND 4.0** (`LICENSE`); bundled Eurostat & World Bank data remain under **CC BY 4.0**; copyrighted PDFs excluded via `.gitignore`.
 - **Previous Netlify Deployment:**
   - **URL:** `https://rainbow-blancmange-b33a16.netlify.app` (Site Name: `rainbow-blancmange-b33a16`, Site ID: `e7b4056f-aa28-4a86-8f2f-8049ea92cf20`).

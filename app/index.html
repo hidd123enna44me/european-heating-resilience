@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>European Heating Resilience — Ecological Economics Empirical Analysis</title>
+  <title>Europäische Wärmeresilienz — Ökonomie des Klimaschutzes (WU Wien)</title>
   <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 </head>
@@ -12,68 +12,70 @@
     <div class="topbar-inner">
       <div class="brand-row">
         <div class="brand-title">
-          <span class="brand-badge">WU Ecological Economics</span>
+          <span class="brand-badge">WU Ökologische Ökonomie</span>
           <div>
-            <h1>European Heating Resilience</h1>
-            <div class="brand-sub">Heating Costs, Fossil-Fuel Shock Dependency &amp; Renewable Stabilization across Europe (2015–2024)</div>
+            <h1>Europäische Wärmeresilienz</h1>
+            <div class="brand-sub">Heizkosten, fossile Preisschocks, Brennstoff-Ansteckung &amp; Grundbedürfnis Wärme (EU-27, 2015–2025)</div>
           </div>
         </div>
-        <div class="brand-sub" id="dataTimestamp">Eurostat + World Bank Pink Sheet</div>
+        <div class="topbar-actions">
+          <span class="brand-sub" id="dataTimestamp">Eurostat + World Bank Pink Sheet</span>
+          <a class="slides-link" href="slides/index.html" target="_blank" rel="noopener">Präsentation öffnen →</a>
+        </div>
       </div>
       <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="tab-map">1. Europe Map Explorer</button>
-        <button class="tab-btn" data-tab="tab-reg">2. Regression Lab</button>
-        <button class="tab-btn" data-tab="tab-compare">3. Austria &amp; Country Deep-Dive</button>
-        <button class="tab-btn" data-tab="tab-corr">4. Correlation Heatmap</button>
-        <button class="tab-btn" data-tab="tab-data">5. Data Explorer &amp; Export</button>
+        <button class="tab-btn active" data-tab="tab-map">1. Europakarte</button>
+        <button class="tab-btn" data-tab="tab-evidence">2. Evidenz &amp; Kanäle</button>
+        <button class="tab-btn" data-tab="tab-reg">3. Regressions-Labor</button>
+        <button class="tab-btn" data-tab="tab-compare">4. Ländervergleich &amp; Korrelationen</button>
+        <button class="tab-btn" data-tab="tab-data">5. Daten &amp; Export</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- ==================== TAB 1: EUROPE MAP EXPLORER ==================== -->
+    <!-- ==================== TAB 1: EUROPAKARTE ==================== -->
     <section id="tab-map" class="tab-panel active">
       <div class="card">
         <div class="controls-bar">
           <div class="control-group">
-            <label>Dataset View</label>
+            <label>Datenmodus</label>
             <div class="segmented" id="mapModeSeg">
-              <button type="button" data-mode="annual" class="active">Annual Time Series</button>
-              <button type="button" data-mode="shock">2021–23 Shock Summary</button>
+              <button type="button" data-mode="annual" class="active">Jahresreihe</button>
+              <button type="button" data-mode="shock">Schock-Bilanz (21–23)</button>
             </div>
           </div>
 
           <div class="control-group" style="grid-column: span 2;">
-            <label for="mapVarSelect">Map Indicator</label>
+            <label for="mapVarSelect">Indikator auf Karte</label>
             <select id="mapVarSelect"></select>
           </div>
 
           <div class="control-group">
-            <label>Geographic Scope</label>
+            <label>Länderkreis</label>
             <div class="segmented" id="mapScopeSeg">
               <button type="button" data-scope="eu27" class="active">EU-27</button>
-              <button type="button" data-scope="all">All Europe</button>
+              <button type="button" data-scope="all">Gesamteuropa</button>
             </div>
           </div>
 
           <div class="control-group">
-            <label for="mapColorSelect">Color Palette</label>
+            <label for="mapColorSelect">Farbskala</label>
             <select id="mapColorSelect">
-              <option value="YlOrRd">Warm (YlOrRd)</option>
+              <option value="YlOrRd">Warm / Schock (YlOrRd)</option>
+              <option value="YlGnBu">Kühl / Resilienz (YlGnBu)</option>
               <option value="Viridis">Viridis</option>
-              <option value="YlGnBu">Cool / Green (YlGnBu)</option>
-              <option value="RdBu">Diverging (RdBu)</option>
-              <option value="Portland">Portland</option>
+              <option value="RdBu">Divergierend (RdBu)</option>
             </select>
           </div>
         </div>
 
         <div class="slider-bar" id="mapSliderBar">
-          <button type="button" class="btn btn-primary btn-sm" id="playYearBtn">Play</button>
-          <span class="muted">Year:</span>
-          <input type="range" id="mapYearSlider" min="2015" max="2024" step="1" value="2022" />
+          <button type="button" class="btn btn-primary btn-sm" id="playYearBtn">Abspielen</button>
+          <span class="muted">Jahr:</span>
+          <input type="range" id="mapYearSlider" min="2015" max="2025" step="1" value="2022" />
           <span class="year-pill" id="mapYearLabel">2022</span>
-          <span class="muted" id="mapSourceBadge">Source: Eurostat</span>
+          <span class="muted" id="mapSourceBadge">Quelle: Eurostat</span>
         </div>
       </div>
 
@@ -82,130 +84,260 @@
           <div class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title" id="mapChartTitle">Europe Choropleth Map</h2>
-                <p class="card-subtitle" id="mapChartSub">Click any country on the map to inspect its heating mix and fuel shock trajectory.</p>
+                <h2 class="card-title" id="mapChartTitle">Europakarte</h2>
+                <p class="card-subtitle" id="mapChartSub">Klicken Sie auf ein Land für den Detail-Inspektor.</p>
               </div>
-              <button type="button" class="btn btn-sm" id="sendMapVarToRegBtn">Analyze in Regression Lab →</button>
+              <button type="button" class="btn btn-sm" id="sendMapVarToRegBtn">Im Regressions-Labor analysieren →</button>
             </div>
-            <div id="europeMapPlot" style="width:100%; height:520px;"></div>
+            <div id="europeMapPlot" style="width:100%; height:510px;"></div>
           </div>
 
           <div class="card">
             <div class="kpi-grid" id="mapKpiGrid"></div>
-            <div id="mapRankPlot" style="width:100%; height:260px;"></div>
+            <div id="mapRankPlot" style="width:100%; height:265px;"></div>
           </div>
         </div>
 
-        <!-- Country Inspector -->
         <aside class="card" id="countryInspector">
           <div class="card-header">
             <div>
-              <h2 class="card-title" id="inspectorTitle">Country Inspector: Austria (AT)</h2>
-              <p class="card-subtitle" id="inspectorSub">Click any country on the map or pick below</p>
+              <h2 class="card-title" id="inspectorTitle">Länder-Inspektor: Österreich (AT)</h2>
+              <p class="card-subtitle" id="inspectorSub">Klick auf Karte oder Auswahl hier</p>
             </div>
-            <select id="inspectorGeoSelect" style="width:auto; min-width:130px;"></select>
+            <select id="inspectorGeoSelect" style="width:auto; min-width:140px;"></select>
           </div>
           <div class="kpi-grid" id="inspectorKpis"></div>
-          <div style="margin-bottom:10px;">
-            <h3 class="card-title" style="font-size:13px; margin-bottom:4px;">Space Heating Fuel Mix (2020 vs. Latest)</h3>
-            <div id="inspectorMixPlot" style="width:100%; height:220px;"></div>
+          <div style="margin-bottom:12px;">
+            <h3 class="card-title" style="font-size:13px; margin-bottom:4px;">Aufgeschlüsselter Raumwärme-Mix (2020 vs. 2023)</h3>
+            <div id="inspectorMixPlot" style="width:100%; height:225px;"></div>
           </div>
           <div>
-            <h3 class="card-title" style="font-size:13px; margin-bottom:4px;">Monthly Heating Fuel Shock vs. EU-27 (2019 = 100)</h3>
+            <h3 class="card-title" style="font-size:13px; margin-bottom:4px;">Monatlicher Heizpreisschock vs. EU-27 (2019 = 100)</h3>
             <div id="inspectorShockPlot" style="width:100%; height:240px;"></div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: REGRESSION LAB ==================== -->
+    <!-- ==================== TAB 2: EVIDENZ & KANÄLE ==================== -->
+    <section id="tab-evidence" class="tab-panel">
+      <div class="three-col" style="margin-bottom:16px;">
+        <div class="finding-banner">
+          <div class="finding-tag">1 · Fossile Pfadabhängigkeit</div>
+          <div class="finding-headline">Gas-Raumwärme treibt den Schock (+2,09 %-Pkt./Anteilspunkt, p = 0,0475 WLS)</div>
+          <p class="finding-text">Im monatlichen TWFE-Shift-Share (2016–2025, N = 3.240) ist Gas-Lock-in hochsignifikant (p = 0,0068) und besteht den Vorkrisen-Placebo-Test 2016–2019 (p = 0,5364).</p>
+        </div>
+        <div class="finding-banner ochre">
+          <div class="finding-tag">2 · Kommodifizierungs-Paradoxon</div>
+          <div class="finding-headline">Alle Heizträger reagieren auf TTF-Gas — Pellets (0,116) = Strom (0,116)</div>
+          <p class="finding-text">Merit-Order im Strommarkt, gaskopplungsbasierte Fernwärme und Substitutions-Hamstern bei Pellets übertragen globale Gas-Schocks selbst auf vermeintlich lokale Energien.</p>
+        </div>
+        <div class="finding-banner teal">
+          <div class="finding-tag">3 · Versteckte Wärmerationierung</div>
+          <div class="finding-headline">Wärmeentbehrung &lt;60 % steigt um +5,16 pp (p = 0,0006), Rückstände bleiben null</div>
+          <p class="finding-text">Einkommensarme Haushalte reagieren überproportional stark (+3,91 pp vs. +1,78 pp bei Nicht-Armen, p = 0,012) — durch physischen Heizverzicht statt Zahlungsverzug.</p>
+        </div>
+      </div>
+
+      <!-- Sektion A: Kommodifizierung & TWFE -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Brennstoff-Ansteckung: Pass-Through globaler Fossilschocks</h2>
+              <p class="card-subtitle">Log-Preiselastizität auf europ. TTF-Gas (6M-Ø) &amp; Brent-Öl (3M-Ø), Länder-FE + Trend (2016–2025)</p>
+            </div>
+            <div class="segmented" id="evPtWeightSeg">
+              <button type="button" data-wt="unw" class="active">Ungewichtet</button>
+              <button type="button" data-wt="wls">Bev.-gewichtet</button>
+            </div>
+          </div>
+          <div id="evPassthroughPlot" style="width:100%; height:360px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Monatliches TWFE-Shift-Share, Placebo &amp; Merit-Order-Test</h2>
+              <p class="card-subtitle">Länder- &amp; Monats-Fixed-Effects, ländergeclusterte Standardfehler (G = 27)</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table id="evTwfeTable">
+              <thead>
+                <tr>
+                  <th>Spezifikation</th>
+                  <th>Interaktionsterm</th>
+                  <th class="num">Schätzer</th>
+                  <th class="num">t-Wert</th>
+                  <th class="num">p (Cluster)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="alert-info" style="margin-top:10px;">
+            <strong>Methodik-Hinweis:</strong> Während Wärmepumpen/Solar über alle 27 Länder stark dämpfend wirken (p = 0,0002), fällt der Effekt bei Ausschluss der beiden Preisdeckel-Fälle Malta &amp; Portugal auf p = 0,2252 — ein klassischer Hebelpunkt-Befund.
+          </div>
+        </div>
+      </div>
+
+      <!-- Sektion B: Gewichtung, Robustheit & Jackknife -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Gasanteil Raumwärme vs. Preisschock (OLS vs. Bevölkerungs-WLS)</h2>
+              <p class="card-subtitle">Blasengröße = Bevölkerung 2020 · Rot = Österreich (AT)</p>
+            </div>
+          </div>
+          <div id="evGasBubblePlot" style="width:100%; height:360px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Schätzer-Robustheit &amp; Leave-One-Out-Jackknife</h2>
+              <p class="card-subtitle">Sensitivität gegenüber kleinen Ausreißern (Malta) und bevölkerungsreichen Gasländern (IT, NL)</p>
+            </div>
+            <div class="segmented" id="evRobViewSeg">
+              <button type="button" data-view="estimators" class="active">Schätzer-Vergleich</button>
+              <button type="button" data-view="jackknife">Jackknife (27 Länder)</button>
+            </div>
+          </div>
+          <div id="evRobTableWrap" class="table-wrap" style="max-height:360px; overflow-y:auto;">
+            <table id="evRobTable"><thead></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sektion C: Grundbedürfnis Wärme & Versteckte Rationierung -->
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Soziale Asymmetrie &amp; Hysterese der Wärmeentbehrung (2015–2025)</h2>
+              <p class="card-subtitle">Anteil der Bevölkerung, die Wohnung nicht angemessen warm halten kann (EU-SILC ilc_mdes01)</p>
+            </div>
+            <div class="segmented" id="evEpovRegionSeg">
+              <button type="button" data-reg="eu27" class="active">EU-27</button>
+              <button type="button" data-reg="eu14">EU-14 (West/Nord/Süd)</button>
+              <button type="button" data-reg="eu13">EU-13 (Ost/Mittelmeer)</button>
+            </div>
+          </div>
+          <div id="evEpovTrajPlot" style="width:100%; height:340px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Wärmeentbehrung vs. Zahlungsrückstände (First-Difference-Panel)</h2>
+              <p class="card-subtitle">Effekt von Δ ln(CP045) in pp (2017–2024, N = 189), kontrolliert für BIP/Kopf-Wachstum, HDD &amp; Länder-FE</p>
+            </div>
+            <div class="segmented" id="evFdWeightSeg">
+              <button type="button" data-wt="Unweighted" class="active">Ungewichtet</button>
+              <button type="button" data-wt="Pop-Weighted">Bev.-gewichtet</button>
+            </div>
+          </div>
+          <div id="evFdCoefPlot" style="width:100%; height:340px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: REGRESSIONS-LABOR ==================== -->
     <section id="tab-reg" class="tab-panel">
       <div class="card">
-        <div class="card-header" style="margin-bottom:6px;">
+        <div class="card-header" style="margin-bottom:8px;">
           <div>
-            <h2 class="card-title">Starter Models (1-Click Presets)</h2>
-            <p class="card-subtitle">Test core Ecological Economics hypotheses or customize any combination below.</p>
+            <h2 class="card-title">Vorkonfigurierte Analysemodelle (1-Klick-Start)</h2>
+            <p class="card-subtitle">Prüfen Sie unsere zentralen Hypothesen interaktiv oder bauen Sie eigene Spezifikationen.</p>
           </div>
         </div>
         <div class="presets-wrap" id="regPresets">
-          <button type="button" class="preset-chip" data-preset="gas_shock">Gas Heating → Price Shock (OLS)</button>
-          <button type="button" class="preset-chip" data-preset="ren_shock">Renewables H&amp;C → Price Shock (OLS)</button>
-          <button type="button" class="preset-chip" data-preset="ren_epov">Renewables H&amp;C → Energy Poverty Δ (OLS)</button>
-          <button type="button" class="preset-chip" data-preset="multi_shock">Multivariate Shock Model (OLS)</button>
-          <button type="button" class="preset-chip" data-preset="robust_no_mt">Robust Regression (Huber IRLS)</button>
-          <button type="button" class="preset-chip" data-preset="panel_fe">Panel FE: Renewables vs. Energy Poverty</button>
+          <button type="button" class="preset-chip" data-preset="gas_shock_wls">Gas-Raumwärme → Preisschock (Bev.-WLS)</button>
+          <button type="button" class="preset-chip" data-preset="ren_shock">Erneuerbare Wärme → Preisschock (OLS)</button>
+          <button type="button" class="preset-chip" data-preset="epov_b60_shock">Wärmeentbehrung &lt;60 % Δ ~ Gas-Schock</button>
+          <button type="button" class="preset-chip" data-preset="multi_shock">Multivariates Schockmodell (Gas + Ren + Import)</button>
+          <button type="button" class="preset-chip" data-preset="robust_huber">Robuste Regression (Huber IRLS)</button>
+          <button type="button" class="preset-chip" data-preset="panel_fe">Panel-FE: Wärmeentbehrung &lt;60 % ~ Energieinflation</button>
         </div>
       </div>
 
       <div class="reg-layout">
-        <!-- Sidebar Controls -->
         <aside class="card">
-          <h2 class="card-title" style="margin-bottom:12px;">Model Specification</h2>
+          <h2 class="card-title" style="margin-bottom:12px;">Modellspezifikation</h2>
 
           <div class="control-group" style="margin-bottom:10px;">
-            <label for="regDataMode">Sample / Data Structure</label>
+            <label for="regDataMode">Datenstruktur / Stichprobe</label>
             <select id="regDataMode">
-              <option value="shock">2021–2023 Shock Cross-Section</option>
-              <option value="annual_year">Single Year Cross-Section (2015–2024)</option>
-              <option value="panel">Full Panel (2015–2024 Country-Years)</option>
+              <option value="shock">Schock-Querschnitt (2021–2023)</option>
+              <option value="annual_year">Einzeljahr-Querschnitt (2015–2025)</option>
+              <option value="panel">Gesamtpanel (2015–2025 Länder-Jahre)</option>
             </select>
           </div>
 
           <div class="control-group" id="regYearWrap" style="margin-bottom:10px; display:none;">
-            <label for="regYearSelect">Year</label>
+            <label for="regYearSelect">Jahr</label>
             <select id="regYearSelect"></select>
           </div>
 
           <div class="control-group" style="margin-bottom:10px;">
-            <label for="regTypeSelect">Regression Type</label>
+            <label for="regTypeSelect">Regressionstyp</label>
             <select id="regTypeSelect">
-              <option value="ols">Linear OLS (Simple / Multiple)</option>
-              <option value="poly2">Polynomial Quadratic (Deg 2)</option>
-              <option value="poly3">Polynomial Cubic (Deg 3)</option>
+              <option value="ols">Lineares OLS / WLS (einfach / multipel)</option>
+              <option value="poly2">Polynom quadratisch (Grad 2)</option>
+              <option value="poly3">Polynom kubisch (Grad 3)</option>
               <option value="log_lin">Log-Linear: log(Y) ~ X</option>
-              <option value="log_log">Log-Log Elasticity: log(Y) ~ log(X)</option>
-              <option value="robust">Robust Regression (Huber IRLS)</option>
-              <option value="panel_fe">Panel Fixed Effects (Country FE)</option>
+              <option value="log_log">Log-Log-Elastizität: log(Y) ~ log(X)</option>
+              <option value="robust">Robuste Regression (Huber IRLS)</option>
+              <option value="panel_fe">Panel Fixed Effects (Länder-FE)</option>
             </select>
           </div>
 
           <div class="control-group" style="margin-bottom:10px;">
-            <label for="regYSelect">Dependent Variable (Y)</label>
+            <label>Gewichtung</label>
+            <label class="check-item" style="padding:4px 0;">
+              <input type="checkbox" id="regWeightedCheck" />
+              <span>Bevölkerungsgewichtet (WLS nach Einwohnerzahl)</span>
+            </label>
+          </div>
+
+          <div class="control-group" style="margin-bottom:10px;">
+            <label for="regYSelect">Abhängige Variable (Y)</label>
             <select id="regYSelect"></select>
           </div>
 
           <div class="control-group" style="margin-bottom:10px;">
-            <label>Independent Variables (X — select 1 or more)</label>
+            <label>Unabhängige Variablen (X — Mehrfachauswahl)</label>
             <div class="checklist-box" id="regXChecklist"></div>
           </div>
 
           <div class="control-group" style="margin-bottom:10px;">
-            <label>Country Scope</label>
+            <label>Länderkreis</label>
             <div class="segmented" id="regScopeSeg">
               <button type="button" data-scope="eu27" class="active">EU-27</button>
-              <button type="button" data-scope="all">All Europe</button>
+              <button type="button" data-scope="all">Gesamteuropa</button>
             </div>
           </div>
 
           <div class="control-group">
-            <label>Exclude Outliers / Countries (click to toggle)</label>
+            <label>Länder ausschließen (Sensitivitätstest)</label>
             <div class="country-chips" id="regExcludeChips"></div>
-            <div style="margin-top:6px; display:flex; gap:6px;">
-              <button type="button" class="btn btn-sm" id="clearExcludedBtn">Include All</button>
-              <button type="button" class="btn btn-sm" id="toggleMtBtn">Toggle Malta (MT)</button>
+            <div style="margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="clearExcludedBtn">Alle einschließen</button>
+              <button type="button" class="btn btn-sm" id="toggleMtBtn">Malta (MT) umschalten</button>
             </div>
           </div>
         </aside>
 
-        <!-- Regression Output -->
         <div>
           <div id="regAlertBox" style="margin-bottom:12px;"></div>
 
           <div class="card">
             <div class="card-header">
               <div>
-                <h2 class="card-title" id="regChartTitle">Regression Plot</h2>
-                <p class="card-subtitle" id="regChartSub">Fitted curve with 95% confidence band (Austria highlighted in red)</p>
+                <h2 class="card-title" id="regChartTitle">Regressionsdiagramm</h2>
+                <p class="card-subtitle" id="regChartSub">Angepasste Kurve mit 95 %-Konfidenzband (Österreich in Terrakotta)</p>
               </div>
             </div>
             <div id="regMainPlot" style="width:100%; height:410px;"></div>
@@ -213,16 +345,16 @@
 
           <div class="card">
             <div class="kpi-grid" id="regFitKpis"></div>
-            <h3 class="card-title" style="font-size:14px; margin-bottom:8px;">Estimated Coefficients</h3>
+            <h3 class="card-title" style="font-size:14px; margin-bottom:8px;">Geschätzte Koeffizienten</h3>
             <div class="table-wrap">
               <table id="regCoefTable">
                 <thead>
                   <tr>
                     <th>Term</th>
-                    <th class="num">Estimate</th>
-                    <th class="num">Std. Error</th>
-                    <th class="num">t-stat</th>
-                    <th class="num">p-value</th>
+                    <th class="num">Schätzer</th>
+                    <th class="num">Std.-Fehler</th>
+                    <th class="num">t-Wert</th>
+                    <th class="num">p-Wert</th>
                     <th class="num">Sig.</th>
                     <th class="num">VIF</th>
                   </tr>
@@ -234,22 +366,22 @@
 
           <div class="two-col">
             <div class="card">
-              <h3 class="card-title" style="font-size:14px; margin-bottom:6px;">Residuals vs. Fitted</h3>
-              <div id="regResidPlot" style="width:100%; height:280px;"></div>
+              <h3 class="card-title" style="font-size:14px; margin-bottom:6px;">Residuen vs. Angepasste Werte</h3>
+              <div id="regResidPlot" style="width:100%; height:275px;"></div>
             </div>
             <div class="card">
-              <h3 class="card-title" style="font-size:14px; margin-bottom:6px;">Residual Distribution</h3>
-              <div id="regHistPlot" style="width:100%; height:280px;"></div>
+              <h3 class="card-title" style="font-size:14px; margin-bottom:6px;">Residuen-Verteilung</h3>
+              <div id="regHistPlot" style="width:100%; height:275px;"></div>
             </div>
           </div>
 
           <div class="card">
             <div class="card-header">
               <div>
-                <h3 class="card-title" style="font-size:14px;">Reproducible R Code</h3>
-                <p class="card-subtitle">Copy directly into your RStudio script for the paper appendix.</p>
+                <h3 class="card-title" style="font-size:14px;">Reproduzierbarer R-Code</h3>
+                <p class="card-subtitle">Direkt für RStudio und den Methoden-Appendix kopierbar.</p>
               </div>
-              <button type="button" class="btn btn-sm" id="copyRCodeBtn">Copy R Code</button>
+              <button type="button" class="btn btn-sm" id="copyRCodeBtn">R-Code kopieren</button>
             </div>
             <pre class="code-block" id="regRCode"></pre>
           </div>
@@ -257,30 +389,30 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: COUNTRY DEEP-DIVE ==================== -->
+    <!-- ==================== TAB 4: LÄNDERVERGLEICH & KORRELATIONEN ==================== -->
     <section id="tab-compare" class="tab-panel">
       <div class="card">
         <div class="controls-bar">
           <div class="control-group" style="grid-column: span 2;">
-            <label>Select Countries to Compare (click chips)</label>
+            <label>Länder für Vergleich wählen</label>
             <div class="country-chips" id="compareCountryChips"></div>
           </div>
           <div class="control-group">
-            <label for="compareFuelSelect">Monthly Heating Fuel (HICP 2019=100)</label>
+            <label for="compareFuelSelect">Monatlicher Energieträger (2019 = 100)</label>
             <select id="compareFuelSelect">
-              <option value="CP045">All Household Energy (CP045)</option>
-              <option value="CP0452" selected>Natural Gas (CP0452)</option>
-              <option value="CP0453">Heating Oil / Liquid Fuels (CP0453)</option>
-              <option value="CP0454">Solid Fuels / Pellets &amp; Wood (CP0454)</option>
-              <option value="CP0455">District Heating (CP0455)</option>
-              <option value="CP0451">Electricity (CP0451)</option>
+              <option value="CP045">Haushaltsenergie gesamt (CP045)</option>
+              <option value="CP0452" selected>Erdgas (CP0452)</option>
+              <option value="CP0454">Feste Brennstoffe / Pellets &amp; Holz (CP0454)</option>
+              <option value="CP0453">Heizöl (CP0453)</option>
+              <option value="CP0455">Fernwärme (CP0455)</option>
+              <option value="CP0451">Strom (CP0451)</option>
             </select>
           </div>
           <div class="control-group">
-            <label>Global Shock Overlay</label>
+            <label>Globaler Preisschock</label>
             <label class="check-item" style="padding:7px 0;">
               <input type="checkbox" id="compareWbOverlay" checked />
-              <span>Overlay World Bank Europe Gas Price ($/mmbtu)</span>
+              <span>Weltbank Europa-Gaspreis ($/mmbtu) einblenden</span>
             </label>
           </div>
         </div>
@@ -289,92 +421,82 @@
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Monthly Heating Price Trajectory vs. Global Gas Shock (2016–Present)</h2>
-            <p class="card-subtitle">Eurostat monthly HICP re-indexed to 2019 average = 100, optionally paired with World Bank Europe Natural Gas (TTF).</p>
+            <h2 class="card-title">Monatlicher Heizpreisverlauf vs. globaler Gas-Schock (2016–aktuell)</h2>
+            <p class="card-subtitle">Eurostat HVPI-Index (2019 = 100) mit optionaler Weltbank-TTF-Gaspreis-Reihe auf der Sekundärachse.</p>
           </div>
         </div>
-        <div id="compareMonthlyPlot" style="width:100%; height:410px;"></div>
+        <div id="compareMonthlyPlot" style="width:100%; height:400px;"></div>
       </div>
 
       <div class="two-col">
         <div class="card">
-          <h3 class="card-title">Space Heating Energy Mix (2020 Baseline vs. Latest)</h3>
-          <p class="card-subtitle" style="margin-bottom:8px;">Share of Gas, Renewables, Oil, District Heating &amp; Electricity in household space heating (Eurostat nrg_d_hhq)</p>
+          <h3 class="card-title">Aufgeschlüsselter Raumwärme-Mix (2023)</h3>
+          <p class="card-subtitle" style="margin-bottom:8px;">Erdgas, Biomasse/Pellets, Wärmepumpen/Solar, Heizöl, Fernwärme &amp; Strom (Eurostat nrg_d_hhq)</p>
           <div id="compareMixPlot" style="width:100%; height:350px;"></div>
         </div>
         <div class="card">
-          <h3 class="card-title">Energy Poverty Distributional Gap (2015–2024)</h3>
-          <p class="card-subtitle" style="margin-bottom:8px;">Total population vs. low-income (&lt;60% median) households unable to keep home warm (ilc_mdes01)</p>
+          <h3 class="card-title">Verteilungslücke Wärmeentbehrung (2015–2025)</h3>
+          <p class="card-subtitle" style="margin-bottom:8px;">Gesamtbevölkerung vs. Einkommensarme (&lt;60 % Medianeinkommen, ilc_mdes01)</p>
           <div id="compareEpovPlot" style="width:100%; height:350px;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: CORRELATION HEATMAP ==================== -->
-    <section id="tab-corr" class="tab-panel">
-      <div class="card">
-        <div class="controls-bar">
-          <div class="control-group">
-            <label>Correlation Method</label>
-            <div class="segmented" id="corrMethodSeg">
-              <button type="button" data-method="pearson" class="active">Pearson (r)</button>
-              <button type="button" data-method="spearman">Spearman (ρ)</button>
-            </div>
-          </div>
-          <div class="control-group">
-            <label>Scope</label>
-            <div class="segmented" id="corrScopeSeg">
-              <button type="button" data-scope="eu27" class="active">EU-27</button>
-              <button type="button" data-scope="all">All Europe</button>
-            </div>
-          </div>
-          <div class="control-group">
-            <label>Dataset</label>
-            <select id="corrModeSelect">
-              <option value="shock">2021–2023 Shock Cross-Section</option>
-              <option value="2022">Annual Snapshot: 2022</option>
-              <option value="2023">Annual Snapshot: 2023</option>
-              <option value="2020">Annual Snapshot: 2020</option>
-            </select>
-          </div>
         </div>
       </div>
 
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Interactive Correlation Matrix</h2>
-            <p class="card-subtitle">Click any cell in the heatmap to open that (X, Y) pair directly in the Regression Lab.</p>
+            <h2 class="card-title">Interaktive Korrelationsmatrix</h2>
+            <p class="card-subtitle">Klicken Sie auf ein Feld, um das Variablenpaar (X, Y) direkt im Regressions-Labor zu öffnen.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <div class="segmented" id="corrMethodSeg">
+              <button type="button" data-method="pearson" class="active">Pearson (r)</button>
+              <button type="button" data-method="spearman">Spearman (ρ)</button>
+            </div>
+            <div class="segmented" id="corrScopeSeg">
+              <button type="button" data-scope="eu27" class="active">EU-27</button>
+              <button type="button" data-scope="all">Gesamteuropa</button>
+            </div>
+            <select id="corrModeSelect" style="width:auto;">
+              <option value="shock">Schock-Querschnitt (2021–2023)</option>
+              <option value="2022">Jahresschnitt: 2022</option>
+              <option value="2023">Jahresschnitt: 2023</option>
+              <option value="2020">Jahresschnitt: 2020</option>
+            </select>
           </div>
         </div>
         <div id="corrHeatmapPlot" style="width:100%; height:620px;"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 5: DATA EXPLORER & EXPORT ==================== -->
+    <!-- ==================== TAB 5: DATEN & EXPORT ==================== -->
     <section id="tab-data" class="tab-panel">
       <div class="card">
         <div class="controls-bar">
           <div class="control-group">
-            <label for="dataTableMode">Table Dataset</label>
+            <label for="dataTableMode">Datentabelle</label>
             <select id="dataTableMode">
-              <option value="shock">2021–2023 Shock Summary (Country-Level)</option>
-              <option value="annual">Annual Panel (2015–2024)</option>
+              <option value="shock">Schock-Querschnitt (Länderebene)</option>
+              <option value="annual">Jahrespanel (2015–2025)</option>
+              <option value="t1">R-Ergebnisse: Tabelle 1 (Schätzer-Robustheit)</option>
+              <option value="t2">R-Ergebnisse: Tabelle 2 (Brennstoff-Pass-Through)</option>
+              <option value="t3">R-Ergebnisse: Tabelle 3 (TWFE-Shift-Share &amp; Placebo)</option>
+              <option value="t4">R-Ergebnisse: Tabelle 4 (Wärmeentbehrung &amp; Rückstände)</option>
+              <option value="t5">R-Ergebnisse: Tabelle 5 (Jackknife-Diagnose)</option>
             </select>
           </div>
           <div class="control-group">
-            <label for="dataSearchInput">Filter by Country / Year</label>
-            <input type="text" id="dataSearchInput" placeholder="e.g. Austria, AT, 2022..." />
+            <label for="dataSearchInput">Suchen / Filtern</label>
+            <input type="text" id="dataSearchInput" placeholder="z. B. Österreich, AT, 2022, Gas..." />
           </div>
           <div class="control-group">
-            <label>Export Filtered View</label>
-            <button type="button" class="btn btn-primary" id="exportCsvBtn">Download CSV</button>
+            <label>Gefilterte Ansicht exportieren</label>
+            <button type="button" class="btn btn-primary" id="exportCsvBtn">Als CSV herunterladen</button>
           </div>
         </div>
       </div>
 
       <div class="card">
-        <div class="table-wrap" style="max-height:580px; overflow-y:auto;">
+        <div class="table-wrap" style="max-height:590px; overflow-y:auto;">
           <table id="dataExplorerTable">
             <thead></thead>
             <tbody></tbody>
@@ -384,20 +506,20 @@
     </section>
   </main>
 
-  <footer style="max-width:1480px; margin:0 auto; padding:14px 24px 28px 24px; border-top:1px solid #dce3ec; color:#5b6b7f; font-size:12px; line-height:1.5;">
-    <strong>Code License:</strong> Original application &amp; R code licensed under
+  <footer>
+    <strong>Code-Lizenz:</strong> Ursprünglicher Anwendungscode &amp; R-Skripte lizenziert unter
     <a href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noopener">CC BY-ND 4.0</a>.
     &nbsp;|&nbsp;
-    <strong>Data Attribution (CC BY 4.0):</strong>
-    <a href="https://ec.europa.eu/eurostat/web/main/help/copyright-notice" target="_blank" rel="noopener">Eurostat (European Union)</a>
-    (<code>nrg_ind_ren</code>, <code>nrg_ind_id</code>, <code>nrg_d_hhq</code>, <code>prc_hicp_midx</code>, <code>prc_hicp_manr</code>, <code>ilc_mdes01</code>)
+    <strong>Datenquellen &amp; Lizenzen (CC BY 4.0):</strong>
+    <a href="https://ec.europa.eu/eurostat/web/main/help/copyright-notice" target="_blank" rel="noopener">Eurostat (Europäische Union)</a>
+    (<code>nrg_ind_ren</code>, <code>nrg_ind_id</code>, <code>nrg_d_hhq</code>, <code>prc_hicp_midx</code>, <code>prc_hicp_manr</code>, <code>prc_hicp_inw</code>, <code>ilc_mdes01</code>, <code>ilc_mdes07</code>, <code>demo_pjan</code>, <code>nama_10_pc</code>, <code>nrg_chdd_a</code>)
     &amp;
     <a href="https://www.worldbank.org/en/about/legal/terms-and-conditions" target="_blank" rel="noopener">The World Bank</a>
-    (<em>Commodity Price Data – The Pink Sheet</em>), both licensed under
+    (<em>Commodity Price Data – The Pink Sheet</em>), jeweils unter
     <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
-    Data were filtered, re-indexed (<code>2019=100</code> / <code>2020=100</code>), and aggregated in R; Eurostat bears no responsibility for derived calculations or interpretations.
+    Daten wurden in R gefiltert, re-indexiert (<code>2019 = 100</code> / <code>2020 = 100</code>) und aggregiert; Eurostat übernimmt keine Verantwortung für abgeleitete Berechnungen oder Interpretationen.
     &nbsp;|&nbsp;
-    <a href="https://github.com/hidd123enna44me/european-heating-resilience" target="_blank" rel="noopener">GitHub Repository</a>
+    <a href="https://github.com/hidd123enna44me/european-heating-resilience" target="_blank" rel="noopener">GitHub-Repository</a>
   </footer>
 
   <script src="data.js"></script>

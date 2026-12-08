@@ -1,0 +1,13 @@
+"model","term","est","se_cl","t","p_cl","n","countries"
+"1. Unweighted TWFE: Gas Share x TTF","I(sh_gas * ln_ttf_ma6)",0.00121,0.00092,1.31,0.202,3240,27
+"2. Pop-Weighted TWFE: Gas Share x TTF","I(sh_gas * ln_ttf_ma6)",0.00238,0.00081,2.94,0.0068,3240,27
+"3. Pop-Weighted TWFE: Gas + Ren H&C","I(sh_gas * ln_ttf_ma6)",0.00301,0.00122,2.47,0.0203,3240,27
+"3. Pop-Weighted TWFE: Gas + Ren H&C","I(REN_HEAT_CL * ln_ttf_ma6)",0.00152,0.0014,1.09,0.2867,3240,27
+"4. Unweighted TWFE: Disagg (All 27)","I(sh_gas * ln_ttf_ma6)",-3e-05,0.00106,-0.02,0.9807,3240,27
+"4. Unweighted TWFE: Disagg (All 27)","I(sh_solidbio * ln_ttf_ma6)",-0.00091,0.00082,-1.12,0.2749,3240,27
+"4. Unweighted TWFE: Disagg (All 27)","I(sh_hp_sol * ln_ttf_ma6)",-0.00605,0.00138,-4.39,2e-04,3240,27
+"5. Unweighted TWFE: Disagg (Excl MT+PT)","I(sh_gas * ln_ttf_ma6)",-1e-04,0.0011,-0.09,0.9255,3000,25
+"5. Unweighted TWFE: Disagg (Excl MT+PT)","I(sh_solidbio * ln_ttf_ma6)",-0.0012,0.00092,-1.31,0.2027,3000,25
+"5. Unweighted TWFE: Disagg (Excl MT+PT)","I(sh_hp_sol * ln_ttf_ma6)",-0.00581,0.00365,-1.59,0.1244,3000,25
+"6. Placebo (2016-2019 Pop-Weighted)","I(sh_gas * ln_ttf_ma6)",0.00039,0.00063,0.63,0.5364,1296,27
+"7. Merit-Order Test on CP0451 (Elec): Ren Elec x TTF","I(REN_ELC * ln_ttf_ma6)",0.00047,0.00111,0.42,0.6752,3240,27

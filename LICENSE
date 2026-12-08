@@ -5,15 +5,19 @@ Copyright (c) 2026 hidd123enna44me (Ecological Economics Group Project, WU Vienn
 
 1. CODE & APPLICATION LICENSE (CC BY-ND 4.0)
 --------------------------------------------
-All original source code, scripts, stylesheets, and web application files in
-this repository — specifically:
+All original source code, scripts, stylesheets, presentations, and web
+application files in this repository — specifically:
   - `scripts/01_download_data.R`
   - `scripts/02_preliminary_analysis.R`
   - `scripts/03_prepare_webapp_data.R`
+  - `scripts/04_deep_dive_econometrics.R`
+  - `scripts/05_generate_slide_charts.R`
+  - `scripts/06_build_presentation.py`
   - `app/index.html`
   - `app/styles.css`
   - `app/stats.js`
   - `app/app.js`
+  - `app/slides/index.html`
 
 are licensed under the Creative Commons Attribution-NoDerivatives 4.0
 International License (CC BY-ND 4.0).
@@ -45,15 +49,17 @@ licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
 
   a) Eurostat (European Union):
      - Datasets: `nrg_ind_ren`, `nrg_ind_id`, `nrg_d_hhq`, `prc_hicp_midx`,
-       `prc_hicp_manr`, `ilc_mdes01`.
+       `prc_hicp_manr`, `prc_hicp_inw`, `ilc_mdes01`, `ilc_mdes07`,
+       `demo_pjan`, `nama_10_pc`, `nrg_chdd_a`.
      - License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
      - Eurostat Copyright Notice:
        https://ec.europa.eu/eurostat/web/main/help/copyright-notice
-     - Modifications made: Filtered to European countries (2015–2024),
+     - Modifications made: Filtered to European countries (2015–2025),
        HICP indices re-indexed to 2019=100 and 2020=100, space-heating fuel
-       shares computed in TJ, and 2021–2023 shock peaks/volatilities aggregated
-       via `scripts/03_prepare_webapp_data.R`. Eurostat bears no responsibility
-       for these derived calculations or interpretations.
+       shares computed in TJ, and 2021–2023 shock peaks/volatilities and
+       econometric summary tables computed via `scripts/03_prepare_webapp_data.R`
+       and `scripts/04_deep_dive_econometrics.R`. Eurostat bears no
+       responsibility for these derived calculations or interpretations.
 
   b) The World Bank:
      - Dataset: World Bank Commodity Price Data ("The Pink Sheet"), Monthly
@@ -66,5 +72,5 @@ licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
 
 3. THIRD-PARTY LIBRARIES
 ------------------------
-- Plotly.js (v2.35.2, loaded via CDN in `app/index.html`) is licensed under
-  the MIT License.
+- Plotly.js (v2.35.2, MIT License) and Reveal.js (v5.1.0, MIT License) loaded
+  via CDN.

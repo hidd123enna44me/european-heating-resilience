@@ -1,16 +1,13 @@
 // =============================================================================
-// stats.js — Self-contained pure-JS econometrics & correlation engine
-// Supports: OLS (simple/multiple), Polynomial (deg 2 & 3), Log-Linear, Log-Log,
-// Huber Robust Regression (IRLS), Panel Fixed Effects (within-country),
-// exact Student-t / F p-values, VIFs, Pearson r, Spearman rho, and R code gen.
+// stats.js — Eigenständige Ökonometrie- & Korrelations-Engine (Pure JS)
+// Unterstützt: OLS (einfach/multipel), Bevölkerungsgewichtete WLS, Polynom (2/3),
+// Log-Linear, Log-Log, Huber-Robust-Regression (IRLS), Panel-Fixed-Effects,
+// exakte t- & F-p-Werte, VIFs, Pearson r, Spearman rho & R-Code-Generator.
 // =============================================================================
 
 (function (global) {
   "use strict";
 
-  // ---------------------------------------------------------------------------
-  // Special Math Functions (Gamma & Incomplete Beta for t / F p-values)
-  // ---------------------------------------------------------------------------
   function gammaln(xx) {
     const cof = [
       76.18009172947146, -86.50532032941677, 24.01409824083091,
@@ -70,9 +67,8 @@
     );
     if (x < (a + 1.0) / (a + b + 2.0)) {
       return bt * betacf(a, b, x) / a;
-    } else {
-      return 1.0 - bt * betacf(b, a, 1.0 - x) / b;
     }
+    return 1.0 - bt * betacf(b, a, 1.0 - x) / b;
   }
 
   function tPValue(tStat, df) {
@@ -96,9 +92,6 @@
     return "";
   }
 
-  // ---------------------------------------------------------------------------
-  // Linear Algebra Helpers
-  // ---------------------------------------------------------------------------
   function transpose(A) {
     const rows = A.length;
     const cols = A[0].length;
@@ -148,7 +141,7 @@
           maxRow = r;
         }
       }
-      if (maxVal < 1e-12) return null; // Singular matrix
+      if (maxVal < 1e-12) return null;
       if (maxRow !== col) {
         const tmp = aug[col];
         aug[col] = aug[maxRow];
@@ -165,7 +158,6 @@
     return aug.map(row => row.slice(n));
   }
 
-  // Weighted Least Squares core (weights = 1 for OLS)
   function solveWLS(X, y, weights) {
     const n = X.length;
     const p = X[0].length;
@@ -196,6 +188,17 @@
     return arr.reduce((a, b) => a + b, 0) / arr.length;
   }
 
+  function weightedMean(arr, weights) {
+    let num = 0, den = 0;
+    for (let i = 0; i < arr.length; i++) {
+      if (Number.isFinite(arr[i]) && Number.isFinite(weights[i]) && weights[i] > 0) {
+        num += arr[i] * weights[i];
+        den += weights[i];
+      }
+    }
+    return den > 0 ? num / den : NaN;
+  }
+
   function stdDev(arr) {
     if (arr.length < 2) return NaN;
     const m = mean(arr);
@@ -203,9 +206,6 @@
     return Math.sqrt(ssq / (arr.length - 1));
   }
 
-  // ---------------------------------------------------------------------------
-  // Correlations: Pearson & Spearman
-  // ---------------------------------------------------------------------------
   function pearson(x, y) {
     const pts = [];
     for (let i = 0; i < x.length; i++) {
@@ -252,30 +252,24 @@
     }
     const n = pts.length;
     if (n < 3) return { r: NaN, p: NaN, n };
-    const rx = rankArray(pts.map(d => d[0]));
-    const ry = rankArray(pts.map(d => d[1]));
-    return pearson(rx, ry);
+    return pearson(rankArray(pts.map(d => d[0])), rankArray(pts.map(d => d[1])));
   }
 
-  // ---------------------------------------------------------------------------
-  // Variance Inflation Factor (VIF) for k >= 2 predictors
-  // ---------------------------------------------------------------------------
-  function computeVIFs(rawPredictors) {
+  function computeVIFs(rawPredictors, weights) {
     const k = rawPredictors[0].length;
     if (k < 2) return rawPredictors[0].map(() => 1.0);
-    const n = rawPredictors.length;
     const vifs = [];
     for (let j = 0; j < k; j++) {
       const yj = rawPredictors.map(r => r[j]);
       const Xother = rawPredictors.map(r => [1, ...r.filter((_, idx) => idx !== j)]);
-      const res = solveWLS(Xother, yj);
+      const res = solveWLS(Xother, yj, weights);
       if (!res) {
         vifs.push(Infinity);
         continue;
       }
-      const my = mean(yj);
-      const tss = yj.reduce((acc, v) => acc + (v - my) ** 2, 0);
-      const rss = res.residuals.reduce((acc, e) => acc + e * e, 0);
+      const my = weights ? weightedMean(yj, weights) : mean(yj);
+      const tss = yj.reduce((acc, v, i) => acc + (weights ? weights[i] : 1) * (v - my) ** 2, 0);
+      const rss = res.residuals.reduce((acc, e, i) => acc + (weights ? weights[i] : 1) * e * e, 0);
       const r2j = tss > 0 ? 1 - rss / tss : 0;
       vifs.push(r2j >= 0.99999 ? Infinity : 1 / (1 - r2j));
     }
@@ -283,22 +277,20 @@
   }
 
   // ---------------------------------------------------------------------------
-  // Main Regression Runner
-  // options = { rows, yKey, xKeys, modelType, dataMode }
-  // modelType: "ols" | "poly2" | "poly3" | "log_lin" | "log_log" | "robust" | "panel_fe"
+  // Haupt-Regressionsfunktion (inkl. optionalem weightKey für Bev.-WLS)
   // ---------------------------------------------------------------------------
   function runRegression(options) {
-    const { rows, yKey, xKeys, modelType } = options;
+    const { rows, yKey, xKeys, modelType, weightKey } = options;
     if (!xKeys || xKeys.length === 0) {
-      return { error: "Please select at least one independent variable (X)." };
+      return { error: "Bitte mindestens eine unabhängige Variable (X) auswählen." };
     }
 
-    // 1. Filter complete cases & apply log domain checks if required
     let droppedLog = 0;
     const cleanRows = [];
     for (const row of rows) {
       const yv = row[yKey];
       if (!Number.isFinite(yv)) continue;
+      if (weightKey && (!Number.isFinite(row[weightKey]) || row[weightKey] <= 0)) continue;
       let validX = true;
       for (const xk of xKeys) {
         if (!Number.isFinite(row[xk])) { validX = false; break; }
@@ -314,17 +306,21 @@
 
     const n = cleanRows.length;
     if (n < xKeys.length + 3) {
-      return { error: `Not enough valid observations (N = ${n}) after filtering missing/non-positive values.` };
+      return { error: `Zu wenige gültige Beobachtungen (N = ${n}) nach Filterung fehlender/nicht-positiver Werte.` };
     }
 
-    // 2. Build Target y and Design Matrix X depending on modelType
     let y = cleanRows.map(r => (modelType === "log_lin" || modelType === "log_log") ? Math.log(r[yKey]) : r[yKey]);
     let featureNames = [];
     let X = [];
     let hasIntercept = true;
-    let extraDfUsed = 0; // for panel FE entity dummies
+    let extraDfUsed = 0;
     let groupCount = 0;
     let entityMeans = null;
+    let baseWeights = weightKey ? cleanRows.map(r => r[weightKey]) : new Array(n).fill(1);
+    if (weightKey) {
+      const wMean = mean(baseWeights);
+      baseWeights = baseWeights.map(w => w / wMean); // Normiert auf Mittelwert = 1 (invariante SEs & AIC)
+    }
 
     if (modelType === "panel_fe") {
       hasIntercept = false;
@@ -335,26 +331,27 @@
       });
       const validGroups = Object.keys(groups).filter(g => groups[g].length >= 2);
       if (validGroups.length < 2) {
-        return { error: "Panel Fixed Effects requires Full Panel mode with >= 2 time periods per country." };
+        return { error: "Panel Fixed Effects erfordert den Modus 'Gesamtpanel (2015–2025)' mit >= 2 Jahren pro Land." };
       }
 
-      // Keep only countries with >= 2 obs
       const keptIdx = [];
       validGroups.forEach(g => keptIdx.push(...groups[g]));
       if (keptIdx.length < xKeys.length + validGroups.length + 2) {
-        return { error: "Insufficient panel observations for Fixed Effects estimation." };
+        return { error: "Unzureichende Panel-Beobachtungen für Fixed-Effects-Schätzung." };
       }
 
       const subRows = keptIdx.map(i => cleanRows[i]);
+      baseWeights = keptIdx.map(i => baseWeights[i]);
       const yOrig = subRows.map(r => r[yKey]);
       const gMeansY = {};
       const gMeansX = {};
       validGroups.forEach(g => {
         const idxs = subRows.map((r, i) => (r.geo === g ? i : -1)).filter(i => i >= 0);
-        gMeansY[g] = mean(idxs.map(i => yOrig[i]));
+        const wSub = idxs.map(i => baseWeights[i]);
+        gMeansY[g] = weightedMean(idxs.map(i => yOrig[i]), wSub);
         gMeansX[g] = {};
         xKeys.forEach(xk => {
-          gMeansX[g][xk] = mean(idxs.map(i => subRows[i][xk]));
+          gMeansX[g][xk] = weightedMean(idxs.map(i => subRows[i][xk]), wSub);
         });
       });
 
@@ -391,75 +388,62 @@
     const pEff = X[0].length;
     const df = nEff - pEff - extraDfUsed;
     if (df <= 1) {
-      return { error: `Degrees of freedom too low (df = ${df}). Reduce predictors or include more observations.` };
+      return { error: `Zu wenig Freiheitsgrade (df = ${df}). Prädiktoren reduzieren oder mehr Länder einschließen.` };
     }
 
-    // 3. Fit Model (OLS or Huber IRLS for Robust)
-    let fitRes = solveWLS(X, y);
+    let weights = [...baseWeights];
+    let fitRes = solveWLS(X, y, weights);
     if (!fitRes) {
-      return { error: "Design matrix is singular (perfect collinearity among selected variables)." };
+      return { error: "Designmatrix ist singulär (perfekte Kollinearität der gewählten Variablen)." };
     }
 
-    let weights = new Array(nEff).fill(1);
     if (modelType === "robust") {
       for (let iter = 0; iter < 25; iter++) {
         const absRes = fitRes.residuals.map(Math.abs);
         const scale = Math.max(median(absRes) / 0.6745, 1e-6);
         const kHuber = 1.345 * scale;
-        const newW = fitRes.residuals.map(r => (Math.abs(r) <= kHuber ? 1 : kHuber / Math.abs(r)));
+        const newW = fitRes.residuals.map((r, i) => baseWeights[i] * (Math.abs(r) <= kHuber ? 1 : kHuber / Math.abs(r)));
         const maxDiff = Math.max(...newW.map((w, i) => Math.abs(w - weights[i])));
         weights = newW;
         fitRes = solveWLS(X, y, weights);
-        if (!fitRes) return { error: "Robust regression failed due to singular weighted matrix." };
+        if (!fitRes) return { error: "Robuste Regression fehlgeschlagen (singuläre Matrix)." };
         if (maxDiff < 1e-5) break;
       }
     }
 
-    // 4. Compute Fit Statistics & SEs
     const { beta, XtXInv, fitted, residuals } = fitRes;
-    const rss = residuals.reduce((acc, e, i) => acc + weights[i] * e * e, 0);
-    const rssUnweighted = residuals.reduce((acc, e) => acc + e * e, 0);
-    const yMean = mean(y);
-    const tss = y.reduce((acc, yi) => acc + (yi - yMean) ** 2, 0);
-    const sigma2 = rssUnweighted / df;
-    const rmse = Math.sqrt(rssUnweighted / nEff);
+    const rssWeighted = residuals.reduce((acc, e, i) => acc + baseWeights[i] * e * e, 0);
+    const yWMean = weightedMean(y, baseWeights);
+    const tssWeighted = y.reduce((acc, yi, i) => acc + baseWeights[i] * (yi - yWMean) ** 2, 0);
 
-    const r2 = tss > 0 ? Math.max(0, 1 - rssUnweighted / tss) : 0;
+    // Für WLS entspricht lm(..., weights = w) der Minimierung von sum(w * e^2)
+    const sigma2 = rssWeighted / df;
+    const rmse = Math.sqrt(rssWeighted / nEff);
+    const r2 = tssWeighted > 0 ? Math.max(0, 1 - rssWeighted / tssWeighted) : 0;
     const adjR2 = 1 - (1 - r2) * ((nEff - (hasIntercept ? 1 : 0)) / df);
 
     const kSlope = hasIntercept ? pEff - 1 : pEff;
-    const fStat = (kSlope > 0 && rssUnweighted > 0)
-      ? ((tss - rssUnweighted) / kSlope) / (rssUnweighted / df)
+    const fStat = (kSlope > 0 && rssWeighted > 0)
+      ? ((tssWeighted - rssWeighted) / kSlope) / (rssWeighted / df)
       : NaN;
     const fP = fPValue(fStat, kSlope, df);
 
-    // Log-likelihood & AIC/BIC (Gaussian OLS approximation)
-    const ll = -0.5 * nEff * (Math.log(2 * Math.PI) + Math.log(Math.max(rssUnweighted / nEff, 1e-12)) + 1);
+    const ll = -0.5 * nEff * (Math.log(2 * Math.PI) + Math.log(Math.max(rssWeighted / nEff, 1e-12)) + 1);
     const kParams = pEff + extraDfUsed + 1;
     const aic = 2 * kParams - 2 * ll;
     const bic = Math.log(nEff) * kParams - 2 * ll;
 
-    // VIFs (on non-intercept columns)
     const rawSlopeMatrix = hasIntercept ? X.map(r => r.slice(1)) : X;
-    const slopeVifs = rawSlopeMatrix[0].length >= 2 ? computeVIFs(rawSlopeMatrix) : [1.0];
+    const slopeVifs = rawSlopeMatrix[0].length >= 2 ? computeVIFs(rawSlopeMatrix, baseWeights) : [1.0];
 
     const coefficients = beta.map((b, j) => {
       const se = Math.sqrt(Math.max(0, sigma2 * XtXInv[j][j]));
       const t = se > 0 ? b / se : NaN;
       const p = tPValue(t, df);
       const vif = hasIntercept ? (j === 0 ? null : slopeVifs[j - 1]) : slopeVifs[j];
-      return {
-        name: featureNames[j],
-        estimate: b,
-        se,
-        t,
-        p,
-        stars: stars(p),
-        vif
-      };
+      return { name: featureNames[j], estimate: b, se, t, p, stars: stars(p), vif };
     });
 
-    // 5. Build smooth curve + 95% CI grid when 1 predictor is selected (non-FE)
     let curve = null;
     if (xKeys.length === 1 && modelType !== "panel_fe") {
       const xk = xKeys[0];
@@ -467,14 +451,7 @@
       const minX = Math.min(...rawXs);
       const maxX = Math.max(...rawXs);
       const gridN = 80;
-      const gridX = [];
-      const gridY = [];
-      const gridLow = [];
-      const gridHigh = [];
-
-      // t_0.975 approximation (accurate for df >= 3)
-      const tCrit = df >= 30 ? 1.96 : (df >= 20 ? 2.086 : (df >= 10 ? 2.228 : 2.306));
-      // Use exact inverse search for tCrit
+      const gridX = [], gridY = [], gridLow = [], gridHigh = [];
       const exactTCrit = findTCrit(df, 0.05);
 
       for (let i = 0; i <= gridN; i++) {
@@ -486,7 +463,6 @@
         else xVec = [1, xv];
 
         const yHat = xVec.reduce((acc, v, j) => acc + v * beta[j], 0);
-        // SE(yHat) = sqrt(sigma2 * x' (X'X)^-1 x)
         const tmp = matVec(XtXInv, xVec);
         const varFit = Math.max(0, sigma2 * xVec.reduce((acc, v, j) => acc + v * tmp[j], 0));
         const margin = exactTCrit * Math.sqrt(varFit);
@@ -495,46 +471,23 @@
         const plotLow = (modelType === "log_lin" || modelType === "log_log") ? Math.exp(yHat - margin) : yHat - margin;
         const plotHigh = (modelType === "log_lin" || modelType === "log_log") ? Math.exp(yHat + margin) : yHat + margin;
 
-        gridX.push(xv);
-        gridY.push(plotY);
-        gridLow.push(plotLow);
-        gridHigh.push(plotHigh);
+        gridX.push(xv); gridY.push(plotY); gridLow.push(plotLow); gridHigh.push(plotHigh);
       }
       curve = { x: gridX, y: gridY, low: gridLow, high: gridHigh };
     }
 
-    // For panel FE, restore actual fitted = within_fitted + entity_mean
     const obsUsed = modelType === "panel_fe" ? entityMeans.subRows : cleanRows;
-    const actualYPlot = modelType === "panel_fe"
-      ? entityMeans.yOrig
-      : cleanRows.map(r => r[yKey]);
+    const actualYPlot = modelType === "panel_fe" ? entityMeans.yOrig : cleanRows.map(r => r[yKey]);
     const fittedPlot = modelType === "panel_fe"
       ? fitted.map((f, i) => f + entityMeans.gMeansY[obsUsed[i].geo])
       : ((modelType === "log_lin" || modelType === "log_log") ? fitted.map(Math.exp) : fitted);
 
     return {
-      modelType,
-      yKey,
-      xKeys,
-      n: nEff,
-      df,
-      groupCount,
-      droppedLog,
-      r2,
-      adjR2,
-      fStat,
-      fP,
-      rmse,
-      aic,
-      bic,
-      coefficients,
-      fitted,
-      residuals,
-      actualYPlot,
-      fittedPlot,
-      obsUsed,
-      weights,
-      curve
+      modelType, yKey, xKeys,
+      weighted: Boolean(weightKey),
+      n: nEff, df, groupCount, droppedLog,
+      r2, adjR2, fStat, fP, rmse, aic, bic,
+      coefficients, fitted, residuals, actualYPlot, fittedPlot, obsUsed, weights, curve
     };
   }
 
@@ -548,71 +501,67 @@
     return 0.5 * (lo + hi);
   }
 
-  // ---------------------------------------------------------------------------
-  // Copyable R Code Generator
-  // ---------------------------------------------------------------------------
   function generateRCode(opts) {
-    const { dataMode, selectedYear, scope, excluded, yKey, xKeys, modelType } = opts;
+    const { dataMode, selectedYear, scope, excluded, yKey, xKeys, modelType, weighted } = opts;
     const isAnnual = dataMode === "annual_year" || dataMode === "panel";
+    const wCol = isAnnual ? "pop" : "pop20";
+    const wArg = weighted ? `, weights = ${wCol}` : "";
     const lines = [
-      "# Reproducible R code matching your active Regression Lab selection",
+      "# Reproduzierbarer R-Code passend zu Ihrer Auswahl im Regressions-Labor",
       "library(dplyr)",
+      "library(sandwich)",
       ""
     ];
 
     if (isAnnual) {
-      lines.push('# Load annual panel built by scripts/03_prepare_webapp_data.R or jsonlite::fromJSON');
-      lines.push('# Assuming `df_annual` holds the 2015-2024 country-year panel:');
+      lines.push("# Basis: Jahrespanel (2015–2025) aus scripts/03_prepare_webapp_data.R");
       const filters = [];
       if (dataMode === "annual_year") filters.push(`year == ${selectedYear}`);
       if (scope === "eu27") filters.push("is_eu27 == TRUE");
       if (excluded && excluded.length > 0) {
         filters.push(`!(geo %in% c(${excluded.map(g => `"${g}"`).join(", ")}))`);
       }
-      lines.push(`df_reg <- df_annual${filters.length ? ` %>%\n  filter(${filters.join(", ")})` : ""}`);
+      lines.push(`df_reg <- grid_annual${filters.length ? ` %>%\n  filter(${filters.join(", ")})` : ""}`);
     } else {
-      lines.push('# Load cross-sectional shock table (output/eu27_preliminary_summary.csv or app/data.js):');
+      lines.push("# Basis: Schock-Querschnitt (2021–2023) aus scripts/03_prepare_webapp_data.R");
       const filters = [];
       if (scope === "eu27") filters.push("is_eu27 == TRUE");
       if (excluded && excluded.length > 0) {
         filters.push(`!(geo %in% c(${excluded.map(g => `"${g}"`).join(", ")}))`);
       }
-      lines.push(`df_reg <- df_shock${filters.length ? ` %>%\n  filter(${filters.join(", ")})` : ""}`);
+      lines.push(`df_reg <- shock_df${filters.length ? ` %>%\n  filter(${filters.join(", ")})` : ""}`);
     }
 
     lines.push("");
     if (modelType === "ols") {
-      lines.push(`model <- lm(${yKey} ~ ${xKeys.join(" + ")}, data = df_reg)`);
-      lines.push("summary(model)");
+      lines.push(`modell <- lm(${yKey} ~ ${xKeys.join(" + ")}, data = df_reg${wArg})`);
+      lines.push("summary(modell)");
+      lines.push("# Heteroskedastie-robuste HC3-Standardfehler:");
+      lines.push("sqrt(diag(vcovHC(modell, type = \"HC3\")))");
     } else if (modelType === "poly2") {
-      const x1 = xKeys[0];
-      const rest = xKeys.slice(1);
-      const rhs = [`poly(${x1}, 2, raw = TRUE)`, ...rest].join(" + ");
-      lines.push(`model <- lm(${yKey} ~ ${rhs}, data = df_reg)`);
-      lines.push("summary(model)");
+      const rhs = [`poly(${xKeys[0]}, 2, raw = TRUE)`, ...xKeys.slice(1)].join(" + ");
+      lines.push(`modell <- lm(${yKey} ~ ${rhs}, data = df_reg${wArg})`);
+      lines.push("summary(modell)");
     } else if (modelType === "poly3") {
-      const x1 = xKeys[0];
-      const rest = xKeys.slice(1);
-      const rhs = [`poly(${x1}, 3, raw = TRUE)`, ...rest].join(" + ");
-      lines.push(`model <- lm(${yKey} ~ ${rhs}, data = df_reg)`);
-      lines.push("summary(model)");
+      const rhs = [`poly(${xKeys[0]}, 3, raw = TRUE)`, ...xKeys.slice(1)].join(" + ");
+      lines.push(`modell <- lm(${yKey} ~ ${rhs}, data = df_reg${wArg})`);
+      lines.push("summary(modell)");
     } else if (modelType === "log_lin") {
       lines.push(`df_reg <- df_reg %>% filter(${yKey} > 0)`);
-      lines.push(`model <- lm(log(${yKey}) ~ ${xKeys.join(" + ")}, data = df_reg)`);
-      lines.push("summary(model)");
+      lines.push(`modell <- lm(log(${yKey}) ~ ${xKeys.join(" + ")}, data = df_reg${wArg})`);
+      lines.push("summary(modell)");
     } else if (modelType === "log_log") {
       const posChecks = [yKey, ...xKeys].map(k => `${k} > 0`).join(", ");
       lines.push(`df_reg <- df_reg %>% filter(${posChecks})`);
-      lines.push(`model <- lm(log(${yKey}) ~ ${xKeys.map(k => `log(${k})`).join(" + ")}, data = df_reg)`);
-      lines.push("summary(model)");
+      lines.push(`modell <- lm(log(${yKey}) ~ ${xKeys.map(k => `log(${k})`).join(" + ")}, data = df_reg${wArg})`);
+      lines.push("summary(modell)");
     } else if (modelType === "robust") {
-      lines.push("library(MASS)");
-      lines.push(`model <- rlm(${yKey} ~ ${xKeys.join(" + ")}, data = df_reg, method = "M")`);
-      lines.push("summary(model)");
+      lines.push(`modell <- MASS::rlm(${yKey} ~ ${xKeys.join(" + ")}, data = df_reg, method = "M")`);
+      lines.push("summary(modell)");
     } else if (modelType === "panel_fe") {
-      lines.push("# Country Fixed Effects (equivalent to fixest::feols)");
-      lines.push(`model <- lm(${yKey} ~ ${xKeys.join(" + ")} + factor(geo), data = df_reg)`);
-      lines.push("summary(model)");
+      lines.push("# Länder-Fixed-Effects (Two-Way / Entity-FE):");
+      lines.push(`modell <- lm(${yKey} ~ ${xKeys.join(" + ")} + factor(geo), data = df_reg${wArg})`);
+      lines.push("summary(modell)");
     }
 
     return lines.join("\n");
@@ -624,6 +573,7 @@
     runRegression,
     generateRCode,
     mean,
+    weightedMean,
     stdDev,
     median
   };

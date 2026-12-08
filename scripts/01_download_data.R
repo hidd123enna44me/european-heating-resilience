@@ -37,6 +37,26 @@ downloads <- list(
   list(
     name = "wb_pink_sheet_monthly.xlsx",
     url  = "https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx"
+  ),
+  list(
+    name = "demo_pjan.csv.gz",
+    url  = "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/demo_pjan/A.NR.TOTAL.T.?format=SDMX-CSV&compressed=true&startPeriod=2015"
+  ),
+  list(
+    name = "nama_10_pc.csv.gz",
+    url  = "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nama_10_pc/A.CP_PPS_EU27_2020_HAB+CLV10_EUR_HAB.B1GQ.?format=SDMX-CSV&compressed=true&startPeriod=2015"
+  ),
+  list(
+    name = "nrg_chdd_a.csv.gz",
+    url  = "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/nrg_chdd_a/A.NR.HDD.?format=SDMX-CSV&compressed=true&startPeriod=2015"
+  ),
+  list(
+    name = "prc_hicp_inw.csv.gz",
+    url  = "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/prc_hicp_inw/A.CP045+CP0451+CP0452+CP0453+CP0454+CP0455.?format=SDMX-CSV&compressed=true&startPeriod=2015"
+  ),
+  list(
+    name = "ilc_mdes07.csv.gz",
+    url  = "https://ec.europa.eu/eurostat/api/dissemination/sdmx/2.1/data/ilc_mdes07?format=SDMX-CSV&compressed=true&startPeriod=2015"
   )
 )
 

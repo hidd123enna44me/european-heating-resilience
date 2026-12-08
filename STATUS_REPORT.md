@@ -1,23 +1,24 @@
 # Status Report: Ecological Economics – Course 2 (Ökonomie des Klimaschutzes)
 
-Last Updated: 2026-12-08 15:10
+Last Updated: 2026-12-08 17:18
 
 ## Current Status
 
-- **Phase:** Published to GitHub & GitHub Pages (`hidd123enna44me/european-heating-resilience`), with full license compliance (`CC BY-ND 4.0` for code; `CC BY 4.0` preserved for Eurostat & World Bank data).
-- **Leading Project Direction:** Measuring countries' exposure to global fossil-fuel shocks and the stabilizing effect of renewable energy via **household heating costs and energy poverty** (EU-27 & All Europe Eurostat panel + World Bank Pink Sheet).
+- **Phase:** German web app rebuilt with full deep-dive econometrics (`Evidenz & Kanäle` + Bevölkerungs-WLS), ultra-minimalist German PowerPoint + Reveal.js presentation created (with scannable QR code on Slide 11), and synced to GitHub & GitHub Pages.
+- **Leading Project Direction:** Measuring EU-27 exposure to global fossil-fuel shocks, cross-fuel contagion (gas, pellets, electricity, district heating), and regressive thermal deprivation vs. utility arrears—grounded in Hickel (*Less is More*), ECB fossilflation, IMF pass-through, and Bruegel fiscal-shield literature (Group size: 6 students = 12-page essay target).
 - **Live Deployments:**
   - **GitHub Repository:** `https://github.com/hidd123enna44me/european-heating-resilience`
-  - **GitHub Pages (Primary Live Site):** `https://hidd123enna44me.github.io/european-heating-resilience/`
-  - **Netlify (Previous):** `https://rainbow-blancmange-b33a16.netlify.app` (`e7b4056f-aa28-4a86-8f2f-8049ea92cf20`)
+  - **Live German Web App (GitHub Pages):** `https://hidd123enna44me.github.io/european-heating-resilience/`
+  - **Live Presentation (Reveal.js):** `https://hidd123enna44me.github.io/european-heating-resilience/slides/`
+  - **PowerPoint Deck:** [Praesentation_Waermeresilienz.pptx](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/presentation/Praesentation_Waermeresilienz.pptx)
 - **Licensing & Copyright Compliance:**
-  - Code (`scripts/`, `app/index.html`, `app/styles.css`, `app/stats.js`, `app/app.js`) licensed under **CC BY-ND 4.0** (`LICENSE`).
-  - Raw & derived data (`data/`, `app/data.js`) remains under **CC BY 4.0** (Eurostat & World Bank Pink Sheet) with full attribution, modification notice, and disclaimer in `LICENSE`, `README.md`, and `app/index.html` footer.
+  - Code (`scripts/`, `app/*.html`, `app/styles.css`, `app/stats.js`, `app/app.js`, `app/slides/index.html`) licensed under **CC BY-ND 4.0** (`LICENSE`).
+  - Raw & derived data (`data/`, `app/data.js`) remains under **CC BY 4.0** (11 Eurostat datasets + World Bank Pink Sheet).
   - Copyrighted course/book PDFs (`*.pdf`) excluded via `.gitignore`.
-- **Deliverables Created:** [app/index.html](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/app/index.html), `scripts/01_download_data.R`–`03_prepare_webapp_data.R`, `data/*`, `output/*`, `README.md`, `LICENSE`, `.gitignore`, `.github/workflows/pages.yml`, [HANDOFF.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/HANDOFF.md).
 - **Active Reminders & Next Steps:**
-  - **Presentation Reminder:** Add a **QR code linking to the live GitHub Pages URL (`https://hidd123enna44me.github.io/european-heating-resilience/`)** onto the presentation slides.
-  - **End-of-Project Reminder:** Include the **Contribution Statement** of all group members, per-person **Documentation of AI use**, and the **R-Script** in the Appendix.
+  - Fill in the 6 group member names on Slide 1 of the PowerPoint/Reveal.js deck before next week's presentation.
+  - **Presentation Reminder (Completed):** QR code linking to `https://hidd123enna44me.github.io/european-heating-resilience/` is embedded on Slide 11.
+  - **End-of-Project Reminder:** Include the **Contribution Statement** of all 6 group members, per-person **Documentation of AI use**, and the **R-Script** in the Appendix of the 12-page essay.
 
 ## Project Baseline (Initial State)
 
@@ -29,6 +30,21 @@ When this project workspace was first opened (`2026-11-26`), the directory conta
 No code, R scripts, or project markdown files existed yet at baseline.
 
 ## Activity Log
+
+### 2026-12-08 17:18
+- **Summary:** Completely rebuilt the web application in German (`app/index.html`, `app/styles.css`, `app/stats.js`, `app/app.js`, `scripts/03_prepare_webapp_data.R` -> `app/data.js`) with a cohesive warm-editorial design, integrating all 12 Eurostat/World Bank datasets, a dedicated `Evidenz & Kanäle` research tab (pass-through elasticities, TWFE/placebo/merit-order table, OLS vs. Pop-WLS bubble plot, estimator robustness & leave-one-out jackknife, distributional energy poverty trajectory, and hidden rationing FD coefficients), and Population-Weighted WLS in the Regression Lab. Generated scannable QR codes (`qr_webapp.png`), 5 custom German presentation charts (`scripts/05_generate_slide_charts.R`), a 12-slide ultra-minimalist PowerPoint (`presentation/Praesentation_Waermeresilienz.pptx` via `scripts/06_build_presentation.py`, visually QA'd slide-by-slide via PowerPoint PNG export), and an interactive German Reveal.js deck (`app/slides/index.html`). Updated `LICENSE` and `README.md` and deployed everything to GitHub & GitHub Pages.
+- **Files modified:** `app/*` (rebuilt in German), `app/slides/index.html` & `qr_webapp.png` (created), `presentation/Praesentation_Waermeresilienz.pptx` & `presentation/assets/*` (created), `scripts/03_prepare_webapp_data.R` (upgraded), `scripts/05_generate_slide_charts.R` & `scripts/06_build_presentation.py` (created), `LICENSE`, `README.md`, [HANDOFF.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/HANDOFF.md), [STATUS_REPORT.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/STATUS_REPORT.md).
+- **Outcome / Next steps:** Group of 6 ready for next week's progress presentation (fill in group member names on Slide 1).
+
+### 2026-12-08 15:45
+- **Summary:** Conducted literature review (ECB fossilflation, IMF pass-through, Bruegel fiscal shields, Bioenergy Europe pellet substitution, EU-SILC energy poverty, and Hickel *Less is More* pp. 178, 207–208) and executed a 3-stage deep-dive econometric pipeline in R (`scripts/04_deep_dive_econometrics.R`). Downloaded 5 additional Eurostat datasets (`demo_pjan`, `nama_10_pc`, `nrg_chdd_a`, `prc_hicp_inw`, `ilc_mdes07`) via `scripts/01_download_data.R`. Produced 5 CSV tables (`output/table1`–`table5*.csv`), 4 PNG figures (`output/fig4`–`fig7*.png`), and a comprehensive scientific memo (`ANALYSIS_DEEP_DIVE.md`). Key findings: Pop-WLS & monthly TWFE shift-share confirm gas lock-in drives price shocks (passing a 2016–2019 placebo test, `p = 0.5364`), every heating fuel—including pellets (`p < 0.0001`), electricity (`p < 0.0001`), and district heating (`p = 0.0019`)—exhibits TTF gas contagion, and energy inflation causes >2x larger thermal deprivation increases for low-income households (`B_60`) than non-poor households (`A_60`) while utility bill arrears (`ilc_mdes07`) remain statistically flat (evidence of hidden thermal rationing).
+- **Files modified:** `scripts/01_download_data.R` (updated), `scripts/04_deep_dive_econometrics.R` (created), `data/*` (5 new files downloaded), `output/table1–table5*.csv` (created), `output/fig4–fig7*.png` (created), [ANALYSIS_DEEP_DIVE.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/ANALYSIS_DEEP_DIVE.md) (created), [STATUS_REPORT.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/STATUS_REPORT.md) (updated).
+- **Outcome / Next steps:** Ready for user review, clarifying questions, and potential GitHub/web-app sync.
+
+### 2026-12-08 15:12
+- **Summary:** Provided a brief project roundup covering the core research focus, work completed so far, and remaining deliverables/steps.
+- **Files modified:** [STATUS_REPORT.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/STATUS_REPORT.md) (updated)
+- **Outcome / Next steps:** Ready to finalize group logistics, refine the R analysis, and draft the paper & presentation.
 
 ### 2026-12-08 15:10
 - **Summary:** Renamed the web application and GitHub repository from `EuroHeat Shock Explorer` (`euroheat-shock-explorer`) to **European Heating Resilience** (`european-heating-resilience`), updated all references (`app/index.html`, `app/app.js`, `README.md`, `.github/workflows/pages.yml`, `scripts/03_prepare_webapp_data.R`, `HANDOFF.md`, `STATUS_REPORT.md`), renamed the remote GitHub repository via API, and redeployed GitHub Pages.

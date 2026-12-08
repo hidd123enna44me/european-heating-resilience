@@ -1,67 +1,69 @@
-# European Heating Resilience
+# Europäische Wärmeresilienz (European Heating Resilience)
 
-Interactive web explorer and reproducible R pipeline investigating **fossil-fuel shock dependency, household heating costs, renewable energy stabilization, and energy poverty across Europe (2015–2024)** — developed for the *Ökonomie des Klimaschutzes* (Ecological Economics) group project at WU Vienna.
+Deutschsprachige interaktive Forschungsplattform, reproduzierbare R-Ökonometrie-Pipeline und Fortschrittspräsentation zu **fossiler Pfadabhängigkeit, Brennstoff-Ansteckung, erneuerbarem Heizen und sozialer Verwundbarkeit in Europa (2015–2025)** — erstellt für *Ökonomie des Klimaschutzes* (Ecological Economics, WU Wien).
 
-**Live App (GitHub Pages):** https://hidd123enna44me.github.io/european-heating-resilience/
-
----
-
-## Features
-
-1. **Europe Map Explorer:** Interactive choropleth map (`EU-27` or `All Europe`, 41 countries) with an animated `2015–2024` time slider, `2021–2023` shock summary mode, and a clickable **Country Inspector** (heating fuel mix + monthly price shock curve vs. EU-27).
-2. **Regression Lab:** Pure-JS econometrics engine running **OLS** (simple/multiple), **Polynomial (Deg 2 & 3)**, **Log-Linear**, **Log-Log**, **Huber Robust Regression (IRLS)**, and **Panel Fixed Effects** with 95% confidence bands, VIFs, residual diagnostics, outlier exclusion toggles, 1-click starter models, and copyable **R code**.
-3. **Austria & Country Deep-Dive:** Multi-country monthly heating-fuel HICP trajectories (`2016–present`) paired with **World Bank Europe Natural Gas (TTF)** prices, space-heating fuel mixes, and the **Energy Poverty Distributional Gap** (Total vs. `<60%` median income).
-4. **Correlation Heatmap:** Interactive Pearson ($r$) & Spearman ($\rho$) matrix—click any cell to launch that $(X, Y)$ pair in the Regression Lab.
-5. **Data Explorer & Export:** Searchable, sortable table with one-click CSV download.
+- **Live Web-App (GitHub Pages):** https://hidd123enna44me.github.io/european-heating-resilience/
+- **Interaktive Präsentation (Reveal.js):** https://hidd123enna44me.github.io/european-heating-resilience/slides/
+- **PowerPoint-Präsentation:** [`presentation/Praesentation_Waermeresilienz.pptx`](presentation/Praesentation_Waermeresilienz.pptx)
 
 ---
 
-## Repository Structure
+## Funktionen der Web-App (`app/`)
+
+1. **Europakarte:** Interaktive Choroplethenkarte (`EU-27` / `Gesamteuropa`, 41 Länder) mit animiertem Jahresregler (`2015–2025`), `Schock-Bilanz (2021–2023)` und klickbarem **Länder-Inspektor** (aufgeschlüsselter Raumwärme-Mix + monatlicher Heizpreisschock).
+2. **Evidenz & Kanäle:** Integrierte 3-stufige Forschungsevidenz:
+   - *Brennstoff-Ansteckung:* TTF-Gas- & Brent-Elastizitäten über alle 5 Heizträger + monatliches **TWFE-Shift-Share ($N = 3.240$)**, Vorkrisen-Placebo (`2016–2019`) & Merit-Order-Test.
+   - *Pfadabhängigkeit & Gewichtung:* Ungewichtetes OLS vs. **bevölkerungsgewichtetes WLS**, Schätzer-Robustheit (Huber, Median-QR, ohne Malta) & **Leave-One-Out-Jackknife**.
+   - *Grundbedürfnis Wärme & Versteckte Rationierung:* Einkommensarme (`<60 %` Median) vs. Nicht-Arme (`>60 %`) im First-Difference-Panel (inkl. BIP/Kopf & Heizgradtage) vs. Zahlungsrückstände (`ilc_mdes07`).
+3. **Regressions-Labor:** Eigenständige Ökonometrie-Engine (`stats.js`) für **OLS / Bev.-WLS**, **Polynom (Grad 2 & 3)**, **Log-Linear**, **Log-Log**, **Huber-Robust (IRLS)** und **Panel-Fixed-Effects** inkl. VIFs, Residuendiagnostik und kopierbarem **R-Code**.
+4. **Ländervergleich & Korrelationen:** Monatlicher Energiepreisvergleich mit Weltbank-TTF-Overlay + klickbare Pearson-/Spearman-Korrelationsmatrix.
+5. **Daten & Export:** Durchsuchbare Ansicht aller Datensätze & R-Ergebnistabellen (Tabellen 1–5) mit CSV-Download.
+
+---
+
+## Projektstruktur
 
 ```text
 ├── app/
-│   ├── index.html          # Main web application (CC BY-ND 4.0)
-│   ├── styles.css          # Stylesheet (CC BY-ND 4.0)
-│   ├── stats.js            # Econometrics & R code generator (CC BY-ND 4.0)
-│   ├── app.js              # UI & Plotly visualizations (CC BY-ND 4.0)
-│   └── data.js             # Bundled Eurostat + World Bank data (CC BY 4.0)
+│   ├── index.html          # Deutsche Web-App (CC BY-ND 4.0)
+│   ├── styles.css          # Warm-Editoriales Design (CC BY-ND 4.0)
+│   ├── stats.js            # Ökonometrie- & WLS-Engine (CC BY-ND 4.0)
+│   ├── app.js              # UI & Plotly-Visualisierungen (CC BY-ND 4.0)
+│   ├── data.js             # Gebündelte Eurostat- & Weltbank-Daten (CC BY 4.0)
+│   └── slides/             # Interaktives Reveal.js-Deck + QR-Code (CC BY-ND 4.0)
+├── presentation/
+│   ├── Praesentation_Waermeresilienz.pptx
+│   └── assets/             # 5 maßgeschneiderte R-Grafiken + QR-Code
 ├── scripts/
-│   ├── 01_download_data.R          # Downloads raw Eurostat & World Bank files
-│   ├── 02_preliminary_analysis.R   # Summary stats, OLS models & PNG figures
-│   └── 03_prepare_webapp_data.R    # Builds app/data.js from data/
-├── data/                   # Raw Eurostat (.csv.gz) & World Bank (.xlsx) files (CC BY 4.0)
-├── output/                 # Preliminary summary CSV & PNG charts
-├── .github/workflows/
-│   └── pages.yml           # Deploys app/ to GitHub Pages
+│   ├── 01_download_data.R          # Lädt 11 Eurostat- & 1 Weltbank-Datei
+│   ├── 02_preliminary_analysis.R   # Erste Querschnitts-Exploration
+│   ├── 03_prepare_webapp_data.R    # Baut app/data.js
+│   ├── 04_deep_dive_econometrics.R # 3-stufige Ökonometrie + Tabellen & Grafiken
+│   ├── 05_generate_slide_charts.R  # Erzeugt die 5 Präsentationsgrafiken
+│   └── 06_build_presentation.py    # Baut das minimalistische PPTX-Deck
+├── data/                   # Rohdaten Eurostat & Weltbank (CC BY 4.0)
+├── output/                 # Ergebnistabellen (CSV) & Publikationsgrafiken (PNG)
+├── ANALYSIS_DEEP_DIVE.md   # Wissenschaftliches Methoden- & Ergebnis-Memo
 ├── LICENSE
 └── README.md
 ```
 
 ---
 
-## Reproducing the Data Pipeline in R
+## Reproduktion in R
 
-Required R packages: `dplyr`, `tidyr`, `ggplot2`, `readxl`, `curl`, `jsonlite`.
+Benötigte R-Pakete: `dplyr`, `tidyr`, `ggplot2`, `readxl`, `curl`, `jsonlite`, `sandwich`, `MASS`, `quantreg`.
 
 ```r
 source("scripts/01_download_data.R")
-source("scripts/02_preliminary_analysis.R")
+source("scripts/04_deep_dive_econometrics.R")
 source("scripts/03_prepare_webapp_data.R")
+source("scripts/05_generate_slide_charts.R")
 ```
 
 ---
 
-## Data Sources & Attributions (CC BY 4.0)
+## Datenquellen & Lizenzen
 
-- **Eurostat (European Union):** Datasets `nrg_ind_ren`, `nrg_ind_id`, `nrg_d_hhq`, `prc_hicp_midx`, `prc_hicp_manr`, and `ilc_mdes01`, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see [Eurostat Copyright Notice](https://ec.europa.eu/eurostat/web/main/help/copyright-notice)).
-  - *Modifications:* Filtered to European countries (`2015–2024`), HICP monthly series re-indexed (`2019 = 100` and `2020 = 100`), household space-heating shares computed in `TJ`, and `2021–2023` peak/volatility metrics aggregated in R. Eurostat bears no responsibility for these derived calculations or interpretations.
-- **The World Bank:** *World Bank Commodity Price Data (The Pink Sheet)*, Monthly Prices (`Natural gas, Europe`, `Crude oil, Brent`, `Coal, Australian`), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) subject to the [World Bank Open Data Terms of Use](https://www.worldbank.org/en/about/legal/terms-and-conditions).
-  - *Modifications:* Extracted energy price series aligned to `2016-01` onward.
-
----
-
-## License
-
-- **Code (`scripts/`, `app/index.html`, `app/styles.css`, `app/stats.js`, `app/app.js`):** Licensed under **Creative Commons Attribution-NoDerivatives 4.0 International ([CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/))**.
-- **Data (`data/`, `app/data.js`):** Remains under **CC BY 4.0** by Eurostat and the World Bank (see `LICENSE` for full details).
-- **Plotly.js (`v2.35.2`):** MIT License (loaded via CDN).
+- **Code (`scripts/`, `app/index.html`, `app/styles.css`, `app/stats.js`, `app/app.js`, `app/slides/index.html`):** Lizenziert unter **[CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)**.
+- **Daten (`data/`, `app/data.js`):** Verbleiben unter **CC BY 4.0** bei **Eurostat (Europäische Union)** (`nrg_ind_ren`, `nrg_ind_id`, `nrg_d_hhq`, `prc_hicp_midx`, `prc_hicp_manr`, `prc_hicp_inw`, `ilc_mdes01`, `ilc_mdes07`, `demo_pjan`, `nama_10_pc`, `nrg_chdd_a`) und **The World Bank** (*Commodity Price Data – The Pink Sheet*). Siehe [LICENSE](LICENSE) für vollständige Hinweise und Disclaimer.

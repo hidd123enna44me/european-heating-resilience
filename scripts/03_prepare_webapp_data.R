@@ -1,7 +1,8 @@
 # ==============================================================================
 # 03_prepare_webapp_data.R
-# Prepares unified JSON/JS data bundle (app/data.js) from Eurostat & World Bank
-# # datasets for the European Heating Resilience web app.
+# Bereitet das einheitliche Datenbündel (app/data.js) auf Deutsch aus allen
+# 12 Eurostat-Datensätzen, dem World Bank Pink Sheet und den R-Ökonometrie-
+# Ergebnistabellen (output/table1–table5*.csv) für "Europäische Wärmeresilienz" auf.
 # ==============================================================================
 
 library(dplyr)
@@ -17,62 +18,65 @@ read_eurostat_gz <- function(filename) {
   read.csv(gzfile(file.path("data", filename)), stringsAsFactors = FALSE)
 }
 
+eu14_geos <- c("AT", "BE", "DE", "DK", "EL", "ES", "FI", "FR", "IE", "IT", "LU", "NL", "PT", "SE")
+
 # ------------------------------------------------------------------------------
-# 1. Country Metadata Lookup (Eurostat 2-letter geo -> Name, ISO3, EU-27 flag)
+# 1. Länder-Metadaten (Eurostat 2-Buchstaben-Code -> Deutscher Name, ISO3, EU-27)
 # ------------------------------------------------------------------------------
 country_lookup <- tibble::tribble(
   ~geo, ~name, ~iso3, ~is_eu27,
-  "AT", "Austria", "AUT", TRUE,
-  "BE", "Belgium", "BEL", TRUE,
-  "BG", "Bulgaria", "BGR", TRUE,
-  "CY", "Cyprus", "CYP", TRUE,
-  "CZ", "Czechia", "CZE", TRUE,
-  "DE", "Germany", "DEU", TRUE,
-  "DK", "Denmark", "DNK", TRUE,
-  "EE", "Estonia", "EST", TRUE,
-  "EL", "Greece", "GRC", TRUE,
-  "ES", "Spain", "ESP", TRUE,
-  "FI", "Finland", "FIN", TRUE,
-  "FR", "France", "FRA", TRUE,
-  "HR", "Croatia", "HRV", TRUE,
-  "HU", "Hungary", "HUN", TRUE,
-  "IE", "Ireland", "IRL", TRUE,
-  "IT", "Italy", "ITA", TRUE,
-  "LT", "Lithuania", "LTU", TRUE,
-  "LU", "Luxembourg", "LUX", TRUE,
-  "LV", "Latvia", "LVA", TRUE,
+  "AT", "Österreich", "AUT", TRUE,
+  "BE", "Belgien", "BEL", TRUE,
+  "BG", "Bulgarien", "BGR", TRUE,
+  "CY", "Zypern", "CYP", TRUE,
+  "CZ", "Tschechien", "CZE", TRUE,
+  "DE", "Deutschland", "DEU", TRUE,
+  "DK", "Dänemark", "DNK", TRUE,
+  "EE", "Estland", "EST", TRUE,
+  "EL", "Griechenland", "GRC", TRUE,
+  "ES", "Spanien", "ESP", TRUE,
+  "FI", "Finnland", "FIN", TRUE,
+  "FR", "Frankreich", "FRA", TRUE,
+  "HR", "Kroatien", "HRV", TRUE,
+  "HU", "Ungarn", "HUN", TRUE,
+  "IE", "Irland", "IRL", TRUE,
+  "IT", "Italien", "ITA", TRUE,
+  "LT", "Litauen", "LTU", TRUE,
+  "LU", "Luxemburg", "LUX", TRUE,
+  "LV", "Lettland", "LVA", TRUE,
   "MT", "Malta", "MLT", TRUE,
-  "NL", "Netherlands", "NLD", TRUE,
-  "PL", "Poland", "POL", TRUE,
+  "NL", "Niederlande", "NLD", TRUE,
+  "PL", "Polen", "POL", TRUE,
   "PT", "Portugal", "PRT", TRUE,
-  "RO", "Romania", "ROU", TRUE,
-  "SE", "Sweden", "SWE", TRUE,
-  "SI", "Slovenia", "SVN", TRUE,
-  "SK", "Slovakia", "SVK", TRUE,
-  # Non-EU European countries present in Eurostat
-  "NO", "Norway", "NOR", FALSE,
-  "CH", "Switzerland", "CHE", FALSE,
-  "IS", "Iceland", "ISL", FALSE,
-  "UK", "United Kingdom", "GBR", FALSE,
-  "AL", "Albania", "ALB", FALSE,
-  "BA", "Bosnia & Herzegovina", "BIH", FALSE,
+  "RO", "Rumänien", "ROU", TRUE,
+  "SE", "Schweden", "SWE", TRUE,
+  "SI", "Slowenien", "SVN", TRUE,
+  "SK", "Slowakei", "SVK", TRUE,
+  # Nicht-EU-Staaten Europas
+  "NO", "Norwegen", "NOR", FALSE,
+  "CH", "Schweiz", "CHE", FALSE,
+  "IS", "Island", "ISL", FALSE,
+  "UK", "Vereinigtes Königreich", "GBR", FALSE,
+  "AL", "Albanien", "ALB", FALSE,
+  "BA", "Bosnien und Herzegowina", "BIH", FALSE,
   "ME", "Montenegro", "MNE", FALSE,
-  "MK", "North Macedonia", "MKD", FALSE,
-  "RS", "Serbia", "SRB", FALSE,
-  "TR", "Türkiye", "TUR", FALSE,
+  "MK", "Nordmazedonien", "MKD", FALSE,
+  "RS", "Serbien", "SRB", FALSE,
+  "TR", "Türkei", "TUR", FALSE,
   "XK", "Kosovo", "XKX", FALSE,
-  "MD", "Moldova", "MDA", FALSE,
-  "GE", "Georgia", "GEO", FALSE,
+  "MD", "Moldau", "MDA", FALSE,
+  "GE", "Georgien", "GEO", FALSE,
   "UA", "Ukraine", "UKR", FALSE
-)
+) %>%
+  mutate(is_eu14 = geo %in% eu14_geos)
 
 valid_geos <- country_lookup$geo
 
 # ------------------------------------------------------------------------------
-# 2. Annual Panel Data (2015–2024)
+# 2. Jahrespanel (2015–2025)
 # ------------------------------------------------------------------------------
 ren_annual <- read_eurostat_gz("nrg_ind_ren.csv.gz") %>%
-  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2024,
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025,
          nrg_bal %in% c("REN", "REN_HEAT_CL", "REN_ELC", "REN_TRA")) %>%
   select(geo, year = TIME_PERIOD, nrg_bal, OBS_VALUE) %>%
   pivot_wider(names_from = nrg_bal, values_from = OBS_VALUE) %>%
@@ -84,7 +88,7 @@ ren_annual <- read_eurostat_gz("nrg_ind_ren.csv.gz") %>%
   )
 
 id_annual <- read_eurostat_gz("nrg_ind_id.csv.gz") %>%
-  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2024,
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025,
          siec %in% c("TOTAL", "G3000", "O4000XBIO")) %>%
   select(geo, year = TIME_PERIOD, siec, OBS_VALUE) %>%
   pivot_wider(names_from = siec, values_from = OBS_VALUE) %>%
@@ -95,29 +99,68 @@ id_annual <- read_eurostat_gz("nrg_ind_id.csv.gz") %>%
   )
 
 hhq_annual <- read_eurostat_gz("nrg_d_hhq.csv.gz") %>%
-  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2024,
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025,
          nrg_bal == "FC_OTH_HH_E_SH", unit == "TJ",
-         siec %in% c("G3000", "RA000", "O4000", "E7000", "H8000", "TOTAL")) %>%
+         siec %in% c("G3000", "RA000", "O4000", "E7000", "H8000",
+                     "SFF_P1000_S2000", "R5110-5150_W6000RI", "RA600", "RA410", "TOTAL")) %>%
   select(geo, year = TIME_PERIOD, siec, OBS_VALUE) %>%
   pivot_wider(names_from = siec, values_from = OBS_VALUE) %>%
   mutate(
-    sh_gas = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * G3000 / TOTAL, NA_real_),
-    sh_ren = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * RA000 / TOTAL, NA_real_),
-    sh_oil = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * O4000 / TOTAL, NA_real_),
-    sh_elc = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * E7000 / TOTAL, NA_real_),
-    sh_dh  = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * H8000 / TOTAL, NA_real_)
+    sh_gas      = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * G3000 / TOTAL, NA_real_),
+    sh_ren      = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * RA000 / TOTAL, NA_real_),
+    sh_oil      = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * O4000 / TOTAL, NA_real_),
+    sh_coal     = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * ifelse(is.na(SFF_P1000_S2000), 0, SFF_P1000_S2000) / TOTAL, NA_real_),
+    sh_fossil   = sh_gas + sh_oil + sh_coal,
+    sh_solidbio = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * ifelse(is.na(`R5110-5150_W6000RI`), 0, `R5110-5150_W6000RI`) / TOTAL, NA_real_),
+    sh_hp_sol   = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * (ifelse(is.na(RA600), 0, RA600) + ifelse(is.na(RA410), 0, RA410)) / TOTAL, NA_real_),
+    sh_elc      = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * E7000 / TOTAL, NA_real_),
+    sh_dh       = ifelse(!is.na(TOTAL) & TOTAL > 0, 100 * ifelse(is.na(H8000), 0, H8000) / TOTAL, NA_real_)
   ) %>%
-  select(geo, year, sh_gas, sh_ren, sh_oil, sh_elc, sh_dh)
+  select(geo, year, sh_gas, sh_ren, sh_oil, sh_coal, sh_fossil, sh_solidbio, sh_hp_sol, sh_elc, sh_dh)
 
 epov_annual <- read_eurostat_gz("ilc_mdes01.csv.gz") %>%
-  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2024,
-         hhcomp == "TOTAL", unit == "PC", rskpovth %in% c("TOTAL", "B_60")) %>%
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025,
+         hhcomp == "TOTAL", unit == "PC", rskpovth %in% c("TOTAL", "B_60", "A_60")) %>%
   select(geo, year = TIME_PERIOD, rskpovth, OBS_VALUE) %>%
   pivot_wider(names_from = rskpovth, values_from = OBS_VALUE) %>%
   rename(
     epov_total = TOTAL,
-    epov_b60   = B_60
-  )
+    epov_b60   = B_60,
+    epov_a60   = A_60
+  ) %>%
+  mutate(epov_gap = epov_b60 - epov_a60)
+
+arr_annual <- read_eurostat_gz("ilc_mdes07.csv.gz") %>%
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025,
+         hhcomp == "TOTAL", unit == "PC", rskpovth %in% c("TOTAL", "B_60", "A_60")) %>%
+  select(geo, year = TIME_PERIOD, rskpovth, OBS_VALUE) %>%
+  pivot_wider(names_from = rskpovth, values_from = OBS_VALUE) %>%
+  rename(
+    arr_total = TOTAL,
+    arr_b60   = B_60,
+    arr_a60   = A_60
+  ) %>%
+  mutate(arr_gap = arr_b60 - arr_a60)
+
+pop_annual <- read_eurostat_gz("demo_pjan.csv.gz") %>%
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025) %>%
+  select(geo, year = TIME_PERIOD, pop = OBS_VALUE) %>%
+  mutate(pop_m = pop / 1e6)
+
+gdp_annual <- read_eurostat_gz("nama_10_pc.csv.gz") %>%
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025, unit == "CLV10_EUR_HAB") %>%
+  select(geo, year = TIME_PERIOD, gdp_pc = OBS_VALUE)
+
+hdd_annual <- read_eurostat_gz("nrg_chdd_a.csv.gz") %>%
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025) %>%
+  select(geo, year = TIME_PERIOD, hdd = OBS_VALUE)
+
+inw_annual <- read_eurostat_gz("prc_hicp_inw.csv.gz") %>%
+  filter(geo %in% valid_geos, TIME_PERIOD >= 2015, TIME_PERIOD <= 2025, coicop %in% c("CP045", "CP0452")) %>%
+  select(geo, year = TIME_PERIOD, coicop, OBS_VALUE) %>%
+  pivot_wider(names_from = coicop, values_from = OBS_VALUE) %>%
+  mutate(w_cp045_pct = CP045 / 10, w_gas_pct = CP0452 / 10) %>%
+  select(geo, year, w_cp045_pct, w_gas_pct)
 
 hicp_midx_raw <- read_eurostat_gz("prc_hicp_midx.csv.gz") %>%
   mutate(
@@ -132,7 +175,7 @@ hicp_manr_raw <- read_eurostat_gz("prc_hicp_manr.csv.gz") %>%
   )
 
 hicp_annual_idx <- hicp_midx_raw %>%
-  filter(geo %in% valid_geos, year >= 2015, year <= 2024,
+  filter(geo %in% valid_geos, year >= 2015, year <= 2025,
          coicop %in% c("CP045", "CP0451", "CP0452", "CP0453", "CP0454", "CP0455")) %>%
   group_by(geo, year, coicop) %>%
   summarise(val = mean(OBS_VALUE, na.rm = TRUE), .groups = "drop") %>%
@@ -147,7 +190,7 @@ hicp_annual_idx <- hicp_midx_raw %>%
   )
 
 hicp_annual_inf <- hicp_manr_raw %>%
-  filter(geo %in% valid_geos, year >= 2015, year <= 2024,
+  filter(geo %in% valid_geos, year >= 2015, year <= 2025,
          coicop %in% c("CP00", "CP045", "CP0451", "CP0452", "CP0453", "CP0454", "CP0455")) %>%
   group_by(geo, year, coicop) %>%
   summarise(val = mean(OBS_VALUE, na.rm = TRUE), .groups = "drop") %>%
@@ -162,22 +205,25 @@ hicp_annual_inf <- hicp_manr_raw %>%
     inf_dh    = CP0455
   )
 
-grid_annual <- expand.grid(geo = valid_geos, year = 2015:2024, stringsAsFactors = FALSE) %>%
+grid_annual <- expand.grid(geo = valid_geos, year = 2015:2025, stringsAsFactors = FALSE) %>%
   as_tibble() %>%
   left_join(country_lookup, by = "geo") %>%
   left_join(ren_annual, by = c("geo", "year")) %>%
   left_join(id_annual, by = c("geo", "year")) %>%
   left_join(hhq_annual, by = c("geo", "year")) %>%
   left_join(epov_annual, by = c("geo", "year")) %>%
+  left_join(arr_annual, by = c("geo", "year")) %>%
+  left_join(pop_annual, by = c("geo", "year")) %>%
+  left_join(gdp_annual, by = c("geo", "year")) %>%
+  left_join(hdd_annual, by = c("geo", "year")) %>%
+  left_join(inw_annual, by = c("geo", "year")) %>%
   left_join(hicp_annual_idx, by = c("geo", "year")) %>%
   left_join(hicp_annual_inf, by = c("geo", "year")) %>%
   mutate(across(where(is.numeric), ~ ifelse(is.nan(.x) | is.infinite(.x), NA_real_, round(.x, 3))))
 
 # ------------------------------------------------------------------------------
-# 3. Cross-Sectional 2021–2023 Shock Summary
+# 3. Schock-Querschnitt (2021–2023 vs. Vorkrisen-Basis 2020/2021)
 # ------------------------------------------------------------------------------
-# Re-index HICP monthly series to 2019 avg = 100 for fuel-level shock metrics,
-# and 2020 avg = 100 for CP045 shock metrics (matching preliminary analysis).
 base_2020 <- hicp_midx_raw %>%
   filter(geo %in% valid_geos, coicop == "CP045", year == 2020) %>%
   group_by(geo) %>%
@@ -222,35 +268,58 @@ fuel_peaks <- hicp_midx_raw %>%
 baseline_2020 <- grid_annual %>%
   filter(year == 2020) %>%
   select(
-    geo, name, iso3, is_eu27,
+    geo, name, iso3, is_eu27, is_eu14,
+    pop20          = pop,
+    pop_m20        = pop_m,
+    gdp_pc_2020    = gdp_pc,
+    hdd_2020       = hdd,
+    w_cp045_pct    = w_cp045_pct,
     ren_hc_2020    = ren_hc,
     ren_tot_2020   = ren_tot,
+    ren_elc_2020   = ren_elc,
     dep_gas_2020   = dep_gas,
     dep_total_2020 = dep_total,
     sh_gas_2020    = sh_gas,
     sh_ren_2020    = sh_ren,
     sh_oil_2020    = sh_oil,
+    sh_fossil_2020 = sh_fossil,
+    sh_solidbio_2020 = sh_solidbio,
+    sh_hp_sol_2020 = sh_hp_sol,
     sh_dh_2020     = sh_dh,
     epov_2020      = epov_total,
-    epov_b60_2020  = epov_b60
+    epov_b60_2020  = epov_b60,
+    epov_a60_2020  = epov_a60,
+    arr_2020       = arr_total,
+    arr_b60_2020   = arr_b60
   )
 
-epov_2023 <- grid_annual %>%
+yr_2021 <- grid_annual %>%
+  filter(year == 2021) %>%
+  select(geo, epov_2021 = epov_total, epov_b60_2021 = epov_b60, epov_a60_2021 = epov_a60, epov_gap_2021 = epov_gap, arr_2021 = arr_total)
+
+yr_2023 <- grid_annual %>%
   filter(year == 2023) %>%
-  select(geo, epov_2023 = epov_total, epov_b60_2023 = epov_b60)
+  select(geo, epov_2023 = epov_total, epov_b60_2023 = epov_b60, epov_a60_2023 = epov_a60, epov_gap_2023 = epov_gap, arr_2023 = arr_total, arr_b60_2023 = arr_b60)
 
 shock_df <- baseline_2020 %>%
-  left_join(epov_2023, by = "geo") %>%
+  left_join(yr_2021, by = "geo") %>%
+  left_join(yr_2023, by = "geo") %>%
   left_join(cp045_shock, by = "geo") %>%
   left_join(fuel_peaks, by = "geo") %>%
   mutate(
+    col_shock             = (w_cp045_pct / 100) * cp045_avg_22_23_pct,
     epov_change_20_23     = epov_2023 - epov_2020,
-    epov_b60_change_20_23 = epov_b60_2023 - epov_b60_2020
+    epov_b60_change_20_23 = epov_b60_2023 - epov_b60_2020,
+    epov_change_21_23     = epov_2023 - epov_2021,
+    epov_b60_change_21_23 = epov_b60_2023 - epov_b60_2021,
+    epov_a60_change_21_23 = epov_a60_2023 - epov_a60_2021,
+    epov_gap_change_21_23 = epov_gap_2023 - epov_gap_2021,
+    arr_change_21_23      = arr_2023 - arr_2021
   ) %>%
   mutate(across(where(is.numeric), ~ ifelse(is.nan(.x) | is.infinite(.x), NA_real_, round(.x, 3))))
 
 # ------------------------------------------------------------------------------
-# 4. Monthly Time Series (2016-01 to latest) + World Bank Pink Sheet
+# 4. Monatsdaten (2016-01 bis aktuell) + World Bank Pink Sheet
 # ------------------------------------------------------------------------------
 monthly_geos <- c(valid_geos, "EU27_2020")
 monthly_coicops <- c("CP00", "CP045", "CP0451", "CP0452", "CP0453", "CP0454", "CP0455")
@@ -290,7 +359,6 @@ for (g in monthly_geos) {
   }
 }
 
-# World Bank Monthly Prices aligned to dates_vec
 wb_raw <- read_excel("data/wb_pink_sheet_monthly.xlsx", sheet = "Monthly Prices", col_names = FALSE)
 wb_headers <- as.character(unlist(wb_raw[5, ]))
 gas_col  <- which(grepl("Natural gas, Europe", wb_headers, fixed = TRUE))[1]
@@ -312,64 +380,105 @@ wb_df <- wb_df %>%
 wb_aligned <- date_skeleton %>% left_join(wb_df, by = "TIME_PERIOD")
 
 # ------------------------------------------------------------------------------
-# 5. Variable Metadata for UI Dropdowns & R Code Generator
+# 5. Eingebettete Deep-Dive-Ökonometrie (aus output/table1–table5*.csv)
+# ------------------------------------------------------------------------------
+t1 <- read.csv("output/table1_cross_section_robustness.csv", stringsAsFactors = FALSE)
+t2 <- read.csv("output/table2_fuel_passthrough.csv", stringsAsFactors = FALSE)
+t3 <- read.csv("output/table3_twfe_shiftshare.csv", stringsAsFactors = FALSE)
+t4 <- read.csv("output/table4_energy_poverty_fd.csv", stringsAsFactors = FALSE)
+t5 <- read.csv("output/table5_jackknife_diagnostics.csv", stringsAsFactors = FALSE)
+
+ep_traj <- grid_annual %>%
+  filter(is_eu27, !is.na(epov_total)) %>%
+  group_by(year) %>%
+  summarise(
+    total = round(mean(epov_total, na.rm = TRUE), 2),
+    b60   = round(mean(epov_b60, na.rm = TRUE), 2),
+    a60   = round(mean(epov_a60, na.rm = TRUE), 2),
+    gap   = round(mean(epov_gap, na.rm = TRUE), 2),
+    eu14_total = round(mean(epov_total[is_eu14], na.rm = TRUE), 2),
+    eu14_b60   = round(mean(epov_b60[is_eu14], na.rm = TRUE), 2),
+    eu13_total = round(mean(epov_total[!is_eu14], na.rm = TRUE), 2),
+    eu13_b60   = round(mean(epov_b60[!is_eu14], na.rm = TRUE), 2),
+    .groups = "drop"
+  )
+
+# ------------------------------------------------------------------------------
+# 6. Deutsche Variablen-Metadaten für UI, Regressions-Labor & R-Code-Generator
 # ------------------------------------------------------------------------------
 variables_meta <- list(
-  # Annual variables (2015–2024)
-  list(key = "ren_hc", mode = "annual", group = "Renewable Energy", label = "Renewable Share in Heating & Cooling (%)", shortLabel = "Renewables H&C (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
-  list(key = "ren_tot", mode = "annual", group = "Renewable Energy", label = "Overall Renewable Energy Share (%)", shortLabel = "Renewables Total (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
-  list(key = "ren_elc", mode = "annual", group = "Renewable Energy", label = "Renewable Share in Electricity (%)", shortLabel = "Renewables Electricity (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
-  list(key = "ren_tra", mode = "annual", group = "Renewable Energy", label = "Renewable Share in Transport (%)", shortLabel = "Renewables Transport (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
+  # Jährliche Indikatoren (2015–2025)
+  list(key = "ren_hc", mode = "annual", group = "Erneuerbare Energien", label = "Erneuerbaren-Anteil Wärme & Kälte (%)", shortLabel = "Erneuerbare Wärme (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
+  list(key = "ren_tot", mode = "annual", group = "Erneuerbare Energien", label = "Erneuerbaren-Anteil Gesamtenergie (%)", shortLabel = "Erneuerbare Gesamt (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
+  list(key = "ren_elc", mode = "annual", group = "Erneuerbare Energien", label = "Erneuerbaren-Anteil Strom (%)", shortLabel = "Erneuerbare Strom (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
+  list(key = "ren_tra", mode = "annual", group = "Erneuerbare Energien", label = "Erneuerbaren-Anteil Verkehr (%)", shortLabel = "Erneuerbare Verkehr (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
 
-  list(key = "sh_gas", mode = "annual", group = "Space Heating Mix", label = "Natural Gas Share in Space Heating (%)", shortLabel = "Space Heat: Gas (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
-  list(key = "sh_ren", mode = "annual", group = "Space Heating Mix", label = "Renewables & Biofuels Share in Space Heating (%)", shortLabel = "Space Heat: Renewables (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
-  list(key = "sh_oil", mode = "annual", group = "Space Heating Mix", label = "Oil Share in Space Heating (%)", shortLabel = "Space Heat: Oil (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
-  list(key = "sh_dh", mode = "annual", group = "Space Heating Mix", label = "District Heating Share in Space Heating (%)", shortLabel = "Space Heat: District Heat (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
-  list(key = "sh_elc", mode = "annual", group = "Space Heating Mix", label = "Electricity Share in Space Heating (%)", shortLabel = "Space Heat: Electricity (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_gas", mode = "annual", group = "Raumwärme-Energiemix (Haushalte)", label = "Erdgas-Anteil an Raumwärme (%)", shortLabel = "Raumwärme: Gas (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_fossil", mode = "annual", group = "Raumwärme-Energiemix (Haushalte)", label = "Fossiler Gesamtanteil an Raumwärme (%)", shortLabel = "Raumwärme: Fossil (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_solidbio", mode = "annual", group = "Raumwärme-Energiemix (Haushalte)", label = "Feste Biomasse & Pellets an Raumwärme (%)", shortLabel = "Raumwärme: Biomasse/Pellets (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_hp_sol", mode = "annual", group = "Raumwärme-Energiemix (Haushalte)", label = "Wärmepumpen & Solarthermie an Raumwärme (%)", shortLabel = "Raumwärme: Wärmepumpen/Solar (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_ren", mode = "annual", group = "Raumwärme-Energiemix (Haushalte)", label = "Erneuerbare gesamt an Raumwärme (%)", shortLabel = "Raumwärme: Erneuerbare (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_oil", mode = "annual", group = "Raumwärme-Energiemix (Haushalte)", label = "Heizöl-Anteil an Raumwärme (%)", shortLabel = "Raumwärme: Heizöl (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_dh", mode = "annual", group = "Raumwärme-Energiemix (Haushalte)", label = "Fernwärme-Anteil an Raumwärme (%)", shortLabel = "Raumwärme: Fernwärme (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_elc", mode = "annual", group = "Raumwärme-Energiemix (Haushalte)", label = "Strom-Anteil an Raumwärme (%)", shortLabel = "Raumwärme: Strom (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
 
-  list(key = "dep_gas", mode = "annual", group = "Import Dependency", label = "Natural Gas Import Dependency (%)", shortLabel = "Gas Import Dep. (%)", unit = "%", source = "Eurostat nrg_ind_id"),
-  list(key = "dep_total", mode = "annual", group = "Import Dependency", label = "Total Energy Import Dependency (%)", shortLabel = "Total Import Dep. (%)", unit = "%", source = "Eurostat nrg_ind_id"),
-  list(key = "dep_oil", mode = "annual", group = "Import Dependency", label = "Oil Import Dependency (%)", shortLabel = "Oil Import Dep. (%)", unit = "%", source = "Eurostat nrg_ind_id"),
+  list(key = "dep_gas", mode = "annual", group = "Importabhängigkeit", label = "Erdgas-Importabhängigkeit (%)", shortLabel = "Gas-Importabhängigkeit (%)", unit = "%", source = "Eurostat nrg_ind_id"),
+  list(key = "dep_total", mode = "annual", group = "Importabhängigkeit", label = "Energie-Importabhängigkeit gesamt (%)", shortLabel = "Importabhängigkeit gesamt (%)", unit = "%", source = "Eurostat nrg_ind_id"),
+  list(key = "dep_oil", mode = "annual", group = "Importabhängigkeit", label = "Erdöl-Importabhängigkeit (%)", shortLabel = "Öl-Importabhängigkeit (%)", unit = "%", source = "Eurostat nrg_ind_id"),
 
-  list(key = "epov_total", mode = "annual", group = "Energy Poverty (Basic Needs)", label = "Inability to Keep Home Warm — Total Pop. (%)", shortLabel = "Energy Poverty Total (%)", unit = "%", source = "Eurostat ilc_mdes01"),
-  list(key = "epov_b60", mode = "annual", group = "Energy Poverty (Basic Needs)", label = "Inability to Keep Home Warm — Below 60% Median Income (%)", shortLabel = "Energy Poverty Low-Inc (%)", unit = "%", source = "Eurostat ilc_mdes01"),
+  list(key = "epov_total", mode = "annual", group = "Energiearmut & Grundbedürfnis Wärme", label = "Wärmeentbehrung: Gesamtbevölkerung (%)", shortLabel = "Wärmeentbehrung Gesamt (%)", unit = "%", source = "Eurostat ilc_mdes01"),
+  list(key = "epov_b60", mode = "annual", group = "Energiearmut & Grundbedürfnis Wärme", label = "Wärmeentbehrung: Einkommensarm (<60 % Median, %)", shortLabel = "Wärmeentbehrung <60 % (%)", unit = "%", source = "Eurostat ilc_mdes01"),
+  list(key = "epov_a60", mode = "annual", group = "Energiearmut & Grundbedürfnis Wärme", label = "Wärmeentbehrung: Über 60 % Medianeinkommen (%)", shortLabel = "Wärmeentbehrung >60 % (%)", unit = "%", source = "Eurostat ilc_mdes01"),
+  list(key = "epov_gap", mode = "annual", group = "Energiearmut & Grundbedürfnis Wärme", label = "Verteilungslücke Wärmeentbehrung (<60 % minus >60 %, pp)", shortLabel = "Wärmelücke Arm–Reich (pp)", unit = "pp", source = "Eurostat ilc_mdes01"),
+  list(key = "arr_total", mode = "annual", group = "Energiearmut & Grundbedürfnis Wärme", label = "Zahlungsrückstände Versorgungsrechnungen: Gesamt (%)", shortLabel = "Zahlungsrückstände Gesamt (%)", unit = "%", source = "Eurostat ilc_mdes07"),
+  list(key = "arr_b60", mode = "annual", group = "Energiearmut & Grundbedürfnis Wärme", label = "Zahlungsrückstände: Einkommensarm (<60 % Median, %)", shortLabel = "Zahlungsrückstände <60 % (%)", unit = "%", source = "Eurostat ilc_mdes07"),
 
-  list(key = "inf_cp045", mode = "annual", group = "Heating & Energy Inflation (YoY %)", label = "Household Energy Inflation (CP045, YoY %)", shortLabel = "Inflation: Household Energy (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
-  list(key = "inf_gas", mode = "annual", group = "Heating & Energy Inflation (YoY %)", label = "Gas Inflation (CP0452, YoY %)", shortLabel = "Inflation: Gas (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
-  list(key = "inf_oil", mode = "annual", group = "Heating & Energy Inflation (YoY %)", label = "Heating Oil Inflation (CP0453, YoY %)", shortLabel = "Inflation: Heating Oil (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
-  list(key = "inf_solid", mode = "annual", group = "Heating & Energy Inflation (YoY %)", label = "Solid Fuels / Pellets Inflation (CP0454, YoY %)", shortLabel = "Inflation: Solid Fuels (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
-  list(key = "inf_dh", mode = "annual", group = "Heating & Energy Inflation (YoY %)", label = "District Heating Inflation (CP0455, YoY %)", shortLabel = "Inflation: District Heat (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
-  list(key = "inf_elc", mode = "annual", group = "Heating & Energy Inflation (YoY %)", label = "Electricity Inflation (CP0451, YoY %)", shortLabel = "Inflation: Electricity (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
-  list(key = "hicp_cp045", mode = "annual", group = "Price Level Index (2015 = 100)", label = "Household Energy Price Index (CP045, 2015=100)", shortLabel = "HICP CP045 (2015=100)", unit = "Index", source = "Eurostat prc_hicp_midx"),
+  list(key = "inf_cp045", mode = "annual", group = "Heiz- & Energieinflation (Vorjahresrate %)", label = "Haushaltsenergie-Inflation (CP045, %)", shortLabel = "Inflation: Haushaltsenergie (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
+  list(key = "inf_gas", mode = "annual", group = "Heiz- & Energieinflation (Vorjahresrate %)", label = "Erdgas-Inflation (CP0452, %)", shortLabel = "Inflation: Erdgas (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
+  list(key = "inf_solid", mode = "annual", group = "Heiz- & Energieinflation (Vorjahresrate %)", label = "Feste Brennstoffe / Pellets-Inflation (CP0454, %)", shortLabel = "Inflation: Pellets/Holz (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
+  list(key = "inf_oil", mode = "annual", group = "Heiz- & Energieinflation (Vorjahresrate %)", label = "Heizöl-Inflation (CP0453, %)", shortLabel = "Inflation: Heizöl (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
+  list(key = "inf_dh", mode = "annual", group = "Heiz- & Energieinflation (Vorjahresrate %)", label = "Fernwärme-Inflation (CP0455, %)", shortLabel = "Inflation: Fernwärme (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
+  list(key = "inf_elc", mode = "annual", group = "Heiz- & Energieinflation (Vorjahresrate %)", label = "Strom-Inflation (CP0451, %)", shortLabel = "Inflation: Strom (%)", unit = "%", source = "Eurostat prc_hicp_manr"),
+  list(key = "hicp_cp045", mode = "annual", group = "Preisniveau-Index (2015 = 100)", label = "HVPI Haushaltsenergie (CP045, 2015 = 100)", shortLabel = "HVPI CP045 (2015=100)", unit = "Index", source = "Eurostat prc_hicp_midx"),
 
-  # Shock Cross-Section variables (2021–2023)
-  list(key = "cp045_peak_pct", mode = "shock", group = "Shock Outcomes (2021–2023)", label = "Peak Household Energy Price Surge vs. 2020 (%)", shortLabel = "Peak CP045 Surge (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
-  list(key = "cp045_avg_22_23_pct", mode = "shock", group = "Shock Outcomes (2021–2023)", label = "2022–2023 Mean Household Energy Surge vs. 2020 (%)", shortLabel = "2022–23 Mean Surge (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
-  list(key = "cp045_sd_21_24", mode = "shock", group = "Shock Outcomes (2021–2023)", label = "Household Energy Price Volatility (SD 2021–2024)", shortLabel = "CP045 Volatility (SD)", unit = "SD", source = "Eurostat prc_hicp_midx"),
-  list(key = "epov_change_20_23", mode = "shock", group = "Shock Outcomes (2021–2023)", label = "Energy Poverty Change 2020 → 2023 (pp)", shortLabel = "Energy Poverty Δ 20–23 (pp)", unit = "pp", source = "Eurostat ilc_mdes01"),
-  list(key = "epov_b60_change_20_23", mode = "shock", group = "Shock Outcomes (2021–2023)", label = "Low-Income Energy Poverty Change 2020 → 2023 (pp)", shortLabel = "Low-Inc Energy Poverty Δ (pp)", unit = "pp", source = "Eurostat ilc_mdes01"),
+  list(key = "gdp_pc", mode = "annual", group = "Makro- & Klimakontrollen", label = "Reales BIP pro Kopf (EUR, Kettenindex 2010)", shortLabel = "Reales BIP/Kopf (€)", unit = "€", source = "Eurostat nama_10_pc"),
+  list(key = "hdd", mode = "annual", group = "Makro- & Klimakontrollen", label = "Heizgradtage (HDD)", shortLabel = "Heizgradtage (HDD)", unit = "HDD", source = "Eurostat nrg_chdd_a"),
+  list(key = "w_cp045_pct", mode = "annual", group = "Makro- & Klimakontrollen", label = "HVPI-Budgetgewicht Haushaltsenergie (%)", shortLabel = "Budgetanteil Energie (%)", unit = "%", source = "Eurostat prc_hicp_inw"),
+  list(key = "pop_m", mode = "annual", group = "Makro- & Klimakontrollen", label = "Bevölkerung (Millionen)", shortLabel = "Bevölkerung (Mio.)", unit = "Mio.", source = "Eurostat demo_pjan"),
 
-  list(key = "gas_peak_pct", mode = "shock", group = "Fuel Peak Surges vs. 2019 (%)", label = "Peak Gas Price Surge 2021–2023 vs. 2019 (%)", shortLabel = "Peak Gas Surge (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
-  list(key = "oil_peak_pct", mode = "shock", group = "Fuel Peak Surges vs. 2019 (%)", label = "Peak Heating Oil Surge 2021–2023 vs. 2019 (%)", shortLabel = "Peak Oil Surge (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
-  list(key = "solid_peak_pct", mode = "shock", group = "Fuel Peak Surges vs. 2019 (%)", label = "Peak Solid Fuels / Pellets Surge 2021–2023 vs. 2019 (%)", shortLabel = "Peak Solid Fuels Surge (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
-  list(key = "dh_peak_pct", mode = "shock", group = "Fuel Peak Surges vs. 2019 (%)", label = "Peak District Heating Surge 2021–2023 vs. 2019 (%)", shortLabel = "Peak District Heat Surge (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
-  list(key = "elc_peak_pct", mode = "shock", group = "Fuel Peak Surges vs. 2019 (%)", label = "Peak Electricity Surge 2021–2023 vs. 2019 (%)", shortLabel = "Peak Electricity Surge (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
+  # Schock-Querschnitt (2021–2023)
+  list(key = "cp045_peak_pct", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Spitzenanstieg Haushaltsenergie vs. 2020 (%)", shortLabel = "Max. CP045-Anstieg (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
+  list(key = "cp045_avg_22_23_pct", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Durchschn. Energieanstieg 2022–2023 vs. 2020 (%)", shortLabel = "Ø CP045 2022–23 (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
+  list(key = "col_shock", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Realer Haushaltsbudget-Schock (2022–23, % Konsum)", shortLabel = "Budgetschock (% Konsum)", unit = "%", source = "Eurostat prc_hicp_inw + midx"),
+  list(key = "cp045_sd_21_24", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Preisvolatilität Haushaltsenergie (SD 2021–2024)", shortLabel = "Volatilität CP045 (SD)", unit = "SD", source = "Eurostat prc_hicp_midx"),
+  list(key = "epov_change_21_23", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Anstieg Wärmeentbehrung 2021 → 2023 (pp)", shortLabel = "Δ Wärmeentbehrung 21–23 (pp)", unit = "pp", source = "Eurostat ilc_mdes01"),
+  list(key = "epov_b60_change_21_23", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Anstieg Wärmeentbehrung <60 % 2021 → 2023 (pp)", shortLabel = "Δ Wärmeentbehrung <60 % (pp)", unit = "pp", source = "Eurostat ilc_mdes01"),
+  list(key = "epov_gap_change_21_23", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Ausweitung Verteilungslücke 2021 → 2023 (pp)", shortLabel = "Δ Arm-Reich-Lücke 21–23 (pp)", unit = "pp", source = "Eurostat ilc_mdes01"),
+  list(key = "epov_change_20_23", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Veränderung Wärmeentbehrung 2020 → 2023 (pp)", shortLabel = "Δ Wärmeentbehrung 20–23 (pp)", unit = "pp", source = "Eurostat ilc_mdes01"),
+  list(key = "arr_change_21_23", mode = "shock", group = "Schock-Folgen (2021–2023)", label = "Veränderung Zahlungsrückstände 2021 → 2023 (pp)", shortLabel = "Δ Zahlungsrückstände 21–23 (pp)", unit = "pp", source = "Eurostat ilc_mdes07"),
 
-  list(key = "ren_hc_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 Renewable Share in Heating & Cooling (%)", shortLabel = "2020 Renewables H&C (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
-  list(key = "ren_tot_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 Overall Renewable Share (%)", shortLabel = "2020 Renewables Total (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
-  list(key = "sh_gas_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 Gas Share in Space Heating (%)", shortLabel = "2020 Space Heat Gas (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
-  list(key = "sh_ren_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 Renewables Share in Space Heating (%)", shortLabel = "2020 Space Heat Ren. (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
-  list(key = "sh_oil_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 Oil Share in Space Heating (%)", shortLabel = "2020 Space Heat Oil (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
-  list(key = "sh_dh_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 District Heating Share in Space Heating (%)", shortLabel = "2020 Space Heat DH (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
-  list(key = "dep_gas_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 Natural Gas Import Dependency (%)", shortLabel = "2020 Gas Import Dep. (%)", unit = "%", source = "Eurostat nrg_ind_id"),
-  list(key = "dep_total_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 Total Energy Import Dependency (%)", shortLabel = "2020 Total Import Dep. (%)", unit = "%", source = "Eurostat nrg_ind_id"),
-  list(key = "epov_2020", mode = "shock", group = "Pre-Shock Baselines (2020)", label = "2020 Baseline Energy Poverty (%)", shortLabel = "2020 Energy Poverty (%)", unit = "%", source = "Eurostat ilc_mdes01")
+  list(key = "gas_peak_pct", mode = "shock", group = "Spitzenanstieg nach Brennstoff vs. 2019 (%)", label = "Spitzenanstieg Erdgas 2021–2023 vs. 2019 (%)", shortLabel = "Max. Erdgas (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
+  list(key = "solid_peak_pct", mode = "shock", group = "Spitzenanstieg nach Brennstoff vs. 2019 (%)", label = "Spitzenanstieg Pellets/Holz 2021–2023 vs. 2019 (%)", shortLabel = "Max. Pellets/Holz (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
+  list(key = "oil_peak_pct", mode = "shock", group = "Spitzenanstieg nach Brennstoff vs. 2019 (%)", label = "Spitzenanstieg Heizöl 2021–2023 vs. 2019 (%)", shortLabel = "Max. Heizöl (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
+  list(key = "dh_peak_pct", mode = "shock", group = "Spitzenanstieg nach Brennstoff vs. 2019 (%)", label = "Spitzenanstieg Fernwärme 2021–2023 vs. 2019 (%)", shortLabel = "Max. Fernwärme (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
+  list(key = "elc_peak_pct", mode = "shock", group = "Spitzenanstieg nach Brennstoff vs. 2019 (%)", label = "Spitzenanstieg Strom 2021–2023 vs. 2019 (%)", shortLabel = "Max. Strom (%)", unit = "%", source = "Eurostat prc_hicp_midx"),
+
+  list(key = "sh_gas_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Erdgas-Anteil an Raumwärme (%)", shortLabel = "2020 Raumwärme Gas (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_fossil_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Fossiler Anteil an Raumwärme (%)", shortLabel = "2020 Raumwärme Fossil (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "ren_hc_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Erneuerbaren-Anteil Wärme & Kälte (%)", shortLabel = "2020 Erneuerbare Wärme (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
+  list(key = "sh_solidbio_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Feste Biomasse/Pellets Raumwärme (%)", shortLabel = "2020 Biomasse/Pellets (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_hp_sol_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Wärmepumpen & Solar Raumwärme (%)", shortLabel = "2020 Wärmepumpen/Solar (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "sh_dh_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Fernwärme Raumwärme (%)", shortLabel = "2020 Fernwärme (%)", unit = "%", source = "Eurostat nrg_d_hhq"),
+  list(key = "ren_tot_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Erneuerbaren-Anteil Gesamtenergie (%)", shortLabel = "2020 Erneuerbare Gesamt (%)", unit = "%", source = "Eurostat nrg_ind_ren"),
+  list(key = "dep_gas_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Erdgas-Importabhängigkeit (%)", shortLabel = "2020 Gas-Importabh. (%)", unit = "%", source = "Eurostat nrg_ind_id"),
+  list(key = "epov_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Ausgangsniveau Wärmeentbehrung (%)", shortLabel = "2020 Wärmeentbehrung (%)", unit = "%", source = "Eurostat ilc_mdes01"),
+  list(key = "epov_b60_2020", mode = "shock", group = "Vorkrisen-Struktur (2020)", label = "2020 Wärmeentbehrung <60 % Median (%)", shortLabel = "2020 Wärmeentbehrung <60 % (%)", unit = "%", source = "Eurostat ilc_mdes01")
 )
 
 payload <- list(
   meta = list(
     generated_at = format(Sys.time(), "%Y-%m-%d %H:%M"),
-    years        = 2015:2024,
+    years        = 2015:2025,
     countries    = country_lookup,
     variables    = variables_meta
   ),
@@ -383,12 +492,20 @@ payload <- list(
       brent_oil = wb_aligned$brent_oil,
       coal_aus  = wb_aligned$coal_aus
     )
+  ),
+  research = list(
+    table1_cross_section = t1,
+    table2_passthrough   = t2,
+    table3_twfe          = t3,
+    table4_epov_fd       = t4,
+    table5_jackknife     = t5,
+    epov_trajectory      = ep_traj
   )
 )
 
 json_str <- toJSON(payload, auto_unbox = TRUE, na = "null", dataframe = "rows")
 writeLines(paste0("window.EURO_HEAT_DATA = ", json_str, ";"), "app/data.js", useBytes = TRUE)
 
-cat(sprintf("Generated app/data.js (%s bytes) | Annual rows: %d | Shock countries: %d | Monthly dates: %d\n",
+cat(sprintf("Generated German app/data.js (%s bytes) | Annual rows: %d | Shock countries: %d | Monthly dates: %d\n",
             format(file.info("app/data.js")$size, big.mark = ","),
             nrow(grid_annual), nrow(shock_df), length(dates_vec)))
