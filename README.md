@@ -1,8 +1,8 @@
-# EuroHeat Shock Explorer
+# European Heating Resilience
 
 Interactive web explorer and reproducible R pipeline investigating **fossil-fuel shock dependency, household heating costs, renewable energy stabilization, and energy poverty across Europe (2015–2024)** — developed for the *Ökonomie des Klimaschutzes* (Ecological Economics) group project at WU Vienna.
 
-**Live App (GitHub Pages):** https://hidd123enna44me.github.io/euroheat-shock-explorer/
+**Live App (GitHub Pages):** https://hidd123enna44me.github.io/european-heating-resilience/
 
 ---
 

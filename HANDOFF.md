@@ -165,8 +165,8 @@ If your group pivots away from heating costs, these datasets were already verifi
 ## 9. Update (2026-11-26 17:22): Interactive Web App (`app/index.html`)
 
 - **GitHub & GitHub Pages (Primary Live Hosting):**
-  - **Repository:** `https://github.com/hidd123enna44me/euroheat-shock-explorer`
-  - **Live URL:** `https://hidd123enna44me.github.io/euroheat-shock-explorer/` (auto-deployed from `app/` via `.github/workflows/pages.yml`).
+  - **Repository:** `https://github.com/hidd123enna44me/european-heating-resilience`
+  - **Live URL:** `https://hidd123enna44me.github.io/european-heating-resilience/` (auto-deployed from `app/` via `.github/workflows/pages.yml`).
   - **Licensing:** Code licensed under **CC BY-ND 4.0** (`LICENSE`); bundled Eurostat & World Bank data remain under **CC BY 4.0**; copyrighted PDFs excluded via `.gitignore`.
 - **Previous Netlify Deployment:**
   - **URL:** `https://rainbow-blancmange-b33a16.netlify.app` (Site Name: `rainbow-blancmange-b33a16`, Site ID: `e7b4056f-aa28-4a86-8f2f-8049ea92cf20`).

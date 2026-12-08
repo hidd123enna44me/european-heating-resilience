@@ -1,4 +1,4 @@
-name: Deploy EuroHeat Shock Explorer to GitHub Pages
+name: Deploy European Heating Resilience to GitHub Pages
 
 on:
   push:

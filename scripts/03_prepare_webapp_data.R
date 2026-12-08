@@ -1,7 +1,7 @@
 # ==============================================================================
 # 03_prepare_webapp_data.R
 # Prepares unified JSON/JS data bundle (app/data.js) from Eurostat & World Bank
-# datasets for the EuroHeat Shock Explorer web app.
+# # datasets for the European Heating Resilience web app.
 # ==============================================================================
 
 library(dplyr)

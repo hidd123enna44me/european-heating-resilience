@@ -1,14 +1,14 @@
 # Status Report: Ecological Economics – Course 2 (Ökonomie des Klimaschutzes)
 
-Last Updated: 2026-12-08 15:06
+Last Updated: 2026-12-08 15:10
 
 ## Current Status
 
-- **Phase:** Published to GitHub & GitHub Pages (`hidd123enna44me/euroheat-shock-explorer`), with full license compliance (`CC BY-ND 4.0` for code; `CC BY 4.0` preserved for Eurostat & World Bank data).
+- **Phase:** Published to GitHub & GitHub Pages (`hidd123enna44me/european-heating-resilience`), with full license compliance (`CC BY-ND 4.0` for code; `CC BY 4.0` preserved for Eurostat & World Bank data).
 - **Leading Project Direction:** Measuring countries' exposure to global fossil-fuel shocks and the stabilizing effect of renewable energy via **household heating costs and energy poverty** (EU-27 & All Europe Eurostat panel + World Bank Pink Sheet).
 - **Live Deployments:**
-  - **GitHub Repository:** `https://github.com/hidd123enna44me/euroheat-shock-explorer`
-  - **GitHub Pages (Primary Live Site):** `https://hidd123enna44me.github.io/euroheat-shock-explorer/`
+  - **GitHub Repository:** `https://github.com/hidd123enna44me/european-heating-resilience`
+  - **GitHub Pages (Primary Live Site):** `https://hidd123enna44me.github.io/european-heating-resilience/`
   - **Netlify (Previous):** `https://rainbow-blancmange-b33a16.netlify.app` (`e7b4056f-aa28-4a86-8f2f-8049ea92cf20`)
 - **Licensing & Copyright Compliance:**
   - Code (`scripts/`, `app/index.html`, `app/styles.css`, `app/stats.js`, `app/app.js`) licensed under **CC BY-ND 4.0** (`LICENSE`).
@@ -16,7 +16,7 @@ Last Updated: 2026-12-08 15:06
   - Copyrighted course/book PDFs (`*.pdf`) excluded via `.gitignore`.
 - **Deliverables Created:** [app/index.html](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/app/index.html), `scripts/01_download_data.R`–`03_prepare_webapp_data.R`, `data/*`, `output/*`, `README.md`, `LICENSE`, `.gitignore`, `.github/workflows/pages.yml`, [HANDOFF.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/HANDOFF.md).
 - **Active Reminders & Next Steps:**
-  - **Presentation Reminder:** Add a **QR code linking to the live GitHub Pages URL (`https://hidd123enna44me.github.io/euroheat-shock-explorer/`)** onto the presentation slides.
+  - **Presentation Reminder:** Add a **QR code linking to the live GitHub Pages URL (`https://hidd123enna44me.github.io/european-heating-resilience/`)** onto the presentation slides.
   - **End-of-Project Reminder:** Include the **Contribution Statement** of all group members, per-person **Documentation of AI use**, and the **R-Script** in the Appendix.
 
 ## Project Baseline (Initial State)
@@ -29,6 +29,11 @@ When this project workspace was first opened (`2026-11-26`), the directory conta
 No code, R scripts, or project markdown files existed yet at baseline.
 
 ## Activity Log
+
+### 2026-12-08 15:10
+- **Summary:** Renamed the web application and GitHub repository from `EuroHeat Shock Explorer` (`euroheat-shock-explorer`) to **European Heating Resilience** (`european-heating-resilience`), updated all references (`app/index.html`, `app/app.js`, `README.md`, `.github/workflows/pages.yml`, `scripts/03_prepare_webapp_data.R`, `HANDOFF.md`, `STATUS_REPORT.md`), renamed the remote GitHub repository via API, and redeployed GitHub Pages.
+- **Files modified:** `app/index.html`, `app/app.js`, `README.md`, `.github/workflows/pages.yml`, `scripts/03_prepare_webapp_data.R`, [HANDOFF.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/HANDOFF.md), [STATUS_REPORT.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/STATUS_REPORT.md).
+- **Outcome / Next steps:** Live at `https://hidd123enna44me.github.io/european-heating-resilience/`.
 
 ### 2026-12-08 15:06
 - **Summary:** Initialized Git repository (`main`), verified data licensing (Eurostat CC BY 4.0 & World Bank Pink Sheet CC BY 4.0), excluded copyrighted course/book PDFs via `.gitignore`, added `LICENSE` (CC BY-ND 4.0 for original code + CC BY 4.0 data carve-out), `README.md`, `.github/workflows/pages.yml`, and attribution footer in `app/index.html`. Created public GitHub repository `https://github.com/hidd123enna44me/euroheat-shock-explorer` and deployed `app/` to GitHub Pages.

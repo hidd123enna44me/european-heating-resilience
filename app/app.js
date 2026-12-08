@@ -1,5 +1,5 @@
 // =============================================================================
-// app.js — EuroHeat Shock Explorer interactive frontend
+// app.js — European Heating Resilience interactive frontend
 // =============================================================================
 
 (function () {
@@ -1189,7 +1189,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `euroheat_${state.dataMode}.csv`;
+    a.download = `european_heating_resilience_${state.dataMode}.csv`;
     a.click();
     URL.revokeObjectURL(url);
   }
