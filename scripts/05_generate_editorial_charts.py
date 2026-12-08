@@ -1,14 +1,17 @@
 """
 05_generate_editorial_charts.py
-Generates 5 bespoke editorial-grade charts (300 DPI, 11.83 x 5.05 in)
-and monochrome QR codes matching the Harald Dunnink / Momkai design system.
+Generates 5 bespoke editorial-grade charts (300 DPI, 11.83 x 4.92 in)
+and monochrome QR codes matching the upgraded Newsreader 36pt + DM Sans
+projector-legible Harald Dunnink editorial design system.
 """
 
 from pathlib import Path
 import json
+import os
 import datetime as dt
 
 import matplotlib as mpl
+import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 import matplotlib.ticker as mticker
@@ -24,21 +27,40 @@ ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 SLIDES_DIR.mkdir(parents=True, exist_ok=True)
 
 # ---------------------------------------------------------------------------
-# Design System Tokens (Harald Dunnink / Momkai Editorial Restraint)
+# Explicitly load local static TTF fonts into Matplotlib
+# ---------------------------------------------------------------------------
+USER_FONTS_DIR = Path(os.environ["LOCALAPPDATA"]) / "Microsoft" / "Windows" / "Fonts"
+for ttf_name in [
+    "Newsreader36pt-Regular.ttf",
+    "Newsreader36pt-Italic.ttf",
+    "DMSans-Regular.ttf",
+    "DMSans-Italic.ttf",
+    "DMSans-Medium.ttf",
+    "DMSans-Bold.ttf",
+]:
+    ttf_path = USER_FONTS_DIR / ttf_name
+    if ttf_path.exists():
+        fm.fontManager.addfont(str(ttf_path))
+
+FONT_SANS = "DM Sans"
+FONT_SANS_MED = "DM Sans Medium"
+FONT_SERIF = "Newsreader 36pt"
+
+# ---------------------------------------------------------------------------
+# Design System Tokens (Expanded Dutch Editorial Projector-Ready Palette)
 # ---------------------------------------------------------------------------
 BG = "#FFFFFF"
 INK = "#141413"
-MUTED = "#6E6D69"
-STONE = "#8C8A84"
-LIGHT_STONE = "#C4C2BC"
-MID_STONE = "#A8A6A0"
-GRID = "#ECEAE4"
-SHOCK_BAND = "#F4F3EF"
 VERMILION = "#D9381E"
-
-FONT_SANS = "Franklin Gothic Book"
-FONT_SANS_MED = "Franklin Gothic Medium"
-FONT_SERIF = "Georgia"
+COBALT = "#1D4E89"
+PINE = "#1F6E58"
+OCHRE = "#B86B11"
+SLATE = "#47525E"
+STEEL = "#7D8792"
+BUBBLE_FILL = "#DCE5EE"
+GRID = "#E7E5DF"
+AXIS_LINE = "#A6A8AC"
+SHOCK_BAND = "#F1F0EC"
 
 mpl.rcParams.update({
     "figure.facecolor": BG,
@@ -46,16 +68,16 @@ mpl.rcParams.update({
     "savefig.facecolor": BG,
     "font.family": FONT_SANS,
     "text.color": INK,
-    "axes.labelcolor": MUTED,
-    "xtick.color": MUTED,
-    "ytick.color": MUTED,
-    "axes.edgecolor": LIGHT_STONE,
-    "axes.linewidth": 0.7,
+    "axes.labelcolor": INK,
+    "xtick.color": SLATE,
+    "ytick.color": SLATE,
+    "axes.edgecolor": AXIS_LINE,
+    "axes.linewidth": 0.8,
     "figure.dpi": 300,
     "savefig.dpi": 300,
 })
 
-W_IN, H_IN = 11.83, 5.05
+W_IN, H_IN = 11.83, 4.92
 
 
 def de_num(val, decimals=1):
@@ -67,19 +89,19 @@ def style_axes(ax, show_ygrid=True, zero_x=False, zero_y=False):
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
     ax.spines["left"].set_visible(False)
-    ax.spines["bottom"].set_color(LIGHT_STONE)
-    ax.spines["bottom"].set_linewidth(0.8)
-    ax.tick_params(axis="both", which="both", length=0, pad=7, labelsize=11.5)
+    ax.spines["bottom"].set_color(AXIS_LINE)
+    ax.spines["bottom"].set_linewidth(0.85)
+    ax.tick_params(axis="both", which="both", length=0, pad=8, labelsize=13.5)
     if show_ygrid:
-        ax.yaxis.grid(True, color=GRID, linewidth=0.65, zorder=0)
+        ax.yaxis.grid(True, color=GRID, linewidth=0.75, zorder=0)
         ax.xaxis.grid(False)
     else:
-        ax.xaxis.grid(True, color=GRID, linewidth=0.65, zorder=0)
+        ax.xaxis.grid(True, color=GRID, linewidth=0.75, zorder=0)
         ax.yaxis.grid(False)
     if zero_x:
-        ax.axvline(0, color=INK, linewidth=0.95, zorder=1)
+        ax.axvline(0, color=INK, linewidth=1.0, zorder=1)
     if zero_y:
-        ax.axhline(0, color=INK, linewidth=0.95, zorder=1)
+        ax.axhline(0, color=INK, linewidth=1.0, zorder=1)
     ax.set_axisbelow(True)
 
 
@@ -116,26 +138,25 @@ def build_fig1_at_fuels(data):
     plot_dates = [dates[i] for i in idx_range]
 
     series_meta = [
-        ("CP0452", "Erdgas", VERMILION, 2.8, True, 4.0),
-        ("CP0454", "Pellets & Holz", INK, 2.2, False, 3.6),
-        ("CP0453", "Heizöl", STONE, 1.5, False, 3.0),
-        ("CP0455", "Fernwärme", MID_STONE, 1.5, False, 3.0),
-        ("CP0451", "Strom", LIGHT_STONE, 1.5, False, 3.0),
+        ("CP0452", "Erdgas", VERMILION, 3.2, True, 5.0),
+        ("CP0454", "Pellets & Holz", PINE, 2.6, False, 4.0),
+        ("CP0455", "Fernwärme", COBALT, 2.1, False, 3.2),
+        ("CP0453", "Heizöl", OCHRE, 2.0, False, 3.0),
+        ("CP0451", "Strom", SLATE, 2.0, False, 2.8),
     ]
 
     fig, ax = plt.subplots(figsize=(W_IN, H_IN))
-    fig.subplots_adjust(left=0.065, right=0.81, top=0.93, bottom=0.10)
+    fig.subplots_adjust(left=0.075, right=0.77, top=0.93, bottom=0.11)
     style_axes(ax, show_ygrid=True)
 
-    # Subtle crisis window band (2021-2023)
     ax.axvspan(dt.datetime(2021, 1, 1), dt.datetime(2023, 12, 31), color=SHOCK_BAND, zorder=0)
-    ax.axhline(100, color=MID_STONE, linestyle=(0, (3, 3)), linewidth=0.85, zorder=1)
+    ax.axhline(100, color=AXIS_LINE, linestyle=(0, (3, 3)), linewidth=0.9, zorder=1)
     ax.text(
         dt.datetime(2019, 1, 15),
-        86,
+        84,
         "2019 = 100",
-        fontsize=9.5,
-        color=MUTED,
+        fontsize=12.0,
+        color=SLATE,
         fontfamily=FONT_SANS,
     )
 
@@ -153,18 +174,18 @@ def build_fig1_at_fuels(data):
             ax.scatter(
                 [plot_dates[peak_i]],
                 [y[peak_i]],
-                s=52,
+                s=64,
                 color=VERMILION,
                 edgecolors=BG,
-                linewidths=1.4,
+                linewidths=1.6,
                 zorder=6,
             )
             ax.annotate(
                 f"Spitze +{peak_pct} %",
                 xy=(plot_dates[peak_i], y[peak_i]),
-                xytext=(plot_dates[peak_i] + dt.timedelta(days=48), y[peak_i] + 10),
-                fontsize=10.5,
-                fontfamily=FONT_SANS_MED,
+                xytext=(plot_dates[peak_i] + dt.timedelta(days=52), y[peak_i] + 12),
+                fontsize=13.0,
+                fontfamily=FONT_SANS,
                 color=VERMILION,
                 va="center",
             )
@@ -174,14 +195,13 @@ def build_fig1_at_fuels(data):
             "label": f"{label} (+{peak_pct} %)",
             "y_end": float(y[-1]),
             "y_pos": float(y[-1]),
-            "color": color if code != "CP0451" else MUTED,
-            "is_bold": code in ("CP0452", "CP0454"),
+            "color": color,
         })
 
     # Iterative minimum-gap solver for Dec-2024 direct right-margin labels
     end_items.sort(key=lambda d: d["y_end"])
-    min_gap = 19.0
-    for _ in range(40):
+    min_gap = 22.5
+    for _ in range(50):
         moved = False
         for k in range(len(end_items) - 1):
             diff = end_items[k + 1]["y_pos"] - end_items[k]["y_pos"]
@@ -194,13 +214,13 @@ def build_fig1_at_fuels(data):
             break
 
     x_end = plot_dates[-1]
-    x_text = x_end + dt.timedelta(days=52)
+    x_text = x_end + dt.timedelta(days=54)
     for item in end_items:
         ax.plot(
             [x_end + dt.timedelta(days=10), x_text - dt.timedelta(days=12)],
             [item["y_end"], item["y_pos"]],
             color="#C8C6C0",
-            linewidth=0.65,
+            linewidth=0.75,
             clip_on=False,
             zorder=2,
         )
@@ -208,8 +228,8 @@ def build_fig1_at_fuels(data):
             x_text,
             item["y_pos"],
             item["label"],
-            fontsize=11.5 if item["is_bold"] else 10.8,
-            fontfamily=FONT_SANS_MED if item["is_bold"] else FONT_SANS,
+            fontsize=13.5,
+            fontfamily=FONT_SANS,
             color=item["color"],
             va="center",
             ha="left",
@@ -217,11 +237,11 @@ def build_fig1_at_fuels(data):
         )
 
     ax.set_xlim(dt.datetime(2019, 1, 1), dt.datetime(2025, 1, 15))
-    ax.set_ylim(60, 345)
+    ax.set_ylim(58, 348)
     ax.set_yticks([100, 150, 200, 250, 300])
     ax.xaxis.set_major_locator(mdates.YearLocator())
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
-    ax.set_ylabel("Preisindex (2019 = 100)", fontsize=11.5, labelpad=10)
+    ax.set_ylabel("Preisindex (2019 = 100)", fontsize=14.5, labelpad=12)
 
     fig.savefig(ASSETS_DIR / "slide_fig1_at_fuels.png")
     plt.close(fig)
@@ -248,9 +268,10 @@ def build_fig2_gas_wls(data):
     ols_mod = sm.OLS(y, X).fit(cov_type="HC3", use_t=True)
     wls_mod = sm.WLS(y, X, weights=w).fit(cov_type="HC3", use_t=True)
 
-    print(
-        f"Check Chart 2 WLS (HC3, t): slope={wls_mod.params[1]:.4f}, R2={wls_mod.rsquared:.4f}, p={wls_mod.pvalues[1]:.4f}, ols_p={ols_mod.pvalues[1]:.4f}"
-    )
+    t1 = pd.read_csv(ROOT / "output" / "table1_cross_section_robustness.csv")
+    t1_row = t1[(t1["outcome"] == "peak_pct") & (t1["predictor"] == "sh_gas")].iloc[0]
+    wls_p_disp = de_num(round(float(t1_row["pop_wls_hc3_p"]), 3), 3)
+    ols_p_disp = de_num(round(float(t1_row["ols_hc3_p"]), 2), 2)
 
     grid_x = np.linspace(0, 88, 200)
     grid_X = sm.add_constant(grid_x)
@@ -260,28 +281,20 @@ def build_fig2_gas_wls(data):
     ci_wls = wls_pred.conf_int(alpha=0.05)
 
     fig, ax = plt.subplots(figsize=(W_IN, H_IN))
-    fig.subplots_adjust(left=0.075, right=0.86, top=0.91, bottom=0.14)
+    fig.subplots_adjust(left=0.085, right=0.785, top=0.92, bottom=0.15)
     style_axes(ax, show_ygrid=True)
 
-    # Confidence band + OLS & WLS lines
-    ax.fill_between(grid_x, ci_wls[:, 0], ci_wls[:, 1], color=VERMILION, alpha=0.07, zorder=1)
-    ax.plot(grid_x, y_ols, color=STONE, linestyle=(0, (4, 3)), linewidth=1.35, zorder=2)
-    ax.plot(grid_x, y_wls, color=VERMILION, linewidth=2.3, zorder=3)
+    ax.fill_between(grid_x, ci_wls[:, 0], ci_wls[:, 1], color=VERMILION, alpha=0.09, zorder=1)
+    ax.plot(grid_x, y_ols, color=COBALT, linestyle=(0, (5, 3)), linewidth=1.7, zorder=2)
+    ax.plot(grid_x, y_wls, color=VERMILION, linewidth=2.6, zorder=3)
 
-    # Read exact HC3 rounded p-values from table1_cross_section_robustness.csv for 100% R parity
-    t1 = pd.read_csv(ROOT / "output" / "table1_cross_section_robustness.csv")
-    t1_row = t1[(t1["outcome"] == "peak_pct") & (t1["predictor"] == "sh_gas")].iloc[0]
-    wls_p_disp = de_num(round(float(t1_row["pop_wls_hc3_p"]), 3), 3)
-    ols_p_disp = de_num(round(float(t1_row["ols_hc3_p"]), 2), 2)
-
-    # Direct right-end line annotations (zero legend box)
     ax.text(
         89.2,
         y_wls[-1],
         f"Bevölkerungs-WLS\nR² = {de_num(wls_mod.rsquared, 2)} · p = {wls_p_disp}",
         color=VERMILION,
-        fontsize=10.5,
-        fontfamily=FONT_SANS_MED,
+        fontsize=13.0,
+        fontfamily=FONT_SANS,
         va="center",
         ha="left",
         clip_on=False,
@@ -290,16 +303,15 @@ def build_fig2_gas_wls(data):
         89.2,
         y_ols[-1],
         f"Ungewichtet OLS\nR² = {de_num(ols_mod.rsquared, 2)} · p = {ols_p_disp}",
-        color=MUTED,
-        fontsize=10.0,
+        color=COBALT,
+        fontsize=12.5,
         fontfamily=FONT_SANS,
         va="center",
         ha="left",
         clip_on=False,
     )
 
-    # Population bubble scaling
-    sizes = 45.0 + 880.0 * (pop_m / np.max(pop_m))
+    sizes = 55.0 + 920.0 * (pop_m / np.max(pop_m))
     non_at = df["geo"] != "AT"
     is_at = df["geo"] == "AT"
 
@@ -307,9 +319,9 @@ def build_fig2_gas_wls(data):
         x[non_at],
         y[non_at],
         s=sizes[non_at],
-        facecolor="#E4E2DC",
-        edgecolor="#575651",
-        linewidth=0.9,
+        facecolor=BUBBLE_FILL,
+        edgecolor=COBALT,
+        linewidth=1.1,
         alpha=0.88,
         zorder=4,
     )
@@ -319,22 +331,21 @@ def build_fig2_gas_wls(data):
         s=sizes[is_at],
         facecolor=VERMILION,
         edgecolor=BG,
-        linewidth=1.3,
+        linewidth=1.5,
         alpha=0.96,
         zorder=5,
     )
 
-    # Hand-placed zero-overlap offsets (in display points) for 9 informative countries
     offsets = {
-        "NL": (-14, 15),
-        "IT": (18, 17),
-        "DE": (22, -16),
-        "AT": (-15, -15),
-        "FR": (-18, -21),
-        "BE": (-14, 15),
-        "EE": (10, 10),
-        "MT": (14, 10),
-        "SE": (12, 10),
+        "NL": (-16, 17),
+        "IT": (20, 19),
+        "DE": (24, -18),
+        "AT": (-16, -18),
+        "FR": (-18, -24),
+        "BE": (-16, 17),
+        "EE": (13, 12),
+        "MT": (16, 11),
+        "SE": (16, 12),
     }
     for _, row in df[df["geo"].isin(offsets.keys())].iterrows():
         g = row["geo"]
@@ -345,8 +356,8 @@ def build_fig2_gas_wls(data):
             xy=(row["sh_gas_2020"], row["cp045_peak_pct"]),
             xytext=(dx, dy),
             textcoords="offset points",
-            fontsize=11.0 if is_focal else 10.2,
-            fontfamily=FONT_SANS_MED if is_focal else FONT_SANS,
+            fontsize=13.0,
+            fontfamily=FONT_SANS,
             color=VERMILION if is_focal else INK,
             ha="center",
             va="center",
@@ -360,17 +371,17 @@ def build_fig2_gas_wls(data):
         transform=ax.transAxes,
         ha="left",
         va="top",
-        fontsize=9.8,
-        color=MUTED,
+        fontsize=12.5,
+        color=SLATE,
         fontfamily=FONT_SANS,
     )
 
     ax.set_xlim(-4, 90)
-    ax.set_ylim(-15, 290)
+    ax.set_ylim(-16, 290)
     ax.set_xticks([0, 20, 40, 60, 80])
     ax.set_yticks([0, 50, 100, 150, 200, 250])
-    ax.set_xlabel("Erdgasanteil an Raumwärme 2020 (%)", fontsize=11.5, labelpad=10)
-    ax.set_ylabel("Max. Energiepreisschock 2021–23 (%)", fontsize=11.5, labelpad=10)
+    ax.set_xlabel("Erdgasanteil an Raumwärme 2020 (%)", fontsize=14.5, labelpad=11)
+    ax.set_ylabel("Max. Energiepreisschock 2021–23 (%)", fontsize=14.5, labelpad=11)
 
     fig.savefig(ASSETS_DIR / "slide_fig2_gas_wls.png")
     plt.close(fig)
@@ -388,13 +399,20 @@ def build_fig3_contagion():
         "CP0453": "Heizöl",
         "CP0455": "Fernwärme",
     }
+    color_map = {
+        "CP0452": INK,
+        "CP0454": VERMILION,
+        "CP0451": VERMILION,
+        "CP0453": OCHRE,
+        "CP0455": COBALT,
+    }
     order = ["CP0455", "CP0453", "CP0451", "CP0454", "CP0452"]
     sub = t2[t2["coicop"].isin(order)].copy()
     sub["coicop"] = pd.Categorical(sub["coicop"], categories=order, ordered=True)
     sub = sub.sort_values("coicop").reset_index(drop=True)
 
     fig, ax = plt.subplots(figsize=(W_IN, H_IN))
-    fig.subplots_adjust(left=0.17, right=0.88, top=0.91, bottom=0.15)
+    fig.subplots_adjust(left=0.185, right=0.90, top=0.92, bottom=0.16)
     style_axes(ax, show_ygrid=False, zero_x=True)
 
     y_pos = np.arange(len(sub))
@@ -403,46 +421,39 @@ def build_fig3_contagion():
         est = float(r["ttf_elast"])
         se = float(r["ttf_se_cl"])
         lo, hi = est - 1.96 * se, est + 1.96 * se
+        col = color_map[c]
 
-        if c in ("CP0454", "CP0451"):
-            col = VERMILION
-        elif c == "CP0452":
-            col = INK
-        else:
-            col = STONE
-
-        ax.plot([lo, hi], [i, i], color=col, linewidth=3.2, solid_capstyle="round", zorder=3)
-        ax.scatter([est], [i], s=130, color=col, zorder=4)
+        ax.plot([lo, hi], [i, i], color=col, linewidth=3.4, solid_capstyle="round", zorder=3)
+        ax.scatter([est], [i], s=145, color=col, zorder=4)
         ax.text(
             hi + 0.008,
             i,
             de_num(est, 3),
-            fontsize=11.5,
-            fontfamily=FONT_SANS_MED if col != STONE else FONT_SANS,
+            fontsize=14.0,
+            fontfamily=FONT_SANS,
             color=col,
             va="center",
             ha="left",
         )
 
-    # Minimal bracket linking identical 0,116 contagion for Strom (y=2) & Pellets (y=3)
-    ax.plot([0.194, 0.200, 0.200, 0.194], [2.0, 2.0, 3.0, 3.0], color="#D9381E", linewidth=1.1, alpha=0.8)
+    ax.plot([0.197, 0.203, 0.203, 0.197], [2.0, 2.0, 3.0, 3.0], color=VERMILION, linewidth=1.25, alpha=0.85)
     ax.text(
-        0.206,
+        0.209,
         2.5,
         "Identische Ansteckung\nwie Strom (0,116)",
-        fontsize=10.5,
-        fontfamily=FONT_SANS_MED,
+        fontsize=13.0,
+        fontfamily=FONT_SANS,
         color=VERMILION,
         va="center",
         ha="left",
     )
 
     ax.set_yticks(y_pos)
-    ax.set_yticklabels([labels_map[c] for c in sub["coicop"]], fontsize=12.5, fontfamily=FONT_SANS_MED, color=INK)
-    ax.set_xlim(-0.01, 0.285)
+    ax.set_yticklabels([labels_map[c] for c in sub["coicop"]], fontsize=15.0, fontfamily=FONT_SANS, color=INK)
+    ax.set_xlim(-0.01, 0.295)
     ax.set_ylim(-0.55, 4.55)
     ax.xaxis.set_major_formatter(mticker.FuncFormatter(lambda x, _: de_num(x, 2)))
-    ax.set_xlabel("Elastizität auf europ. Großhandelsgas (TTF, 6M-Ø)", fontsize=11.5, labelpad=10)
+    ax.set_xlabel("Elastizität auf europ. Großhandelsgas (TTF, 6M-Ø)", fontsize=14.5, labelpad=11)
 
     fig.savefig(ASSETS_DIR / "slide_fig3_contagion.png")
     plt.close(fig)
@@ -458,64 +469,60 @@ def build_fig4_epov_gap(data):
     a60 = ep["a60"].to_numpy()
 
     fig, ax = plt.subplots(figsize=(W_IN, H_IN))
-    fig.subplots_adjust(left=0.068, right=0.80, top=0.91, bottom=0.11)
+    fig.subplots_adjust(left=0.075, right=0.77, top=0.92, bottom=0.12)
     style_axes(ax, show_ygrid=True)
 
-    # Whisper-quiet crisis window band
     ax.axvspan(2021, 2023, color=SHOCK_BAND, zorder=0)
     ax.text(
         2022,
-        24.2,
+        24.4,
         "PREISSCHOCK",
         ha="center",
         va="top",
-        fontsize=9.2,
-        fontfamily=FONT_SANS_MED,
-        color=MUTED,
+        fontsize=11.5,
+        fontfamily=FONT_SANS,
+        color=SLATE,
     )
 
-    # Lines
-    ax.plot(years, b60, color=VERMILION, linewidth=3.0, zorder=3)
-    ax.plot(years, a60, color=STONE, linewidth=2.1, zorder=2)
+    ax.plot(years, b60, color=VERMILION, linewidth=3.4, zorder=3)
+    ax.plot(years, a60, color=COBALT, linewidth=2.6, zorder=2)
 
-    # Key node highlights: 2021, 2023, 2025
     key_yrs = [2021, 2023, 2025]
     for yr in key_yrs:
         idx = int(np.where(years == yr)[0][0])
-        ax.scatter([yr], [b60[idx]], s=65, color=VERMILION, edgecolors=BG, linewidths=1.5, zorder=5)
-        ax.scatter([yr], [a60[idx]], s=52, color=STONE, edgecolors=BG, linewidths=1.5, zorder=4)
+        ax.scatter([yr], [b60[idx]], s=78, color=VERMILION, edgecolors=BG, linewidths=1.6, zorder=5)
+        ax.scatter([yr], [a60[idx]], s=66, color=COBALT, edgecolors=BG, linewidths=1.6, zorder=4)
 
-        b_off_x = -6 if yr == 2025 else 0
-        b_off_y = -14 if yr == 2021 else 11
+        b_off_x = -8 if yr == 2025 else 0
+        b_off_y = -17 if yr == 2021 else 13
         ax.annotate(
             f"{de_num(b60[idx], 1)} %",
             xy=(yr, b60[idx]),
             xytext=(b_off_x, b_off_y),
             textcoords="offset points",
             ha="center",
-            fontsize=10.5,
-            fontfamily=FONT_SANS_MED,
+            fontsize=13.0,
+            fontfamily=FONT_SANS,
             color=VERMILION,
         )
-        a_off = -14 if yr in (2021, 2025) else 11
+        a_off = -17 if yr in (2021, 2025) else 13
         ax.annotate(
             f"{de_num(a60[idx], 1)} %",
             xy=(yr, a60[idx]),
             xytext=(0, a_off),
             textcoords="offset points",
             ha="center",
-            fontsize=10.2,
+            fontsize=13.0,
             fontfamily=FONT_SANS,
-            color=MUTED,
+            color=COBALT,
         )
 
-    # Direct right-edge series labels (zero legend)
     ax.text(
         2025.25,
         b60[-1],
         "Einkommensarm\n(<60 % Median)",
-        fontsize=11.5,
-        fontfamily=FONT_SANS_MED,
+        fontsize=14.0,
+        fontfamily=FONT_SANS,
         color=VERMILION,
         va="center",
         ha="left",
@@ -525,9 +532,9 @@ def build_fig4_epov_gap(data):
         2025.25,
         a60[-1],
         "Über 60 % Median",
-        fontsize=11.0,
+        fontsize=14.0,
         fontfamily=FONT_SANS,
-        color=MUTED,
+        color=COBALT,
         va="center",
         ha="left",
         clip_on=False,
@@ -537,7 +544,7 @@ def build_fig4_epov_gap(data):
     ax.set_ylim(2, 25.5)
     ax.set_xticks(range(2015, 2026))
     ax.set_yticks([5, 10, 15, 20, 25])
-    ax.set_ylabel("Wohnung nicht warm haltbar (%)", fontsize=11.5, labelpad=10)
+    ax.set_ylabel("Wohnung nicht warm haltbar (%)", fontsize=14.5, labelpad=11)
 
     fig.savefig(ASSETS_DIR / "slide_fig4_epov_gap.png")
     plt.close(fig)
@@ -558,12 +565,11 @@ def build_fig5_rationing():
     ]
 
     fig, ax = plt.subplots(figsize=(W_IN, H_IN))
-    fig.subplots_adjust(left=0.24, right=0.94, top=0.86, bottom=0.15)
+    fig.subplots_adjust(left=0.275, right=0.95, top=0.86, bottom=0.16)
     style_axes(ax, show_ygrid=False, zero_x=False)
 
-    ax.axvline(0, color=STONE, linestyle=(0, (3, 3)), linewidth=1.0, zorder=1)
-    # Clean horizontal hairline dividing the two behavioral outcomes
-    ax.axhline(1.5, color=GRID, linewidth=1.2, zorder=1)
+    ax.axvline(0, color=SLATE, linestyle=(0, (3, 3)), linewidth=1.1, zorder=1)
+    ax.axhline(1.5, color=GRID, linewidth=1.4, zorder=1)
 
     y_coords = [0, 1, 2, 3]
     for i, (outcome, _, is_epov) in enumerate(rows_order):
@@ -575,48 +581,46 @@ def build_fig5_rationing():
             lo, hi = est - 1.96 * se, est + 1.96 * se
 
             if is_lag:
-                col = VERMILION if is_epov else MID_STONE
+                col = VERMILION if is_epov else STEEL
             else:
-                col = INK if is_epov else STONE
+                col = COBALT if is_epov else SLATE
 
+            lw = 3.0 if is_epov else 2.6
             y = i + dy
-            ax.plot([lo, hi], [y, y], color=col, linewidth=2.6, solid_capstyle="round", zorder=3)
-            ax.scatter([est], [y], s=88, color=col, zorder=4)
+            ax.plot([lo, hi], [y, y], color=col, linewidth=lw, solid_capstyle="round", zorder=3)
+            ax.scatter([est], [y], s=102, color=col, zorder=4)
 
             if p_val < 0.05:
                 sign = "+" if est > 0 else ""
                 lbl = f"{sign}{de_num(est, 1)} pp"
                 lbl_col = col
-                font_use = FONT_SANS_MED
             else:
                 lbl = "nicht signifikant"
-                lbl_col = MUTED
-                font_use = FONT_SANS
+                lbl_col = SLATE
 
             ax.text(
-                hi + 0.25,
+                hi + 0.28,
                 y,
                 lbl,
-                fontsize=10.0 if p_val >= 0.05 else 10.4,
-                fontfamily=font_use,
+                fontsize=12.8,
+                fontfamily=FONT_SANS,
                 color=lbl_col,
                 va="center",
                 ha="left",
             )
 
-    # Inline 2-item key at top right (zero box)
-    ax.scatter([6.2], [3.68], s=70, color=INK, clip_on=False)
-    ax.text(6.55, 3.68, "Jahr t (oben)", fontsize=10.5, fontfamily=FONT_SANS_MED, color=INK, va="center", clip_on=False)
-    ax.scatter([9.2], [3.68], s=70, color=VERMILION, clip_on=False)
-    ax.text(9.55, 3.68, "Folgejahr t−1 (unten)", fontsize=10.5, fontfamily=FONT_SANS_MED, color=VERMILION, va="center", clip_on=False)
+    ax.scatter([5.3], [3.68], s=84, color=COBALT, clip_on=False)
+    ax.text(5.7, 3.68, "Jahr t (oben)", fontsize=13.0, fontfamily=FONT_SANS, color=COBALT, va="center", clip_on=False)
+    ax.scatter([8.9], [3.68], s=84, color=VERMILION, clip_on=False)
+    ax.text(9.3, 3.68, "Folgejahr t−1 (unten)", fontsize=13.0, fontfamily=FONT_SANS, color=VERMILION, va="center", clip_on=False)
 
     ax.set_yticks(y_coords)
-    ax.set_yticklabels([r[1] for r in rows_order], fontsize=12.0, fontfamily=FONT_SANS_MED, color=INK)
-    ax.set_xlim(-6.2, 12.6)
+    ax.set_yticklabels([r[1] for r in rows_order], fontsize=14.5, fontfamily=FONT_SANS, color=INK)
+    ax.set_xlim(-6.2, 13.0)
     ax.set_ylim(-0.55, 3.52)
     ax.set_xticks([-5.0, -2.5, 0.0, 2.5, 5.0, 7.5, 10.0])
     ax.set_xticklabels(["−5,0", "−2,5", "0,0", "2,5", "5,0", "7,5", "10,0"])
-    ax.set_xlabel("Prozentpunkte je Einheit Δ ln(CP045) (inkl. BIP & Heizgradtage)", fontsize=11.5, labelpad=10)
+    ax.set_xlabel("Prozentpunkte je Einheit Veränderung ln(CP045) (inkl. BIP & HDD)", fontsize=14.0, labelpad=11)
 
     fig.savefig(ASSETS_DIR / "slide_fig5_rationing.png")
     plt.close(fig)
@@ -630,4 +634,4 @@ if __name__ == "__main__":
     build_fig3_contagion()
     build_fig4_epov_gap(app_data)
     build_fig5_rationing()
-    print("Editorial charts & QR codes generated cleanly.")
+    print("Editorial charts & QR codes regenerated cleanly (DM Sans + projector palette).")

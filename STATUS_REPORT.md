@@ -1,10 +1,10 @@
 # Status Report: Ecological Economics – Course 2 (Ökonomie des Klimaschutzes)
 
-Last Updated: 2026-12-08 17:52
+Last Updated: 2026-12-08 18:15
 
 ## Current Status
 
-- **Phase:** Complete ground-up Harald Dunnink / Momkai-inspired editorial redesign of BOTH the 12-slide PowerPoint deck (`presentation/Praesentation_Waermeresilienz.pptx`) and the interactive Reveal.js deck (`app/slides/index.html`), plus bespoke editorial Matplotlib charts (`scripts/05_generate_editorial_charts.py`) and monochrome QR codes — all visually verified slide-by-slide and ready to push to GitHub & GitHub Pages.
+- **Phase:** Presentation typography, projector-legible color palette, symmetrical hairline spacing, and full-step font scaling completed and unified 1:1 across BOTH the PowerPoint deck ([Praesentation_Waermeresilienz.pptx](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/presentation/Praesentation_Waermeresilienz.pptx), with embedded `Newsreader 36pt` & `DM Sans` fonts) and the Reveal.js deck (`app/slides/index.html`). Ready to deploy to GitHub Pages.
 - **Leading Project Direction:** Measuring EU-27 exposure to global fossil-fuel shocks, cross-fuel contagion (gas, pellets, electricity, district heating), and regressive thermal deprivation vs. utility arrears—grounded in Hickel (*Less is More*), ECB fossilflation, IMF pass-through, and Bruegel fiscal-shield literature (Group size: 6 students = 12-page essay target).
 - **Live Deployments:**
   - **GitHub Repository:** `https://github.com/hidd123enna44me/european-heating-resilience`
@@ -30,6 +30,11 @@ When this project workspace was first opened (`2026-11-26`), the directory conta
 No code, R scripts, or project markdown files existed yet at baseline.
 
 ## Activity Log
+
+### 2026-12-08 18:15
+- **Summary:** Polished the Harald Dunnink editorial presentation across PowerPoint, Matplotlib charts, and Reveal.js: (1) downloaded and installed official SIL OFL static TrueType fonts (`Newsreader 36pt` + `DM Sans`) locally on Windows via `scripts/00_install_fonts.py` and embedded them directly into `presentation/Praesentation_Waermeresilienz.pptx` via PowerPoint COM (`1.40 MB`); (2) expanded the chart color palette to a high-contrast, projector-legible Dutch editorial system (`#D9381E` vermilion, `#1D4E89` cobalt, `#1F6E58` pine green, `#B86B11` raw ochre, `#47525E` dark slate, `#7D8792` steel, `#DCE5EE` bubble fill) eliminating washed-out grey curves; (3) removed patchy bold/regular mixing (uniform Regular weights across body copy, charts, and Booktabs table rows); (4) fixed vertical alignment & equal top/bottom hairline spacing on Slides `02`, `04`, `08`, and `11`; (5) stepped up all slide and chart font sizes by a full step with 12-slide PowerPoint COM visual verification; and (6) synchronized `app/slides/index.html` 1:1 (`Newsreader` + `DM Sans`, validated via `node --check`).
+- **Files modified:** `scripts/00_install_fonts.py` (created), `scripts/05_generate_editorial_charts.py` (upgraded), `scripts/06_build_presentation.py` (upgraded), `presentation/Praesentation_Waermeresilienz.pptx` & `presentation/assets/*.png` (rebuilt with embedded fonts), `app/slides/index.html` (synced 1:1), [STATUS_REPORT.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/STATUS_REPORT.md) (updated).
+- **Outcome / Next steps:** Deploying final polish to GitHub Pages and verifying `/slides/` live URL.
 
 ### 2026-12-08 17:52
 - **Summary:** Performed a complete ground-up editorial redesign of the German presentation following user feedback and Harald Dunnink / Momkai (*Cultivating Calm* / *De Correspondent*) design principles. Eliminated all rounded cards, colored top strips, eyebrow kickers, bullet points, full sentences, trailing periods, speaker notes, and default `ggplot2` visuals. Built a cohesive high-contrast print & thermal restraint palette (`#FFFFFF`, `#141413`, `#F5F4F0`, `#6E6D69`, `#E2E0DA`, and single vermilion accent `#D9381E`) paired with `Georgia` (display/serif) and `Franklin Gothic Book`/`Medium` (sans) in PowerPoint, and `Newsreader` + `Libre Franklin` in Reveal.js. Replaced `scripts/05_generate_slide_charts.R` with bespoke 300 DPI Matplotlib charts (`scripts/05_generate_editorial_charts.py`, using `cov_type="HC3", use_t=True` and `table1_cross_section_robustness.csv` for exact R parity `p = 0,048` on Slide 06, clean non-overlapping right-margin direct labels, hairline zero-axes, zero legends) and monochrome `#141413`-on-`#FFFFFF` QR codes. Rebuilt `presentation/Praesentation_Waermeresilienz.pptx` (`scripts/06_build_presentation.py`, shadow-free vector hairlines, strict Booktabs regression table on Slide 08, 3–4 short fragments max on text slides, dark `#141413` statement breathers on Slides 01/03/12), visually verified all 12 exported PNGs via PowerPoint COM automation, and rebuilt `app/slides/index.html` to match 1:1 with interactive Plotly charts (syntax checked via `node --check`).

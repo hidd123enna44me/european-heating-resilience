@@ -6,7 +6,7 @@
   <title>Europäische Wärmeresilienz — Präsentation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css" />
   <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
   <style>
@@ -15,14 +15,15 @@
       --dark: #141413;
       --dark-ink: #F5F4F0;
       --ink: #141413;
-      --muted: #6E6D69;
+      --slate: #5C626B;
+      --takeaway: #3F4247;
       --muted-dark: #9C9A94;
-      --subtle-dark: #B8B5AE;
+      --subtle-dark: #C2BFB8;
       --hairline: #E2E0DA;
-      --hairline-dark: #2D2D2A;
+      --hairline-dark: #2E2E2B;
       --vermilion: #D9381E;
       --serif: "Newsreader", "Georgia", serif;
-      --sans: "Libre Franklin", "Franklin Gothic Book", "Arial", sans-serif;
+      --sans: "DM Sans", sans-serif;
     }
 
     html, body {
@@ -46,7 +47,7 @@
     .reveal .slides section {
       height: 100%;
       width: 100%;
-      padding: 44px 72px 34px 72px;
+      padding: 40px 72px 30px 72px;
       box-sizing: border-box;
       display: flex !important;
       flex-direction: column;
@@ -63,7 +64,7 @@
     }
 
     .reveal .controls {
-      color: var(--muted);
+      color: var(--slate);
     }
 
     body.is-dark-slide .reveal .controls {
@@ -73,13 +74,12 @@
     .back-link {
       position: fixed;
       top: 18px;
-      right: 24px;
+      right: 26px;
       z-index: 40;
       font-family: var(--sans);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--muted);
+      font-size: 14.5px;
+      font-weight: 400;
+      color: var(--slate);
       text-decoration: none;
       padding-bottom: 2px;
       border-bottom: 1px solid transparent;
@@ -101,25 +101,25 @@
     }
 
     .vermilion-bar {
-      width: 96px;
-      height: 2px;
+      width: 104px;
+      height: 2.5px;
       background: var(--vermilion);
     }
 
     h1.cover-title {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 66px;
+      font-size: 76px;
       line-height: 1.08;
       letter-spacing: -0.015em;
-      margin: 28px 0 18px 0;
+      margin: 28px 0 20px 0;
       color: var(--dark-ink);
     }
 
     .cover-sub {
       font-family: var(--sans);
-      font-weight: 300;
-      font-size: 27px;
+      font-weight: 400;
+      font-size: 31px;
       line-height: 1.35;
       color: var(--muted-dark);
       margin: 0;
@@ -128,26 +128,27 @@
     h2.slide-title {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 40px;
-      line-height: 1.15;
+      font-size: 43px;
+      line-height: 1.14;
       letter-spacing: -0.01em;
       color: var(--ink);
-      margin: 0 0 14px 0;
+      margin: 0 0 12px 0;
     }
 
     .chart-wrap {
       flex: 1;
       width: 100%;
       min-height: 465px;
-      height: 470px;
+      height: 472px;
     }
 
     .takeaway {
       font-family: var(--serif);
       font-style: italic;
-      font-size: 22px;
-      line-height: 1.25;
-      color: #454440;
+      font-weight: 400;
+      font-size: 25px;
+      line-height: 1.24;
+      color: var(--takeaway);
       margin: 10px 0 12px 0;
     }
 
@@ -159,8 +160,9 @@
       justify-content: space-between;
       align-items: baseline;
       font-family: var(--sans);
-      font-size: 13.5px;
-      color: var(--muted);
+      font-size: 15.5px;
+      font-weight: 400;
+      color: var(--slate);
     }
 
     .dark-slide .footer {
@@ -168,38 +170,36 @@
       color: var(--muted-dark);
     }
 
-    .footer .slide-num {
-      font-weight: 600;
-    }
-
     /* Slide 02: Asymmetric Shock Grid */
     .shock-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 0.92fr 1.08fr;
-      gap: 64px;
+      grid-template-columns: 0.90fr 1.10fr;
+      gap: 60px;
       align-items: center;
     }
 
     .hero-stat {
       font-family: var(--serif);
-      font-size: 108px;
+      font-weight: 400;
+      font-size: 120px;
       line-height: 1;
       color: var(--vermilion);
       letter-spacing: -0.02em;
-      margin: 0 0 22px 0;
+      margin: 0 0 26px 0;
     }
 
     .hero-label {
-      font-size: 24px;
-      font-weight: 500;
+      font-size: 27px;
+      font-weight: 400;
       color: var(--ink);
       margin: 0 0 8px 0;
     }
 
     .hero-sub {
-      font-size: 19px;
-      color: var(--muted);
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--slate);
       margin: 0;
     }
 
@@ -209,10 +209,11 @@
 
     .hairline-item {
       border-bottom: 1px solid var(--hairline);
-      padding: 32px 0;
+      padding: 36px 0;
       font-family: var(--serif);
-      font-size: 28px;
-      line-height: 1.25;
+      font-weight: 400;
+      font-size: 31px;
+      line-height: 1.2;
       color: var(--ink);
     }
 
@@ -222,12 +223,13 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding-bottom: 30px;
+      padding-bottom: 24px;
     }
 
     .statement-line {
       font-family: var(--serif);
-      font-size: 58px;
+      font-weight: 400;
+      font-size: 61px;
       line-height: 1.24;
       color: var(--dark-ink);
       margin: 0;
@@ -242,37 +244,37 @@
     .swiss-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 0.68fr 1.12fr;
-      gap: 58px;
+      grid-template-columns: 0.64fr 1.16fr;
+      gap: 52px;
       align-items: center;
     }
 
     .swiss-left h2 {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 46px;
-      line-height: 1.12;
+      font-size: 52px;
+      line-height: 1.1;
       color: var(--ink);
-      margin: 0 0 20px 0;
+      margin: 0 0 22px 0;
     }
 
     .swiss-left .vermilion-bar {
-      width: 78px;
-      margin-bottom: 18px;
+      width: 84px;
+      margin-bottom: 20px;
     }
 
     .swiss-left p {
-      font-size: 20px;
-      line-height: 1.45;
-      color: var(--muted);
+      font-size: 23px;
+      line-height: 1.4;
+      color: var(--slate);
       margin: 0;
     }
 
     .swiss-row {
       display: grid;
       grid-template-columns: 52px 1fr;
-      align-items: baseline;
-      padding: 21px 0;
+      align-items: center;
+      padding: 24px 0;
       border-bottom: 1px solid var(--hairline);
     }
 
@@ -281,42 +283,46 @@
     }
 
     .swiss-idx {
-      font-size: 16px;
-      font-weight: 600;
+      align-self: start;
+      padding-top: 5px;
+      font-size: 19px;
+      font-weight: 400;
       color: var(--vermilion);
     }
 
     .swiss-head {
       font-family: var(--serif);
-      font-size: 26px;
-      line-height: 1.2;
+      font-weight: 400;
+      font-size: 30px;
+      line-height: 1.16;
       color: var(--ink);
       margin: 0 0 6px 0;
     }
 
     .swiss-sub {
-      font-size: 18px;
-      line-height: 1.3;
-      color: var(--muted);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--slate);
       margin: 0;
     }
 
-    /* Slide 08: Booktabs Table */
+    /* Slide 08: Booktabs Table (Uniform Regular Weight) */
     table.booktabs {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 16px;
+      margin-top: 10px;
       font-variant-numeric: tabular-nums;
     }
 
     table.booktabs thead th {
       font-family: var(--sans);
-      font-size: 15px;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 500;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--muted);
-      padding: 14px 10px 12px 10px;
+      color: var(--slate);
+      padding: 15px 10px 14px 10px;
       border-top: 2px solid var(--ink);
       border-bottom: 1px solid var(--ink);
       text-align: left;
@@ -328,10 +334,11 @@
     }
 
     table.booktabs tbody td {
-      padding: 20px 10px;
+      padding: 23px 10px;
       border-bottom: 1px solid var(--hairline);
-      font-size: 22px;
-      color: var(--muted);
+      font-size: 25px;
+      font-weight: 400;
+      color: var(--slate);
     }
 
     table.booktabs tbody tr:last-child td {
@@ -346,17 +353,16 @@
     table.booktabs tbody tr.sig td.est-col,
     table.booktabs tbody tr.sig td.note-col {
       color: var(--ink);
-      font-weight: 500;
     }
 
     table.booktabs tbody tr.sig td.p-col {
       color: var(--vermilion);
-      font-weight: 600;
     }
 
     .table-note {
-      font-size: 16px;
-      color: var(--muted);
+      font-size: 18.5px;
+      font-weight: 400;
+      color: var(--slate);
       margin: 18px 0 0 0;
     }
 
@@ -364,7 +370,7 @@
     .closing-grid {
       flex: 1;
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
+      grid-template-columns: 1.28fr 0.72fr;
       gap: 48px;
       align-items: center;
     }
@@ -372,27 +378,28 @@
     .closing-title {
       font-family: var(--serif);
       font-weight: 400;
-      font-size: 56px;
+      font-size: 64px;
       line-height: 1.14;
       color: var(--dark-ink);
-      margin: 26px 0 30px 0;
+      margin: 26px 0 32px 0;
     }
 
     .closing-items {
       list-style: none;
       padding: 0;
-      margin: 0 0 32px 0;
+      margin: 0 0 34px 0;
     }
 
     .closing-items li {
-      font-size: 25px;
-      line-height: 1.55;
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.5;
       color: var(--subtle-dark);
     }
 
     .closing-url {
-      font-size: 18px;
-      font-weight: 500;
+      font-size: 21px;
+      font-weight: 400;
       color: var(--vermilion);
       text-decoration: none;
     }
@@ -405,14 +412,14 @@
     }
 
     .qr-wrap img {
-      width: 300px;
-      height: 300px;
+      width: 316px;
+      height: 316px;
       display: block;
     }
 
     .qr-caption {
-      margin-top: 14px;
-      font-size: 16px;
+      margin-top: 16px;
+      font-size: 19px;
       color: var(--muted-dark);
     }
   </style>
@@ -432,7 +439,7 @@
         </div>
         <div class="footer">
           <span>WU Wien  ·  Ökonomie des Klimaschutzes  ·  Projektgruppe  ·  17. Dezember 2026</span>
-          <span class="slide-num">01</span>
+          <span>01</span>
         </div>
       </section>
 
@@ -442,18 +449,18 @@
         <div class="shock-grid">
           <div>
             <div class="hero-stat">+2.060 %</div>
-            <div class="hero-label">Europäischer Gaspreis (TTF, 2020–2022)</div>
+            <div class="hero-label">Europäischer Gaspreis (TTF, 2020–22)</div>
             <div class="hero-sub">Anstieg von 3,24 auf 70,04 USD je mmbtu</div>
           </div>
           <div class="hairline-stack">
             <div class="hairline-item">+184 % Preisanstieg bei Rohöl (Brent)</div>
-            <div class="hairline-item">Heizen als unelastisches Grundbedürfnis</div>
+            <div class="hairline-item">Heizen als Grundbedürfnis</div>
             <div class="hairline-item">27 EU-Staaten · Zeitraum 2015–2025</div>
           </div>
         </div>
         <div class="footer">
           <span>Weltbank Pink Sheet (2026)</span>
-          <span class="slide-num">02</span>
+          <span>02</span>
         </div>
       </section>
 
@@ -466,7 +473,7 @@
         </div>
         <div class="footer">
           <span>Zwischenstand  ·  Hickel (2020)  ·  Ökonometrische Empirie EU-27</span>
-          <span class="slide-num">03</span>
+          <span>03</span>
         </div>
       </section>
 
@@ -504,14 +511,14 @@
               <div class="swiss-idx">04</div>
               <div>
                 <div class="swiss-head">Umfassende Robustheitstests</div>
-                <div class="swiss-sub">Bevölkerungs-WLS, Cluster-SE, Jackknife und Placebo 2016–2019</div>
+                <div class="swiss-sub">Bevölkerungs-WLS, Cluster-SE, Jackknife und Placebo</div>
               </div>
             </div>
           </div>
         </div>
         <div class="footer">
           <span>Eurostat · Weltbank (2026)</span>
-          <span class="slide-num">04</span>
+          <span>04</span>
         </div>
       </section>
 
@@ -522,7 +529,7 @@
         <p class="takeaway">Substitutionsdruck koppelt Biomasse (+125 %) direkt an Erdgas (+214 %)</p>
         <div class="footer">
           <span>Eurostat (prc_hicp_midx)</span>
-          <span class="slide-num">05</span>
+          <span>05</span>
         </div>
       </section>
 
@@ -533,7 +540,7 @@
         <p class="takeaway">Bevölkerungsgewichtet erklärt der Gasanteil 41 % der Varianz (p = 0,048)</p>
         <div class="footer">
           <span>Eurostat (nrg_d_hhq, prc_hicp_midx, demo_pjan)</span>
-          <span class="slide-num">06</span>
+          <span>06</span>
         </div>
       </section>
 
@@ -544,7 +551,7 @@
         <p class="takeaway">Identische Gas-Ansteckung bei Pellets und Strom (Elastizität 0,116)</p>
         <div class="footer">
           <span>Panel-FE 2016–2025 · ländergeclusterte Standardfehler</span>
-          <span class="slide-num">07</span>
+          <span>07</span>
         </div>
       </section>
 
@@ -555,10 +562,10 @@
           <table class="booktabs">
             <thead>
               <tr>
-                <th style="width:38%;">Modell</th>
+                <th style="width:36%;">Modell</th>
                 <th class="num" style="width:16%;">Schätzwert</th>
                 <th class="num" style="width:14%;">p-Wert</th>
-                <th style="width:32%; padding-left:34px;">Einordnung</th>
+                <th style="width:34%; padding-left:34px;">Einordnung</th>
               </tr>
             </thead>
             <tbody>
@@ -598,7 +605,7 @@
         </div>
         <div class="footer">
           <span>Eigene Schätzungen · Eurostat &amp; Weltbank</span>
-          <span class="slide-num">08</span>
+          <span>08</span>
         </div>
       </section>
 
@@ -609,7 +616,7 @@
         <p class="takeaway">Verteilungslücke +2,1 pp (p = 0,012) — 2025 verharrt über Vorkrisenniveau</p>
         <div class="footer">
           <span>Eurostat EU-SILC (ilc_mdes01)</span>
-          <span class="slide-num">09</span>
+          <span>09</span>
         </div>
       </section>
 
@@ -620,7 +627,7 @@
         <p class="takeaway">Heizungsverzicht statt unbezahlter Rechnungen bei ärmeren Haushalten</p>
         <div class="footer">
           <span>FD-Panel 2017–2024 · Kontrolle für BIP &amp; Heizgradtage</span>
-          <span class="slide-num">10</span>
+          <span>10</span>
         </div>
       </section>
 
@@ -637,35 +644,35 @@
               <div class="swiss-idx">01</div>
               <div>
                 <div class="swiss-head">Marktpreise koppeln grüne Wärme an Gas</div>
-                <div class="swiss-sub">Spotmarktlogik bei Pellets und Strom begrenzt den Schutz</div>
+                <div class="swiss-sub">Spotmarktlogik bei Pellets &amp; Strom begrenzt Schutz</div>
               </div>
             </div>
             <div class="swiss-row">
               <div class="swiss-idx">02</div>
               <div>
-                <div class="swiss-head">Dekommodifizierung statt bloßer Subvention</div>
-                <div class="swiss-sub">Hickel (2020): Öffentliche Wärmeinfrastruktur für Grundbedürfnisse</div>
+                <div class="swiss-head">Dekommodifizierung statt Subvention</div>
+                <div class="swiss-sub">Hickel (2020): Öffentliche Wärmeinfrastruktur als Basis</div>
               </div>
             </div>
             <div class="swiss-row">
               <div class="swiss-idx">03</div>
               <div>
                 <div class="swiss-head">Offene Limitationen im Blick</div>
-                <div class="swiss-sub">Nationale Preisdeckel (MT, PT) sowie Sensitivität bei IT und NL</div>
+                <div class="swiss-sub">Nationale Preisdeckel (MT, PT) sowie IT/NL-Sensitivität</div>
               </div>
             </div>
             <div class="swiss-row">
               <div class="swiss-idx">04</div>
               <div>
                 <div class="swiss-head">Arbeit bis zur Endabgabe</div>
-                <div class="swiss-sub">Politik-Kontrollen integrieren und Fallstudie Österreich vertiefen</div>
+                <div class="swiss-sub">Politik-Kontrollen ergänzen · Fallstudie Österreich</div>
               </div>
             </div>
           </div>
         </div>
         <div class="footer">
           <span>Hickel (2020, S. 178, 207–208) · Zwischenstand</span>
-          <span class="slide-num">11</span>
+          <span>11</span>
         </div>
       </section>
 
@@ -689,7 +696,7 @@
         </div>
         <div class="footer">
           <span>Vielen Dank · Fragen &amp; Diskussion</span>
-          <span class="slide-num">12</span>
+          <span>12</span>
         </div>
       </section>
 
@@ -703,24 +710,27 @@
       const D = window.EURO_HEAT_DATA;
       const BG = "#FFFFFF";
       const INK = "#141413";
-      const MUTED = "#6E6D69";
-      const STONE = "#8C8A84";
-      const MID_STONE = "#A8A6A0";
-      const LIGHT_STONE = "#C4C2BC";
-      const GRID = "#ECEAE4";
-      const SHOCK_BAND = "#F4F3EF";
       const VERMILION = "#D9381E";
-      const FONT = "Libre Franklin, Franklin Gothic Book, Arial, sans-serif";
+      const COBALT = "#1D4E89";
+      const PINE = "#1F6E58";
+      const OCHRE = "#B86B11";
+      const SLATE = "#47525E";
+      const STEEL = "#7D8792";
+      const BUBBLE_FILL = "rgba(220, 229, 238, 0.88)";
+      const GRID = "#E7E5DF";
+      const AXIS_LINE = "#A6A8AC";
+      const SHOCK_BAND = "#F1F0EC";
+      const FONT = "DM Sans, sans-serif";
 
       const deNum = (v, d = 1) => Number(v).toFixed(d).replace(".", ",");
 
       const baseLayout = (overrides = {}) => Object.assign({
         paper_bgcolor: BG,
         plot_bgcolor: BG,
-        font: { family: FONT, size: 14, color: MUTED },
+        font: { family: FONT, size: 15.5, color: SLATE },
         showlegend: false,
         hovermode: "closest",
-        margin: { l: 72, r: 175, t: 22, b: 56 }
+        margin: { l: 78, r: 215, t: 18, b: 56 }
       }, overrides);
 
       const plotCfg = { displayModeBar: false, responsive: true };
@@ -735,27 +745,25 @@
           if (yr === 2019) idx19.push(i);
           if (yr >= 2019 && yr <= 2024) idxPlot.push(i);
         });
-        const plotDates = idxPlot.map(i => dsToIso(dates[i]));
-
-        function dsToIso(s) { return s + "-01"; }
+        const plotDates = idxPlot.map(i => dates[i] + "-01");
 
         const seriesMeta = [
-          { code: "CP0452", name: "Erdgas", color: VERMILION, width: 3.0, focal: true },
-          { code: "CP0454", name: "Pellets & Holz", color: INK, width: 2.3, focal: false },
-          { code: "CP0453", name: "Heizöl", color: STONE, width: 1.6, focal: false },
-          { code: "CP0455", name: "Fernwärme", color: MID_STONE, width: 1.6, focal: false },
-          { code: "CP0451", name: "Strom", color: LIGHT_STONE, width: 1.6, focal: false }
+          { code: "CP0452", name: "Erdgas", color: VERMILION, width: 3.4, focal: true },
+          { code: "CP0454", name: "Pellets & Holz", color: PINE, width: 2.7, focal: false },
+          { code: "CP0455", name: "Fernwärme", color: COBALT, width: 2.2, focal: false },
+          { code: "CP0453", name: "Heizöl", color: OCHRE, width: 2.1, focal: false },
+          { code: "CP0451", name: "Strom", color: SLATE, width: 2.1, focal: false }
         ];
 
         const traces = [];
         const annotations = [
           {
             x: "2019-02-01",
-            y: 86,
+            y: 84,
             text: "2019 = 100",
             showarrow: false,
             xanchor: "left",
-            font: { size: 12, color: MUTED }
+            font: { size: 13.5, color: SLATE }
           }
         ];
 
@@ -783,18 +791,18 @@
               mode: "markers",
               x: [plotDates[peakIdx]],
               y: [y[peakIdx]],
-              marker: { size: 9, color: VERMILION, line: { color: BG, width: 1.8 } },
+              marker: { size: 10, color: VERMILION, line: { color: BG, width: 1.8 } },
               hoverinfo: "skip"
             });
             annotations.push({
               x: plotDates[peakIdx],
               y: y[peakIdx],
-              ax: 46,
+              ax: 48,
               ay: -14,
-              text: `<b>Spitze +${peakPct} %</b>`,
+              text: `Spitze +${peakPct} %`,
               showarrow: false,
               xanchor: "left",
-              font: { size: 13.5, color: VERMILION }
+              font: { size: 15, color: VERMILION }
             });
           }
 
@@ -802,18 +810,17 @@
             label: `${m.name} (+${peakPct} %)`,
             yEnd: y[y.length - 1],
             yPos: y[y.length - 1],
-            color: m.code === "CP0451" ? MUTED : m.color,
-            bold: m.code === "CP0452" || m.code === "CP0454"
+            color: m.color
           });
         });
 
         endItems.sort((a, b) => a.yEnd - b.yEnd);
-        for (let iter = 0; iter < 40; iter++) {
+        for (let iter = 0; iter < 50; iter++) {
           let moved = false;
           for (let k = 0; k < endItems.length - 1; k++) {
             const diff = endItems[k + 1].yPos - endItems[k].yPos;
-            if (diff < 20) {
-              const push = 0.5 * (20 - diff);
+            if (diff < 22.5) {
+              const push = 0.5 * (22.5 - diff);
               endItems[k].yPos -= push;
               endItems[k + 1].yPos += push;
               moved = true;
@@ -826,33 +833,33 @@
           annotations.push({
             x: "2025-02-05",
             y: it.yPos,
-            text: it.bold ? `<b>${it.label}</b>` : it.label,
+            text: it.label,
             showarrow: false,
             xanchor: "left",
-            font: { size: 13.5, color: it.color }
+            font: { size: 15, color: it.color }
           });
         });
 
         const layout = baseLayout({
-          margin: { l: 72, r: 195, t: 18, b: 48 },
+          margin: { l: 78, r: 225, t: 18, b: 50 },
           xaxis: {
             range: ["2019-01-01", "2025-01-15"],
             showgrid: false,
             zeroline: false,
-            linecolor: LIGHT_STONE,
+            linecolor: AXIS_LINE,
             linewidth: 1,
             dtick: "M12",
             tickformat: "%Y",
-            tickfont: { size: 13, color: MUTED }
+            tickfont: { size: 15, color: SLATE }
           },
           yaxis: {
-            range: [60, 345],
+            range: [58, 348],
             tickvals: [100, 150, 200, 250, 300],
             gridcolor: GRID,
-            gridwidth: 0.7,
+            gridwidth: 0.8,
             zeroline: false,
-            title: { text: "Preisindex (2019 = 100)", font: { size: 14, color: MUTED } },
-            tickfont: { size: 13, color: MUTED }
+            title: { text: "Preisindex (2019 = 100)", font: { size: 16.5, color: INK } },
+            tickfont: { size: 15, color: SLATE }
           },
           shapes: [
             {
@@ -875,7 +882,7 @@
               x1: 1,
               y0: 100,
               y1: 100,
-              line: { color: MID_STONE, width: 1, dash: "dot" },
+              line: { color: AXIS_LINE, width: 1, dash: "dot" },
               layer: "below"
             }
           ],
@@ -912,7 +919,7 @@
         const ols = fitWeightedLine(xs, ys, xs.map(() => 1));
         const wls = fitWeightedLine(xs, ys, ws);
         const gridX = Array.from({ length: 60 }, (_, i) => i * (88 / 59));
-        const tCrit = 2.0595; // t_{0.975, df=25}
+        const tCrit = 2.0595;
         const avgW = wls.wSum / rows.length;
         const ciLo = [];
         const ciHi = [];
@@ -927,18 +934,18 @@
 
         const nonAt = rows.filter(r => r.geo !== "AT");
         const at = rows.find(r => r.geo === "AT");
-        const toDiam = p => 9 + 25 * Math.sqrt(p / maxPop);
+        const toDiam = p => 10 + 26 * Math.sqrt(p / maxPop);
 
         const labelCfg = {
-          NL: { dx: -14, dy: -16, col: INK },
-          IT: { dx: 18, dy: -18, col: INK },
-          DE: { dx: 22, dy: 16, col: INK },
-          AT: { dx: -14, dy: 18, col: VERMILION },
-          FR: { dx: -16, dy: 20, col: INK },
-          BE: { dx: -14, dy: -16, col: INK },
-          EE: { dx: 12, dy: -12, col: INK },
-          MT: { dx: 14, dy: -11, col: INK },
-          SE: { dx: 14, dy: -12, col: INK }
+          NL: { dx: -16, dy: -17, col: INK },
+          IT: { dx: 20, dy: -19, col: INK },
+          DE: { dx: 24, dy: 18, col: INK },
+          AT: { dx: -16, dy: 18, col: VERMILION },
+          FR: { dx: -18, dy: 24, col: INK },
+          BE: { dx: -16, dy: -17, col: INK },
+          EE: { dx: 13, dy: -12, col: INK },
+          MT: { dx: 16, dy: -11, col: INK },
+          SE: { dx: 16, dy: -12, col: INK }
         };
 
         const annotations = [
@@ -946,19 +953,19 @@
             xref: "paper", yref: "paper", x: 0.015, y: 0.98,
             text: "Kreisgröße = Bevölkerung 2020",
             showarrow: false, xanchor: "left", yanchor: "top",
-            font: { size: 12.5, color: MUTED }
+            font: { size: 14, color: SLATE }
           },
           {
             x: 89.2, y: yWls[yWls.length - 1],
-            text: `<b>Bevölkerungs-WLS<br>R² = ${deNum(wls.r2, 2)} · p = 0,048</b>`,
+            text: `Bevölkerungs-WLS<br>R² = ${deNum(wls.r2, 2)} · p = 0,048`,
             showarrow: false, xanchor: "left",
-            font: { size: 13, color: VERMILION }
+            font: { size: 14.5, color: VERMILION }
           },
           {
             x: 89.2, y: yOls[yOls.length - 1],
             text: `Ungewichtet OLS<br>R² = ${deNum(ols.r2, 2)} · p = 0,20`,
             showarrow: false, xanchor: "left",
-            font: { size: 12.5, color: MUTED }
+            font: { size: 14, color: COBALT }
           }
         ];
 
@@ -970,11 +977,11 @@
               y: r.cp045_peak_pct,
               ax: c.dx,
               ay: c.dy,
-              text: r.geo === "AT" ? "<b>AT</b>" : r.geo,
+              text: r.geo,
               showarrow: true,
               arrowwidth: 0.01,
               arrowcolor: "rgba(0,0,0,0)",
-              font: { size: r.geo === "AT" ? 13.5 : 12.5, color: c.col }
+              font: { size: 14.5, color: c.col }
             });
           }
         });
@@ -986,17 +993,17 @@
           },
           {
             type: "scatter", mode: "lines", x: gridX, y: ciLo,
-            fill: "tonexty", fillcolor: "rgba(217, 56, 30, 0.07)",
+            fill: "tonexty", fillcolor: "rgba(217, 56, 30, 0.09)",
             line: { width: 0 }, hoverinfo: "skip"
           },
           {
             type: "scatter", mode: "lines", x: gridX, y: yOls,
-            line: { color: STONE, width: 1.5, dash: "dash" },
+            line: { color: COBALT, width: 1.8, dash: "dash" },
             hoverinfo: "skip"
           },
           {
             type: "scatter", mode: "lines", x: gridX, y: yWls,
-            line: { color: VERMILION, width: 2.5 },
+            line: { color: VERMILION, width: 2.8 },
             hoverinfo: "skip"
           },
           {
@@ -1008,8 +1015,8 @@
             hovertemplate: "%{text}<extra></extra>",
             marker: {
               size: nonAt.map(r => toDiam(r.pop_m20)),
-              color: "rgba(228, 226, 220, 0.88)",
-              line: { color: "#575651", width: 1.1 }
+              color: BUBBLE_FILL,
+              line: { color: COBALT, width: 1.2 }
             }
           },
           {
@@ -1022,31 +1029,31 @@
             marker: {
               size: toDiam(at.pop_m20),
               color: VERMILION,
-              line: { color: BG, width: 1.6 }
+              line: { color: BG, width: 1.8 }
             }
           }
         ];
 
         const layout = baseLayout({
-          margin: { l: 74, r: 175, t: 16, b: 56 },
+          margin: { l: 82, r: 215, t: 16, b: 58 },
           xaxis: {
             range: [-4, 90],
             tickvals: [0, 20, 40, 60, 80],
             showgrid: false,
             zeroline: false,
-            linecolor: LIGHT_STONE,
+            linecolor: AXIS_LINE,
             linewidth: 1,
-            title: { text: "Erdgasanteil an Raumwärme 2020 (%)", font: { size: 14, color: MUTED } },
-            tickfont: { size: 13, color: MUTED }
+            title: { text: "Erdgasanteil an Raumwärme 2020 (%)", font: { size: 16.5, color: INK } },
+            tickfont: { size: 15, color: SLATE }
           },
           yaxis: {
-            range: [-15, 290],
+            range: [-16, 290],
             tickvals: [0, 50, 100, 150, 200, 250],
             gridcolor: GRID,
-            gridwidth: 0.7,
+            gridwidth: 0.8,
             zeroline: false,
-            title: { text: "Max. Energiepreisschock 2021–23 (%)", font: { size: 14, color: MUTED } },
-            tickfont: { size: 13, color: MUTED }
+            title: { text: "Max. Energiepreisschock 2021–23 (%)", font: { size: 16.5, color: INK } },
+            tickfont: { size: 15, color: SLATE }
           },
           annotations
         });
@@ -1063,16 +1070,23 @@
           CP0453: "Heizöl",
           CP0455: "Fernwärme"
         };
+        const colorMap = {
+          CP0452: INK,
+          CP0454: VERMILION,
+          CP0451: VERMILION,
+          CP0453: OCHRE,
+          CP0455: COBALT
+        };
         const t2 = D.research.table2_passthrough;
         const rows = order.map(c => t2.find(r => r.coicop === c));
 
         const traces = [];
         const annotations = [
           {
-            x: 0.206, y: 2.5,
-            text: "<b>Identische Ansteckung<br>wie Strom (0,116)</b>",
+            x: 0.209, y: 2.5,
+            text: "Identische Ansteckung<br>wie Strom (0,116)",
             showarrow: false, xanchor: "left",
-            font: { size: 13.5, color: VERMILION }
+            font: { size: 14.5, color: VERMILION }
           }
         ];
 
@@ -1080,57 +1094,56 @@
           const est = r.ttf_elast;
           const lo = est - 1.96 * r.ttf_se_cl;
           const hi = est + 1.96 * r.ttf_se_cl;
-          const col = (r.coicop === "CP0454" || r.coicop === "CP0451")
-            ? VERMILION : (r.coicop === "CP0452" ? INK : STONE);
+          const col = colorMap[r.coicop];
 
           traces.push({
             type: "scatter", mode: "lines",
             x: [lo, hi], y: [idx, idx],
-            line: { color: col, width: 4.5 },
+            line: { color: col, width: 4.8 },
             hoverinfo: "skip"
           });
           traces.push({
             type: "scatter", mode: "markers",
             x: [est], y: [idx],
-            marker: { size: 13, color: col },
+            marker: { size: 14, color: col },
             hovertemplate: `${labels[r.coicop]}<br>TTF-Elastizität: ${deNum(est, 3)}<br>95 %-KI: [${deNum(lo, 3)}; ${deNum(hi, 3)}]<extra></extra>`
           });
           annotations.push({
             x: hi + 0.008, y: idx,
-            text: col === STONE ? deNum(est, 3) : `<b>${deNum(est, 3)}</b>`,
+            text: deNum(est, 3),
             showarrow: false, xanchor: "left",
-            font: { size: 14, color: col }
+            font: { size: 15.5, color: col }
           });
         });
 
         const layout = baseLayout({
-          margin: { l: 150, r: 90, t: 18, b: 56 },
+          margin: { l: 170, r: 90, t: 18, b: 60 },
           xaxis: {
-            range: [-0.01, 0.285],
+            range: [-0.01, 0.295],
             tickvals: [0, 0.05, 0.10, 0.15, 0.20, 0.25],
             ticktext: ["0,00", "0,05", "0,10", "0,15", "0,20", "0,25"],
             gridcolor: GRID,
-            gridwidth: 0.7,
+            gridwidth: 0.8,
             zeroline: true,
             zerolinecolor: INK,
-            zerolinewidth: 1.2,
-            linecolor: LIGHT_STONE,
+            zerolinewidth: 1.3,
+            linecolor: AXIS_LINE,
             linewidth: 1,
-            title: { text: "Elastizität auf europ. Großhandelsgas (TTF, 6M-Ø)", font: { size: 14, color: MUTED } },
-            tickfont: { size: 13, color: MUTED }
+            title: { text: "Elastizität auf europ. Großhandelsgas (TTF, 6M-Ø)", font: { size: 16.5, color: INK } },
+            tickfont: { size: 15, color: SLATE }
           },
           yaxis: {
             range: [-0.55, 4.55],
             tickvals: [0, 1, 2, 3, 4],
-            ticktext: order.map(c => `<b>${labels[c]}</b>`),
+            ticktext: order.map(c => labels[c]),
             showgrid: false,
             zeroline: false,
-            tickfont: { size: 15, color: INK }
+            tickfont: { size: 17, color: INK }
           },
           shapes: [
-            { type: "line", x0: 0.194, x1: 0.200, y0: 2.0, y1: 2.0, line: { color: VERMILION, width: 1.3 } },
-            { type: "line", x0: 0.200, x1: 0.200, y0: 2.0, y1: 3.0, line: { color: VERMILION, width: 1.3 } },
-            { type: "line", x0: 0.194, x1: 0.200, y0: 3.0, y1: 3.0, line: { color: VERMILION, width: 1.3 } }
+            { type: "line", x0: 0.197, x1: 0.203, y0: 2.0, y1: 2.0, line: { color: VERMILION, width: 1.5 } },
+            { type: "line", x0: 0.203, x1: 0.203, y0: 2.0, y1: 3.0, line: { color: VERMILION, width: 1.5 } },
+            { type: "line", x0: 0.197, x1: 0.203, y0: 3.0, y1: 3.0, line: { color: VERMILION, width: 1.5 } }
           ],
           annotations
         });
@@ -1149,49 +1162,49 @@
           {
             type: "scatter", mode: "lines",
             x: years, y: b60,
-            line: { color: VERMILION, width: 3.5 },
+            line: { color: VERMILION, width: 3.8 },
             hovertemplate: "Einkommensarm (&lt;60 %): %{y:.1f} %<extra></extra>"
           },
           {
             type: "scatter", mode: "lines",
             x: years, y: a60,
-            line: { color: STONE, width: 2.4 },
+            line: { color: COBALT, width: 2.8 },
             hovertemplate: "Über 60 % Median: %{y:.1f} %<extra></extra>"
           },
           {
             type: "scatter", mode: "markers",
             x: keyYrs,
             y: keyYrs.map(yr => b60[years.indexOf(yr)]),
-            marker: { size: 10, color: VERMILION, line: { color: BG, width: 1.8 } },
+            marker: { size: 11, color: VERMILION, line: { color: BG, width: 1.9 } },
             hoverinfo: "skip"
           },
           {
             type: "scatter", mode: "markers",
             x: keyYrs,
             y: keyYrs.map(yr => a60[years.indexOf(yr)]),
-            marker: { size: 9, color: STONE, line: { color: BG, width: 1.8 } },
+            marker: { size: 10, color: COBALT, line: { color: BG, width: 1.9 } },
             hoverinfo: "skip"
           }
         ];
 
         const annotations = [
           {
-            x: 2022, y: 24.2,
-            text: "<b>PREISSCHOCK</b>",
+            x: 2022, y: 24.4,
+            text: "PREISSCHOCK",
             showarrow: false,
-            font: { size: 11.5, color: MUTED }
+            font: { size: 13, color: SLATE }
           },
           {
-            x: 2025.22, y: b60[b60.length - 1],
-            text: "<b>Einkommensarm<br>(&lt;60 % Median)</b>",
+            x: 2025.25, y: b60[b60.length - 1],
+            text: "Einkommensarm<br>(&lt;60 % Median)",
             showarrow: false, xanchor: "left",
-            font: { size: 14, color: VERMILION }
+            font: { size: 15.5, color: VERMILION }
           },
           {
-            x: 2025.22, y: a60[a60.length - 1],
+            x: 2025.25, y: a60[a60.length - 1],
             text: "Über 60 % Median",
             showarrow: false, xanchor: "left",
-            font: { size: 13.5, color: MUTED }
+            font: { size: 15.5, color: COBALT }
           }
         ];
 
@@ -1199,41 +1212,41 @@
           const i = years.indexOf(yr);
           annotations.push({
             x: yr, y: b60[i],
-            ay: yr === 2021 ? 18 : -16,
-            ax: yr === 2025 ? -8 : 0,
-            text: `<b>${deNum(b60[i], 1)} %</b>`,
+            ay: yr === 2021 ? 21 : -18,
+            ax: yr === 2025 ? -9 : 0,
+            text: `${deNum(b60[i], 1)} %`,
             showarrow: true, arrowwidth: 0.01, arrowcolor: "rgba(0,0,0,0)",
-            font: { size: 13, color: VERMILION }
+            font: { size: 14.5, color: VERMILION }
           });
           annotations.push({
             x: yr, y: a60[i],
-            ay: yr === 2023 ? -16 : 18,
+            ay: yr === 2023 ? -18 : 21,
             ax: 0,
             text: `${deNum(a60[i], 1)} %`,
             showarrow: true, arrowwidth: 0.01, arrowcolor: "rgba(0,0,0,0)",
-            font: { size: 12.5, color: MUTED }
+            font: { size: 14.5, color: COBALT }
           });
         });
 
         const layout = baseLayout({
-          margin: { l: 72, r: 175, t: 18, b: 48 },
+          margin: { l: 78, r: 225, t: 18, b: 50 },
           xaxis: {
             range: [2014.8, 2025.2],
             tickvals: years,
             showgrid: false,
             zeroline: false,
-            linecolor: LIGHT_STONE,
+            linecolor: AXIS_LINE,
             linewidth: 1,
-            tickfont: { size: 13, color: MUTED }
+            tickfont: { size: 15, color: SLATE }
           },
           yaxis: {
             range: [2, 25.5],
             tickvals: [5, 10, 15, 20, 25],
             gridcolor: GRID,
-            gridwidth: 0.7,
+            gridwidth: 0.8,
             zeroline: false,
-            title: { text: "Wohnung nicht warm haltbar (%)", font: { size: 14, color: MUTED } },
-            tickfont: { size: 13, color: MUTED }
+            title: { text: "Wohnung nicht warm haltbar (%)", font: { size: 16.5, color: INK } },
+            tickfont: { size: 15, color: SLATE }
           },
           shapes: [
             {
@@ -1265,10 +1278,10 @@
         const traces = [];
         const annotations = [
           {
-            xref: "paper", yref: "paper", x: 0.65, y: 1.07,
-            text: `<span style="color:${INK}"><b>● Jahr t (oben)</b></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:${VERMILION}"><b>● Folgejahr t−1 (unten)</b></span>`,
+            xref: "paper", yref: "paper", x: 0.59, y: 1.08,
+            text: `<span style="color:${COBALT}">● Jahr t (oben)</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="color:${VERMILION}">● Folgejahr t−1 (unten)</span>`,
             showarrow: false, xanchor: "left",
-            font: { size: 13.5 }
+            font: { size: 14.5 }
           }
         ];
 
@@ -1281,59 +1294,59 @@
             const lo = rec.est - 1.96 * rec.se_cl;
             const hi = rec.est + 1.96 * rec.se_cl;
             const y = idx + cfg.dy;
-            const col = cfg.lag ? (ro.isEpov ? VERMILION : MID_STONE) : (ro.isEpov ? INK : STONE);
+            const col = cfg.lag ? (ro.isEpov ? VERMILION : STEEL) : (ro.isEpov ? COBALT : SLATE);
 
             traces.push({
               type: "scatter", mode: "lines",
               x: [lo, hi], y: [y, y],
-              line: { color: col, width: 3.8 },
+              line: { color: col, width: ro.isEpov ? 4.2 : 3.5 },
               hoverinfo: "skip"
             });
             traces.push({
               type: "scatter", mode: "markers",
               x: [rec.est], y: [y],
-              marker: { size: 11, color: col },
+              marker: { size: 12, color: col },
               hovertemplate: `${ro.label} (${cfg.lag ? "t−1" : "t"})<br>Schätzwert: ${deNum(rec.est, 2)} pp<br>p = ${deNum(rec.p_cl, 3)}<extra></extra>`
             });
 
             const sig = rec.p_cl < 0.05;
-            const lbl = sig ? `<b>${rec.est > 0 ? "+" : ""}${deNum(rec.est, 1)} pp</b>` : "nicht signifikant";
+            const lbl = sig ? `${rec.est > 0 ? "+" : ""}${deNum(rec.est, 1)} pp` : "nicht signifikant";
             annotations.push({
-              x: hi + 0.25, y: y,
+              x: hi + 0.28, y: y,
               text: lbl,
               showarrow: false, xanchor: "left",
-              font: { size: 12.5, color: sig ? col : MUTED }
+              font: { size: 14, color: sig ? col : SLATE }
             });
           });
         });
 
         const layout = baseLayout({
-          margin: { l: 235, r: 45, t: 38, b: 56 },
+          margin: { l: 270, r: 45, t: 40, b: 60 },
           xaxis: {
-            range: [-6.2, 12.6],
+            range: [-6.2, 13.0],
             tickvals: [-5.0, -2.5, 0.0, 2.5, 5.0, 7.5, 10.0],
             ticktext: ["−5,0", "−2,5", "0,0", "2,5", "5,0", "7,5", "10,0"],
             gridcolor: GRID,
-            gridwidth: 0.7,
+            gridwidth: 0.8,
             zeroline: false,
-            linecolor: LIGHT_STONE,
+            linecolor: AXIS_LINE,
             linewidth: 1,
-            title: { text: "Prozentpunkte je Einheit Δ ln(CP045) (inkl. BIP & Heizgradtage)", font: { size: 14, color: MUTED } },
-            tickfont: { size: 13, color: MUTED }
+            title: { text: "Prozentpunkte je Einheit Veränderung ln(CP045) (inkl. BIP & HDD)", font: { size: 16, color: INK } },
+            tickfont: { size: 15, color: SLATE }
           },
           yaxis: {
             range: [-0.55, 3.52],
             tickvals: [0, 1, 2, 3],
-            ticktext: rowsOrder.map(r => `<b>${r.label}</b>`),
+            ticktext: rowsOrder.map(r => r.label),
             showgrid: false,
             zeroline: false,
-            tickfont: { size: 14.5, color: INK }
+            tickfont: { size: 16.5, color: INK }
           },
           shapes: [
             {
               type: "line", xref: "x", yref: "paper",
               x0: 0, x1: 0, y0: 0, y1: 1,
-              line: { color: STONE, width: 1.2, dash: "dot" },
+              line: { color: SLATE, width: 1.3, dash: "dot" },
               layer: "below"
             },
             {
