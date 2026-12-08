@@ -1,0 +1,70 @@
+Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)
+===========================================================================
+
+Copyright (c) 2026 hidd123enna44me (Ecological Economics Group Project, WU Vienna)
+
+1. CODE & APPLICATION LICENSE (CC BY-ND 4.0)
+--------------------------------------------
+All original source code, scripts, stylesheets, and web application files in
+this repository — specifically:
+  - `scripts/01_download_data.R`
+  - `scripts/02_preliminary_analysis.R`
+  - `scripts/03_prepare_webapp_data.R`
+  - `app/index.html`
+  - `app/styles.css`
+  - `app/stats.js`
+  - `app/app.js`
+
+are licensed under the Creative Commons Attribution-NoDerivatives 4.0
+International License (CC BY-ND 4.0).
+
+You are free to:
+  - Share — copy and redistribute the material in any medium or format for any
+    purpose, even commercially.
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses
+    you or your use.
+  - NoDerivatives — If you remix, transform, or build upon the material, you
+    may not distribute the modified material.
+  - No additional restrictions — You may not apply legal terms or technological
+    measures that legally restrict others from doing anything the license
+    permits.
+
+Full legal text:
+https://creativecommons.org/licenses/by-nd/4.0/legalcode
+
+
+2. BUNDLED & DERIVED DATA LICENSE (CC BY 4.0 — NO ADDITIONAL RESTRICTIONS)
+--------------------------------------------------------------------------
+The raw and processed datasets in `data/` and `app/data.js` are NOT covered by
+CC BY-ND 4.0. In accordance with the original providers' terms, they remain
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
+
+  a) Eurostat (European Union):
+     - Datasets: `nrg_ind_ren`, `nrg_ind_id`, `nrg_d_hhq`, `prc_hicp_midx`,
+       `prc_hicp_manr`, `ilc_mdes01`.
+     - License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+     - Eurostat Copyright Notice:
+       https://ec.europa.eu/eurostat/web/main/help/copyright-notice
+     - Modifications made: Filtered to European countries (2015–2024),
+       HICP indices re-indexed to 2019=100 and 2020=100, space-heating fuel
+       shares computed in TJ, and 2021–2023 shock peaks/volatilities aggregated
+       via `scripts/03_prepare_webapp_data.R`. Eurostat bears no responsibility
+       for these derived calculations or interpretations.
+
+  b) The World Bank:
+     - Dataset: World Bank Commodity Price Data ("The Pink Sheet"), Monthly
+       Prices (`wb_pink_sheet_monthly.xlsx`).
+     - License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+     - World Bank Terms of Use (including dispute resolution addendum):
+       https://www.worldbank.org/en/about/legal/terms-and-conditions
+     - Modifications made: Extracted monthly series for Natural gas (Europe),
+       Crude oil (Brent), and Coal (Australian) aligned to 2016-01 onward.
+
+3. THIRD-PARTY LIBRARIES
+------------------------
+- Plotly.js (v2.35.2, loaded via CDN in `app/index.html`) is licensed under
+  the MIT License.
