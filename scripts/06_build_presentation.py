@@ -264,15 +264,15 @@ def build_deck():
     blank = prs.slide_layouts[6]
 
     # -----------------------------------------------------------------------
-    # Slide 01 — Dark Cover
+    # Slide 01 — Dark Cover (Vertically centered matching HTML)
     # -----------------------------------------------------------------------
     s1 = prs.slides.add_slide(blank)
     set_bg(s1, DARK)
-    add_rule(s1, 0.95, 1.90, 1.10, h_pt=2.0, color=VERMILION)
+    add_rule(s1, 0.95, 2.38, 1.10, h_pt=2.0, color=VERMILION)
     add_textbox(
         s1,
         0.95,
-        2.22,
+        2.70,
         11.4,
         1.20,
         "Europäische Wärmeresilienz",
@@ -283,7 +283,7 @@ def build_deck():
     add_textbox(
         s1,
         0.95,
-        3.48,
+        3.96,
         10.8,
         0.80,
         "Fossile Preisschocks, erneuerbare Wärme und Energiearmut",
@@ -398,9 +398,10 @@ def build_deck():
     # -----------------------------------------------------------------------
     s3 = prs.slides.add_slide(blank)
     set_bg(s3, DARK)
-    tb3 = s3.shapes.add_textbox(Inches(0.90), Inches(1.78), Inches(11.55), Inches(3.8))
+    tb3 = s3.shapes.add_textbox(Inches(0.90), Inches(0.55), Inches(11.55), Inches(5.85))
     tf3 = tb3.text_frame
     tf3.word_wrap = True
+    tf3.vertical_anchor = MSO_ANCHOR.MIDDLE
     tf3.margin_left = 0
     tf3.margin_right = 0
     tf3.margin_top = 0

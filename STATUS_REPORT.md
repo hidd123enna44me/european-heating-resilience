@@ -1,10 +1,10 @@
 # Status Report: Ecological Economics – Course 2 (Ökonomie des Klimaschutzes)
 
-Last Updated: 2026-12-08 18:38
+Last Updated: 2026-12-08 18:47
 
 ## Current Status
 
-- **Phase:** Switched all sans-serif text across the PowerPoint deck ([Praesentation_Waermeresilienz.pptx](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/presentation/Praesentation_Waermeresilienz.pptx), with embedded `Newsreader 36pt` & `Noto Sans` fonts), Matplotlib editorial charts, and Reveal.js deck (`app/slides/index.html`) to **Noto Sans** per user request.
+- **Phase:** Aligned PowerPoint (`Praesentation_Waermeresilienz_neu.pptx` saved cleanly alongside locked `Praesentation_Waermeresilienz.pptx`) and Reveal.js (`app/slides/index.html`) 1:1 — fixing the Slide 02 `+2.060 %` line break in HTML and vertically centering Slide 01 & Slide 03 in PowerPoint. Ready for GitHub Pages deployment.
 - **Leading Project Direction:** Measuring EU-27 exposure to global fossil-fuel shocks, cross-fuel contagion (gas, pellets, electricity, district heating), and regressive thermal deprivation vs. utility arrears—grounded in Hickel (*Less is More*), ECB fossilflation, IMF pass-through, and Bruegel fiscal-shield literature (Group size: 6 students = 12-page essay target).
 - **Live Deployments:**
   - **GitHub Repository:** `https://github.com/hidd123enna44me/european-heating-resilience`
@@ -30,6 +30,11 @@ When this project workspace was first opened (`2026-11-26`), the directory conta
 No code, R scripts, or project markdown files existed yet at baseline.
 
 ## Activity Log
+
+### 2026-12-08 18:47
+- **Summary:** Fixed HTML/PPTX alignment parity: (1) prevented `.hero-stat` (`+2.060 %`) from wrapping onto two lines on HTML Slide 02 (`white-space: nowrap`, `110px`, balanced `1fr 1fr` grid) and adjusted Slide 03 statement size (`64px`) and Slide 08 table cell size (`24px`) for Noto Sans width; (2) vertically centered Slide 01 cover (`bar y = 2.38"`, matching HTML) and Slide 03 (`MSO_ANCHOR.MIDDLE`) in `scripts/06_build_presentation.py` and visually verified `Folie1.PNG` & `Folie3.PNG` via PowerPoint COM export. Because `presentation/Praesentation_Waermeresilienz.pptx` is currently open/locked in PowerPoint, saved the updated embedded build safely to `presentation/Praesentation_Waermeresilienz_neu.pptx` (`1.58 MB`).
+- **Files modified:** `scripts/06_build_presentation.py`, `presentation/Praesentation_Waermeresilienz_neu.pptx` (created alongside locked original), `app/slides/index.html`, [STATUS_REPORT.md](file:///D:/Uni/3%20WUPOL/Ecological%20Economics/Course%202/STATUS_REPORT.md).
+- **Outcome / Next steps:** Deploying alignment fixes to GitHub Pages; once user closes `Praesentation_Waermeresilienz.pptx`, they can rename `_neu.pptx` over it if desired.
 
 ### 2026-12-08 18:38
 - **Summary:** Installed `Noto Sans` (Regular, Italic, Medium, Bold) static TrueType fonts locally on Windows via `scripts/00_install_fonts.py` and updated all sans-serif typography across Matplotlib charts (`scripts/05_generate_editorial_charts.py`), PowerPoint (`scripts/06_build_presentation.py` → `presentation/Praesentation_Waermeresilienz.pptx`, embedded `1.58 MB`, visually verified via PowerPoint COM PNG export), and the Reveal.js presentation (`app/slides/index.html`) to `Noto Sans`.
